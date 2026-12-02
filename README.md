@@ -4,7 +4,7 @@ A personal autumn and winter style zine by Dannyboydigital. Browse 107 new outfi
 
 **[Open the lookbook](https://dannyboydigital.github.io/other-arrangements/)** · **[Download the PDF](https://dannyboydigital.github.io/other-arrangements/downloads/Other-Arrangements.pdf)**
 
-The black canvas, white Polaroids and handwritten captions use Cover Flow navigation, swipe/drag, keyboard controls and a page slider. Every look has a Pieces disclosure and optional styling Notes. Colour, inspiration and garment filters work alongside browser-local saved looks.
+The black canvas, white Polaroids and handwritten captions use Cover Flow navigation, swipe/drag, keyboard controls and a page slider. Phone landscape mode fills the viewport with a tighter Cover Flow stack and floor reflections. Flick momentum, interruptible animation and a virtual window of 15 covers keep browsing quick; Details contains pieces, notes and PDF links. Portrait and larger screens retain the expanded layout. Every look has a Pieces disclosure and optional styling Notes. Colour, inspiration and garment filters work alongside browser-local saved looks.
 
 Christmas, after dark opens The edit, with fully buttoned chiffon and a smaller Open alternative. Sixteen owner-selected favourites are included in the core edit. There are 32 bag-free Underneath views for outerwear arrangements.
 

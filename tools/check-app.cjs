@@ -45,7 +45,10 @@ assert.equal(flow.release(0,200,1,200,30),0);
 assert.equal(flow.release(29,-200,-1,200,30),29);
 assert.equal(flow.release(10,-200,0,200,30),11);
 assert.equal(flow.release(10,200,0,200,30),9);
-assert.equal(flow.release(10,-2000,-1.8,200,30),14);
+assert.equal(flow.release(10,-2000,-1.8,200,30),22);
+assert.ok(flow.release(10,-80,-2.5,90,47)>flow.release(10,-80,0,90,47));
+for(const origin of [0,1.4,23,45.8,46])for(const delta of [-1200,-90,0,90,1200])for(const velocity of [-3,0,3]){const target=flow.release(origin,delta,velocity,84,47);assert.ok(Number.isInteger(target)&&target>=0&&target<47);}
+assert.ok(flow.step(200,true)<flow.step(200,false));assert.ok(flow.duration(100)<=680);
 for(let i=-5;i<=5;i++){
  const p=flow.pose(i,350),q=flow.pose(-i,350);
  assert.equal(p.x,-q.x);assert.equal(p.angle,-q.angle);

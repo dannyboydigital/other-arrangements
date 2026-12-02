@@ -1,5 +1,5 @@
 'use strict';
-const PREFIX='other-arrangements:'+self.registration.scope+':',CACHE=PREFIX+'96a27975501a3665',SHELL=["./","./index.html","./style.css","./app.js","./flow-model.js","./data.js","./manifest.webmanifest","./assets/wordmark.svg","./assets/icon-192.png","./assets/icon-512.png","./assets/fonts/NothingYouCouldDo.ttf"];
+const PREFIX='other-arrangements:'+self.registration.scope+':',CACHE=PREFIX+'282cd7a6b40a0245',SHELL=["./","./index.html","./style.css","./app.js","./flow-model.js","./data.js","./manifest.webmanifest","./assets/wordmark.svg","./assets/icon-192.png","./assets/icon-512.png","./assets/fonts/NothingYouCouldDo.ttf"];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);let next=0;
  async function worker(){while(next<SHELL.length){const url=SHELL[next++],response=await fetch(new Request(url,{cache:'reload'}));if(!response.ok)throw Error('App shell unavailable');await cache.put(url,response);}}
