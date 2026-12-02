@@ -1,0 +1,215 @@
+[
+  {
+    "id": "inside-out",
+    "title": "Inside out",
+    "scene": "Amsterdam",
+    "designer": "Camiel Fortgens",
+    "season": "SS27 / AW26",
+    "intro": "Exposed seams. Familiar clothes, made strange.",
+    "observed": "The official SS27 notes expose linings, facings, raw hems and repairs; AW26 translates household textiles and worn leather into clothing.",
+    "styling": "Show the existing raw trouser seams, frayed olive pocket edges and cut-away armholes. Use one washed colour against black.",
+    "forecast": "An editorial move towards construction and wear as the interest, with less dependence on a new graphic or logo.",
+    "sources": [
+      {
+        "label": "Camiel Fortgens SS27 \u2014 official notes",
+        "url": "https://www.camielfortgens.com/pages/ss27",
+        "kind": "primary"
+      },
+      {
+        "label": "Camiel Fortgens AW26 \u2014 official notes",
+        "url": "https://www.camielfortgens.com/pages/aw26",
+        "kind": "primary"
+      }
+    ],
+    "translation": "Show the existing raw trouser seams, frayed olive pocket edges and cut-away armholes. Use one washed colour against black.",
+    "forecast_type": "stylist interpretation, not a prediction of mainstream adoption",
+    "verified_on": "2026-12-01"
+  },
+  {
+    "id": "off-the-clock",
+    "title": "Off the clock",
+    "scene": "Tokyo, shown in Paris",
+    "designer": "Soshiotsuki",
+    "season": "SS27",
+    "intro": "Office ingredients, loosened up.",
+    "observed": "The June 2026 collection relaxes the salaryman archetype with open collars, soft pleats and intentionally undone tailoring.",
+    "styling": "Let a striped shirt or long hem escape a knit vest. Add a cap or soft bag, and keep the shoe precise.",
+    "forecast": "For this wardrobe, formal and casual pieces can share one silhouette without looking like separate dress codes.",
+    "sources": [
+      {
+        "label": "Soshiotsuki SS27 \u2014 official Paris Fashion Week lookbook",
+        "url": "https://www.fhcm.paris/en/collection/soshiotsuki-menswear-springsummer-2027",
+        "kind": "primary"
+      },
+      {
+        "label": "Soshiotsuki SS27 \u2014 Vogue runway review",
+        "url": "https://www.vogue.com/fashion-shows/spring-2027-menswear/soshiotsuki",
+        "kind": "reporting"
+      }
+    ],
+    "translation": "Let a striped shirt or long hem escape a knit vest. Add a cap or soft bag, and keep the shoe precise.",
+    "forecast_type": "stylist interpretation, not a prediction of mainstream adoption",
+    "verified_on": "2026-12-01"
+  },
+  {
+    "id": "house-rules",
+    "title": "House rules",
+    "scene": "Tokyo",
+    "designer": "Khoki",
+    "season": "SS27",
+    "intro": "Domestic texture, a little mischief.",
+    "observed": "The September 2026 show recreated rooms from the designer\u2019s family home and paired familiar clothes with patchwork and playful historical flourishes.",
+    "styling": "Make the argyle, crochet, hybrid shirt or star cardigan the odd familiar element. Ground it in dark denim and confident boots.",
+    "forecast": "The useful direction here is personal, slightly awkward charm: one unexpected familiar texture can carry the outfit.",
+    "sources": [
+      {
+        "label": "Khoki SS27 \u2014 official Tokyo Fashion Week show",
+        "url": "https://rakutenfashionweektokyo.com/en/brands/detail/khoki/",
+        "kind": "primary"
+      },
+      {
+        "label": "Khoki SS27 \u2014 Vogue runway review",
+        "url": "https://www.vogue.com/fashion-shows/tokyo-spring-2027/khoki",
+        "kind": "reporting"
+      }
+    ],
+    "translation": "Make the argyle, crochet, hybrid shirt or star cardigan the odd familiar element. Ground it in dark denim and confident boots.",
+    "forecast_type": "stylist interpretation, not a prediction of mainstream adoption",
+    "verified_on": "2026-12-01"
+  },
+  {
+    "id": "soft-armour",
+    "title": "Soft armour",
+    "scene": "Seoul, shown in Paris",
+    "designer": "POST ARCHIVE FACTION",
+    "season": "AW26 \u2014 Drifter",
+    "intro": "Utility with movement.",
+    "observed": "FW26 Drifter combines performance references with fluid proportions and panelled construction; the brand describes its work as evolving uniforms.",
+    "styling": "Use the actual half-zip, utility vest, soft layers and raw-seam trousers. A precise shoe or small cobalt or lime accent shifts the mood.",
+    "forecast": "An editorial step beyond rigid utility: let movement and surface matter as much as pockets and hardware.",
+    "sources": [
+      {
+        "label": "POST ARCHIVE FACTION \u2014 official brand statement",
+        "url": "https://postarchivefaction.com/",
+        "kind": "primary"
+      },
+      {
+        "label": "POST ARCHIVE FACTION FW26 Drifter \u2014 collection reporting",
+        "url": "https://hypebeast.com/2026/9/post-archive-faction-paf-fall-winter-2026-collection-release-info",
+        "kind": "reporting"
+      }
+    ],
+    "translation": "Use the actual half-zip, utility vest, soft layers and raw-seam trousers. A precise shoe or small cobalt or lime accent shifts the mood.",
+    "forecast_type": "stylist interpretation, not a prediction of mainstream adoption",
+    "verified_on": "2026-12-01"
+  },
+  {
+    "id": "slow-volume",
+    "title": "Slow volume",
+    "scene": "Antwerp, with Japanese craft connections",
+    "designer": "Jan-Jan Van Essche",
+    "season": "AW26 \u2014 Soil",
+    "intro": "Room to move. Texture up close.",
+    "observed": "Soil continues wide, hand-finished silhouettes and varied natural textiles. The designer\u2019s own statement puts comfort, subtle layering and amplified shapes at the centre.",
+    "styling": "Let dark waffle knits, relaxed shirts and flowing trousers make a long, soft outline. Use pale pieces as occasional breaks against black.",
+    "forecast": "This chapter develops your existing loose silhouette through texture and proportion, rather than a wholesale change of style.",
+    "sources": [
+      {
+        "label": "Jan-Jan Van Essche Soil AW26 \u2014 official collection",
+        "url": "https://www.janjanvanessche.com/project/14-soil",
+        "kind": "primary"
+      },
+      {
+        "label": "Jan-Jan Van Essche \u2014 official design statement",
+        "url": "https://www.janjanvanessche.com/about",
+        "kind": "primary"
+      },
+      {
+        "label": "Jan-Jan Van Essche Soil \u2014 designer interview",
+        "url": "https://www.highsnobiety.com/p/jan-jan-van-essche-interview/",
+        "kind": "interview"
+      }
+    ],
+    "translation": "Let dark waffle knits, relaxed shirts and flowing trousers make a long, soft outline. Use pale pieces as occasional breaks against black.",
+    "forecast_type": "stylist interpretation, not a prediction of mainstream adoption",
+    "verified_on": "2026-12-01"
+  },
+  {
+    "id": "after-dark-outside",
+    "title": "After dark, outside",
+    "scene": "Paris",
+    "designer": "LGN Louis Gabriel Nouchi",
+    "season": "SS27",
+    "intro": "A sheer layer inside everyday clothes.",
+    "observed": "The official Twin Peaks-inspired SS27 notes place sheer fabrics and tank-top layering beside outdoor checks, broken suits and leather boots.",
+    "styling": "Put the chiffon shirt, scoop tank or open neckline inside a practical dark outfit. Keep the sensual detail small and the footwear deliberate.",
+    "forecast": "A possible next step for your dark dressing is a slight shift in exposure and texture, with familiar practical shapes around it.",
+    "sources": [
+      {
+        "label": "LGN SS27 \u2014 official collection notes",
+        "url": "https://www.louisgabrielnouchi.com/en/blogs/ss27",
+        "kind": "primary"
+      }
+    ],
+    "translation": "Put the chiffon shirt, scoop tank or open neckline inside a practical dark outfit. Keep the sensual detail small and the footwear deliberate.",
+    "forecast_type": "stylist interpretation, not a prediction of mainstream adoption",
+    "verified_on": "2026-12-01"
+  },
+  {
+    "id": "craft-street",
+    "title": "Craft / street",
+    "scene": "New Delhi, shown in Paris",
+    "designer": "Kartik Research",
+    "season": "AW26",
+    "intro": "Handmade texture, a street silhouette.",
+    "observed": "The AW26 collection emphasised artisan expertise, intricate patchworking and challenging fabric construction, as the designer explains in his collection account.",
+    "styling": "Give crochet, patchwork or a textured knit one clear role. Use dark jeans, the real utility pieces and strong footwear to carry it.",
+    "forecast": "The wardrobe already has the texture for a more individual street silhouette; the change is how it meets denim and black outerwear.",
+    "sources": [
+      {
+        "label": "Kartik Research AW26 \u2014 official Paris Fashion Week lookbook",
+        "url": "https://www.fhcm.paris/en/collection/kartik-research-menswear-fallwinter-2026-2027",
+        "kind": "primary"
+      },
+      {
+        "label": "Kartik Kumra \u2014 account of the AW26 collection",
+        "url": "https://kartikresearching.substack.com/p/early-access-to-fall-winter-for-our",
+        "kind": "primary"
+      }
+    ],
+    "translation": "Give crochet, patchwork or a textured knit one clear role. Use dark jeans, the real utility pieces and strong footwear to carry it.",
+    "forecast_type": "stylist interpretation, not a prediction of mainstream adoption",
+    "verified_on": "2026-12-01"
+  },
+  {
+    "id": "court-ballroom",
+    "title": "Court / ballroom",
+    "scene": "Taipei, shown in Paris",
+    "designer": "NAMESAKE",
+    "season": "AW26 \u2014 Ballroom",
+    "intro": "A little ceremony in sportswear.",
+    "observed": "Ballroom moves between formal and casual dress, combining tailoring with uniform and basketball references. Its editorial focuses on anticipation before a dance.",
+    "styling": "Use a cap, knit vest or short jacket with a long shirt and a dressier shoe. Find volume in the dark jeans or flowing trousers; keep the ecru pair slimmer.",
+    "forecast": "For this wardrobe, the interesting tension is ceremony made casual: a collared layer and polished shoe with a relaxed, sporty ingredient.",
+    "sources": [
+      {
+        "label": "NAMESAKE AW26 Ballroom \u2014 official lookbook",
+        "url": "https://namesak3.com/collections/ballroom?view=editorial",
+        "kind": "primary"
+      },
+      {
+        "label": "NAMESAKE AW26 Solo Dance \u2014 official retail editorial",
+        "url": "https://store.united-arrows.tw/pc/coen/news/?store_news_id=1066&type=m",
+        "kind": "retail-editorial"
+      },
+      {
+        "label": "NAMESAKE AW26 Ballroom \u2014 collection reporting",
+        "url": "https://hypebeast.com/zh/2026/2/namesake-2026-fall-winter-ballroom-collection-lookbook",
+        "kind": "reporting"
+      }
+    ],
+    "translation": "Use a cap, knit vest or short jacket with a long shirt and a dressier shoe. Find volume in the dark jeans or flowing trousers; keep the ecru pair slimmer.",
+    "forecast_type": "stylist interpretation, not a prediction of mainstream adoption",
+    "verified_on": "2026-12-01"
+  }
+]

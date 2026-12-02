@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="A personal style zine. A core edit and further arrangements from the clothes already here.">
+  <title>Other Arrangements</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to looks</a>
+  <header class="site-head" id="top">
+    <a class="brand" href="#core" aria-label="Other Arrangements, the edit"><img src="assets/wordmark.svg" alt="Other Arrangements" width="240" height="65"></a>
+    <nav class="collections" aria-label="Collection"><a href="#core" data-view="core">The edit <span>47</span></a><a href="#explore" data-view="explore">Further out <span>60</span></a><a href="#saved" data-view="saved">Saved<span class="saved-count"></span></a></nav>
+    <div class="head-tools"><button id="filter-button" aria-haspopup="dialog" aria-controls="filter-dialog" aria-pressed="false">Filter</button><button id="notes" aria-pressed="false">Notes <span>Off</span></button></div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <dialog id="filter-dialog" aria-labelledby="filter-title"><div class="dialog-head"><h2 id="filter-title">Find a look</h2><button id="close-filters">Done</button></div><nav class="palette-nav" aria-label="Colour"><button data-palette="all" aria-pressed="true">All</button><button data-palette="black">Black</button><button data-palette="contrast">Contrast</button><button data-palette="red">Red</button><button data-palette="blue">Blue</button><button data-palette="mixed">Mixed</button></nav><div class="direction-wrap" hidden><label for="direction">Inspiration</label><select id="direction"></select></div><label for="piece">Piece</label><select id="piece"></select><div class="filter-bottom"><span id="filter-result"></span><button data-reset>Clear filters</button></div></dialog>
+  <dialog id="photo-dialog" aria-label="Outfit detail"><button id="close-photo">Close</button><figure class="viewer-polaroid"><img id="viewer-image" alt=""><figcaption><img id="viewer-caption" alt=""></figcaption></figure></dialog>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="data.js"></script>
+  <script src="flow-model.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

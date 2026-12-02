@@ -1,0 +1,17 @@
+{
+  "name": "other-arrangements",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A personal style zine with Cover Flow browsing.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "node tools/check-app.cjs --final",
+    "build": "node tools/prepare-pages.cjs",
+    "export:standalone": "node tools/build.cjs"
+  },
+  "devDependencies": {
+    "sharp": "0.35.5"
+  }
+}
