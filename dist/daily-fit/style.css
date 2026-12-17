@@ -196,7 +196,7 @@ legend{float:left;text-transform:uppercase;font:13px monospace;letter-spacing:.1
   .thumb{--size:48px}
   #lookTitle{margin:14px 0}
 }
-@media(max-width:840px){
+@media(max-width:840px), (max-width:1024px) and (max-height:600px) and (orientation:landscape){
   :root{--pad:20px;--header:0px;--footer:calc(64px + env(safe-area-inset-bottom))}
   body{padding-bottom:var(--footer)}
   .bar{position:static;height:0;padding:0}
@@ -206,7 +206,7 @@ legend{float:left;text-transform:uppercase;font:13px monospace;letter-spacing:.1
   .tabbar button.active:after{top:-1px;bottom:auto;width:45px}
   .paper-btn{position:absolute;right:var(--pad);top:16px;z-index:3;height:42px;padding:0 13px;font-size:14px;gap:8px}
   .paper-btn .icon{width:18px}
-  #room{height:auto;min-height:0;display:grid;grid-template-columns:1fr;grid-template-rows:auto minmax(380px,1fr) auto;min-height:calc(100svh - var(--footer));padding:0}
+  #room{height:auto;min-height:0;display:grid;grid-template-columns:1fr;grid-template-rows:auto minmax(285px,1fr) auto;min-height:calc(100svh - var(--footer));padding:0}
   #room:before{background:radial-gradient(ellipse 66% 51% at 50% 45%,#484a4e,#282a2d 47%,transparent 91%)}
   .look-heading{grid-area:1/1/2/2;align-self:start;padding:18px var(--pad) 0;min-height:92px;pointer-events:none}
   .folio{font-size:12px;gap:8px}
@@ -215,7 +215,7 @@ legend{float:left;text-transform:uppercase;font:13px monospace;letter-spacing:.1
   .stepper{position:absolute;top:calc(50svh - 55px);width:100%;left:0;display:flex;justify-content:space-between;padding:0 10px;pointer-events:none}
   .stepper button{pointer-events:auto;background:#0d0d0e60;min-width:40px;width:40px;height:40px}
   #shuffle{display:none}
-  .stage{grid-area:2/1/3/2;--air:0px;--toolspace:56px;min-height:clamp(380px,calc(100svh - 320px - env(safe-area-inset-bottom)),840px);width:min(100%,600px);justify-self:center}
+  .stage{grid-area:2/1/3/2;--air:0px;--toolspace:56px;min-height:clamp(285px,calc(100svh - 320px - env(safe-area-inset-bottom)),840px);width:min(100%,600px);justify-self:center}
   #turntable{width:100%;left:0}
   .gesture{left:auto;right:6%;bottom:32%;font-size:16px;transform:rotate(6deg)}
   .gesture svg{width:54px;left:-8%}
@@ -254,21 +254,22 @@ legend{float:left;text-transform:uppercase;font:13px monospace;letter-spacing:.1
   fieldset{padding:12px 0}
   .close{margin:-10px -8px 0 0}
 }
-@media(max-width:840px) and (max-height:600px) and (orientation:landscape){
-  :root{--footer:52px;--pad:16px}
+@media(max-width:1024px) and (max-height:600px) and (orientation:landscape){
+  :root{--footer:calc(52px + env(safe-area-inset-bottom));--pad:max(16px,env(safe-area-inset-left))}
   .tabbar button{flex-direction:row;gap:8px}
-  .paper-btn{right:12px;top:9px}
+  .paper-btn{right:max(12px,env(safe-area-inset-right));top:9px}
   #room{display:grid;grid-template-columns:25% 50% 25%;grid-template-rows:auto 1fr auto;height:calc(100dvh - var(--footer));min-height:292px}
   .stage{grid-area:1/2/-1/3;min-height:0;width:100%;--toolspace:48px}
   .look-heading{grid-area:1/1/2/2;min-height:0}
   #lookTitle,#lookTitle.long{font-size:26px;width:110%;margin:6px 0}
   .stepper{position:static;padding:0;justify-content:flex-start}
   .reference{grid-area:2/1/3/2;align-self:center}
+  #pieceList{padding-inline:12px}
   .actions{grid-area:3/1/4/2;flex-direction:row;margin:6px 0 10px var(--pad);justify-self:start}
-  .inventory{grid-area:1/3/-1/4;align-self:center;margin-top:46px}
+  .inventory{grid-area:1/3/-1/4;align-self:center;margin-top:46px;padding-right:env(safe-area-inset-right)}
   .inventory header small{display:none}
   .inventory h2{font-size:20px}
-  #pieceList{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;max-height:calc(100dvh - 155px)}
+  #pieceList{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;max-height:calc(100dvh - 155px - env(safe-area-inset-bottom))}
   .slot{width:min(100%,14vh)}
   .stage{min-height:0}
   .gesture{font-size:15px}
