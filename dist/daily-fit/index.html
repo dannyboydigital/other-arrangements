@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta name="description" content="The Daily Fit — outfits generated from Daniel's actual wardrobe.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="../assets/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>The Daily Fit</title>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="masthead">
+    <button class="wordmark" data-tab-link="builder" aria-label="Go to outfit builder">
+      <span>THE</span><strong>DAILY FIT</strong>
+    </button>
+    <div class="date-block"><span id="today"></span><b id="weatherLine">107 arrangements</b></div>
+  </header>
+
+  <main>
+    <section class="view active" id="view-builder" data-view="builder">
+      <div class="intro">
+        <p class="eyebrow">YOUR WARDROBE, TODAY</p>
+        <h1>What are we<br>working with?</h1>
+        <p>Set the conditions. I’ll pull a full look from clothes you actually own.</p>
+      </div>
+
+      <div id="piecePin" class="piece-pin" hidden>
+        <span>Building around <b id="piecePinName"></b></span>
+        <button id="clearPiecePin" type="button">Clear</button>
+      </div>
+
+      <form id="fitForm" class="fit-form">
+        <fieldset>
+          <legend><span>01</span> Weather</legend>
+          <div class="choice-grid" data-choice="weather">
+            <button type="button" data-value="cold">Cold</button>
+            <button type="button" class="selected" data-value="mild">Mild</button>
+            <button type="button" data-value="warm">Warm</button>
+            <button type="button" data-value="rain">Rain</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><span>02</span> Occasion</legend>
+          <div class="choice-grid" data-choice="occasion">
+            <button type="button" class="selected" data-value="casual">Day off</button>
+            <button type="button" data-value="work">Office</button>
+            <button type="button" data-value="date">Date</button>
+            <button type="button" data-value="evening">Going out</button>
+            <button type="button" data-value="home">Staying in</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><span>03</span> Vibe</legend>
+          <div class="choice-grid" data-choice="vibe">
+            <button type="button" data-value="clean">Clean</button>
+            <button type="button" class="selected" data-value="soft">Soft</button>
+            <button type="button" data-value="sharp">Sharp</button>
+            <button type="button" data-value="utility">Utility</button>
+            <button type="button" data-value="playful">Playful</button>
+            <button type="button" data-value="sporty">Sporty</button>
+          </div>
+        </fieldset>
+        <label class="switch-row">
+          <span><b>Keep it fresh</b><small>Avoid anything worn in the last 14 days</small></span>
+          <input id="freshToggle" type="checkbox" checked>
+          <i aria-hidden="true"></i>
+        </label>
+        <button class="build-button" type="submit"><span>BUILD TODAY’S FIT</span><i>+</i></button>
+      </form>
+
+      <section id="result" class="result" hidden aria-live="polite">
+        <div class="result-heading">
+          <div><p class="eyebrow">TODAY’S ARRANGEMENT</p><h2 id="lookTitle"></h2></div>
+          <span id="matchBadge" class="match-badge"></span>
+        </div>
+        <article class="look-card">
+          <div class="tape" aria-hidden="true"></div>
+          <img id="lookImage" alt="">
+          <div class="look-caption"><span id="lookNumber"></span><em>from your wardrobe</em></div>
+        </article>
+        <div id="matchReasons" class="match-reasons"></div>
+        <p id="lookWhy" class="why"></p>
+        <details class="pieces-panel" open>
+          <summary>Pieces in this look <span id="pieceCount"></span></summary>
+          <ul id="pieceList"></ul>
+        </details>
+        <div class="result-actions">
+          <button id="againButton" class="secondary" type="button">Try another</button>
+          <button id="favouriteButton" class="secondary heart" type="button" aria-pressed="false">♡ Save</button>
+          <button id="wornButton" class="primary" type="button">I wore this</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="view" id="view-rotation" data-view="rotation">
+      <div class="page-heading"><p class="eyebrow">YOUR HISTORY</p><h1>In rotation</h1><p>Saved arrangements and the looks you’ve actually worn.</p></div>
+      <div class="stats-strip">
+        <div><strong id="wornStat">0</strong><span>wears logged</span></div>
+        <div><strong id="savedStat">0</strong><span>saved looks</span></div>
+        <div><strong id="streakStat">0</strong><span>pieces in rotation</span></div>
+      </div>
+      <div class="section-title"><h2>Saved</h2><span id="savedCount"></span></div>
+      <div id="savedLooks" class="look-grid"></div>
+      <div class="section-title"><h2>Recently worn</h2><span id="wornCount"></span></div>
+      <div id="wornLooks" class="timeline"></div>
+    </section>
+
+    <section class="view" id="view-wardrobe" data-view="wardrobe">
+      <div class="page-heading"><p class="eyebrow">THE SIGNALS</p><h1>Your wardrobe</h1><p>What’s earning its keep, what’s being ignored and where the real gaps are.</p></div>
+      <div class="wardrobe-hero"><strong id="pieceTotal">110</strong><span>owned pieces<br>in this wardrobe</span></div>
+      <div class="section-title"><h2>Most worn</h2><span>from your logs</span></div>
+      <ol id="topPieces" class="rank-list"></ol>
+      <div class="section-title"><h2>Coverage gaps</h2><span>your thinnest combinations</span></div>
+      <div id="gapList" class="gap-list"></div>
+      <div class="section-title"><h2>Underused</h2><span>owned, not yet logged</span></div>
+      <div id="underusedPieces" class="tag-cloud"></div>
+      <p class="privacy-note">Everything you save stays on this device. No account, no tracking, no wardrobe data sent anywhere.</p>
+    </section>
+
+    <section class="view" id="view-pieces" data-view="pieces">
+      <div class="page-heading"><p class="eyebrow">THE GARMENT FILE</p><h1>Every piece</h1><p>All 110 owned pieces, separated from the finished looks. Open one to see its rotation or build an outfit around it.</p></div>
+      <div class="piece-tools">
+        <label class="piece-search"><span class="sr-only">Search pieces</span><input id="pieceSearch" type="search" placeholder="Search the wardrobe…" autocomplete="off"></label>
+        <select id="pieceCategory" aria-label="Filter pieces by category"><option value="all">All categories</option></select>
+      </div>
+      <div class="piece-file-meta"><span id="pieceResultCount">110 pieces</span><a href="garment-index.json" download>Download the file</a></div>
+      <div id="pieceGrid" class="piece-grid"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Main navigation">
+    <button class="active" data-tab="builder"><i>✦</i><span>Build</span></button>
+    <button data-tab="rotation"><i>◫</i><span>Rotation</span></button>
+    <button data-tab="pieces"><i>□</i><span>Pieces</span></button>
+    <button data-tab="wardrobe"><i>◌</i><span>Wardrobe</span></button>
+  </nav>
+
+  <dialog id="pieceDialog" class="piece-dialog" aria-labelledby="pieceDialogTitle">
+    <div class="piece-dialog-head"><button id="closePieceDialog" type="button">Close</button></div>
+    <div id="pieceDialogContent"></div>
+  </dialog>
+
+  <template id="emptyTemplate"><div class="empty-state"><span>—</span><p>Nothing here yet.<br>Build a fit and start the rotation.</p></div></template>
+  <script src="app.js" defer></script>
+</body>
+</html>

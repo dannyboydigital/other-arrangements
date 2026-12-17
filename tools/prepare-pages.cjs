@@ -6,6 +6,16 @@ const data=JSON.parse(fs.readFileSync(path.join(dist,'book-data.json'),'utf8'));
 fs.writeFileSync(path.join(dist,'data.js'),'window.OA_DATA='+JSON.stringify(data).replaceAll('<','\\u003c')+';');
 fs.writeFileSync(path.join(dist,'looks.json'),JSON.stringify(data.looks,null,2)+'\n');
 fs.writeFileSync(path.join(dist,'pieces.json'),JSON.stringify(data.pieces,null,2)+'\n');
+const dailyFit=path.join(dist,'daily-fit');
+if(fs.existsSync(dailyFit)){
+ fs.writeFileSync(path.join(dailyFit,'looks.json'),JSON.stringify(data.looks,null,2)+'\n');
+ fs.writeFileSync(path.join(dailyFit,'pieces.json'),JSON.stringify(data.pieces,null,2)+'\n');
+ const garmentIndex=data.pieces.map(piece=>{
+  const looks=data.looks.filter(look=>look.items.includes(piece.id));
+  return {...piece,looks:looks.map(look=>look.id),representativeLook:looks[0]?.id||null,representativeImage:looks[0]?.image||null};
+ });
+ fs.writeFileSync(path.join(dailyFit,'garment-index.json'),JSON.stringify(garmentIndex,null,2)+'\n');
+}
 const hash=crypto.createHash('sha256');
 for(const file of files(dist).sort()){
  if(path.basename(file)==='sw.js')continue;

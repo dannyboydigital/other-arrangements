@@ -4,6 +4,12 @@ A personal autumn and winter style zine by Dannyboydigital. Browse 107 new outfi
 
 **[Open the lookbook](https://dannyboydigital.github.io/other-arrangements/)** · **[Download the PDF](https://dannyboydigital.github.io/other-arrangements/downloads/Other-Arrangements.pdf)**
 
+## The Daily Fit
+
+**[Open The Daily Fit](https://dannyboydigital.github.io/other-arrangements/daily-fit/)**
+
+The Daily Fit turns the catalogue into an outfit picker for weather, occasion and mood. It keeps saved combinations and wear history in the browser, shows rotation and coverage signals, and includes a searchable garment file for all 110 pieces. Each garment links back to every complete arrangement that uses it and can be pinned as the starting point for a generated fit. The downloadable `dist/daily-fit/garment-index.json` is regenerated from the canonical lookbook catalogue during each Pages build.
+
 The black canvas, white Polaroids and handwritten captions use Cover Flow navigation, swipe/drag, keyboard controls and a page slider. Phone landscape mode fills the viewport with a tighter Cover Flow stack and floor reflections. Flick momentum, interruptible animation and a virtual window of 15 covers keep browsing quick; Details contains pieces, notes and PDF links. Portrait and larger screens retain the expanded layout. Every look has a Pieces disclosure and optional styling Notes. Colour, inspiration and garment filters work alongside browser-local saved looks.
 
 Christmas, after dark opens The edit, with fully buttoned chiffon and a smaller Open alternative. Sixteen owner-selected favourites are included in the core edit. There are 32 bag-free Underneath views for outerwear arrangements.

@@ -56,6 +56,14 @@ for(let i=-5;i<=5;i++){
 }
 for(const p of data.pieces)assert.ok(!p.image&&!p.thumbnail&&!p.detailImages);
 assert.ok(!JSON.stringify(data).includes('/Users/')&&!JSON.stringify(data).includes('assets/pieces'));
+const dailyFit=root+'/daily-fit';
+if(fs.existsSync(dailyFit)){
+ const garmentIndex=JSON.parse(fs.readFileSync(dailyFit+'/garment-index.json'));
+ assert.equal(garmentIndex.length,data.pieces.length);
+ assert.deepEqual(garmentIndex.map(p=>p.id),data.pieces.map(p=>p.id));
+ for(const piece of garmentIndex){assert.ok(piece.looks.length>0);assert.ok(piece.representativeImage&&fs.existsSync(root+'/'+piece.representativeImage));}
+ for(const file of ['app.js'])new vm.Script(fs.readFileSync(dailyFit+'/'+file,'utf8'));
+}
 for(const file of ['app.js','flow-model.js'])new vm.Script(fs.readFileSync(root+'/'+file,'utf8'));
 if(process.argv.includes('--final')){
  assert.ok(data.pdf?.url&&data.pdf?.webUrl);
