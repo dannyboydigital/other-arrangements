@@ -9,6 +9,14 @@
   const mix = (a,b,t) => a.map((v,i) => lerp(v,b[i],t));
   const sample = (n,fn) => Array.from({length:n+1}, (_,i) => fn(i/n));
   const signedPower = (a,n) => Math.sign(a) * Math.pow(abs(a),n);
+  function spline(points,t) {
+    const i = min(points.length-2,Math.floor(t*(points.length-1)));
+    const q = t*(points.length-1)-i, a=points[i], b=points[i+1];
+    const prev=points[max(i-1,0)], next=points[min(i+2,points.length-1)];
+    return a.map((v,k)=>v+.5*q*(b[k]-prev[k]+q*(2*prev[k]-5*v+4*b[k]-next[k]+
+      q*(3*(v-b[k])+next[k]-prev[k]))));
+  }
+  const bell = n => Math.exp(-n*n);
   const tint = (base,amount) => '#' + base.slice(1).match(/../g).map(hex =>
     Math.min(255,Math.max(0,parseInt(hex,16) + amount)).toString(16).padStart(2,'0')).join('');
 
@@ -93,11 +101,12 @@
     'after-hours':['9749','9696'],
     'yellow-note':['9719','9754']
   };
+  const longSleeved = kind => !['tee','camp','tank','vest','mock','utility','cutoff','muscle'].includes(kind);
   function draw(g,piece,level,stack,look) {
     const id = piece.id;
     const [kind,dye,weave='plain',yarn,finish] = book[id];
     const is = (...kinds) => kinds.includes(kind);
-    const shade = id==='9696' && level ? (look.id==='christmas-after-dark'?'#aaa7aa':'#cbc7c5') : dye;
+    const shade = id==='9696' && level ? (look.id==='christmas-after-dark'?'#999599':'#cbc7c5') : dye;
     const knit = piece.category==='Knitwear';
     const cloth = finish || (knit?'knit':'cloth');
     const part = (color=shade,material=cloth,pattern='plain',thread='#eeeeee') =>
@@ -105,12 +114,16 @@
     const fabric = () => part(shade,cloth,weave,yarn || '#eeeeee');
     const hemColour = tint(shade,-10), topstitch = tint(shade,23);
     const upper = stack.slice(level+1).map(p => book[p.id][0]);
+    const coveredSleeve=upper.some(longSleeved);
+    const coveredCollar=upper.some(k=>['coat','trucker','aviator','blouson','plaid','shirt'].includes(k));
     const jacket = piece.category==='Outerwear' && !is('hoodie','utility');
     const shirt = is('shirt','cutoff','hybrid','camp');
     const fleece = id==='9695'||id==='9687'||id==='9700';
     const cropped = jacket && !is('coat','plaid');
     const bloused = is('bomber','blouson','sweater','hoodie','cardigan','roll','aviator');
     const relaxed = id==='9696' && look.id==='fragile-utility';
+    const closedCardigan = is('cardigan') && !level;
+    const seed = id.split('').reduce((a,c)=>a*.5+c.charCodeAt(0),0);
     const opened = is('coat','utility','bomber','aviator','trucker','blouson','plaid') && level>0 ||
       is('cardigan') || (shirt && level>0 && !['christmas-after-dark','panel-meeting','two-shirt-logic'].includes(look.id) && !is('camp'));
     const fastened = (id==='9685' && ['red-thread','return-to-library'].includes(look.id)) ||
@@ -121,48 +134,74 @@
     const collar = shirt || is('polo','trucker','plaid','aviator','blouson','coat');
     const trim = id==='9696' ? '#f7f4ef' : id==='9729' ? '#c52b28' : topstitch;
     const sheath = id==='9681'||id==='9719'||id==='9716'||tank;
-    const bulk = (sheath ? -.65 : 0) + level*1.43 + (jacket||is('utility') ? 1 : 0);
+    const loose = ['9684','9685','archive-leather','black-rollneck','9721','9700'].includes(id);
+    const fitted = upper.length>0 && !upper.every(type=>['vest','mock','utility','muscle','tank'].includes(type));
+    const bulk = (sheath && !level ? -.6 : 0) + level*1.39 + (jacket||is('utility') ? .78 : 0);
     const length = is('coat')?38 : is('hoodie')?83 : cropped?96 :
       is('tank') && id==='9702'?81 : is('shirt','hybrid','plaid')?87 :
       id==='9716' && look.id==='christmas-after-dark'?102 :
       is('vest','mock')?95 : bloused?93 : 90;
-    const spread = is('coat') ? .42 : is('cardigan') ? .28 : is('utility') ? .31 : jacket ? .26 : .24;
+    const spread = is('coat') ? .46 : is('cardigan') ? .28 : is('utility') ? .31 : jacket ? .26 : .24;
     const edge = y => {
+      if(closedCardigan) return .44*clamp((y-130)/20)+.072*clamp((105-y)/9);
       if(relaxed) return .33*clamp((y-122)/20);
       if(fastened) return max(0, y - 119) * .016 + max(0,116-y)*.009;
       if(!opened) return 0;
       const taper = is('cardigan')? .24*clamp((y-126)/24) : 0;
-      return spread + taper + .026*sin(y*.14) + (is('coat')?.08*clamp((y-120)/22):0);
+      const sweep = (is('coat')?.09:shirt?.07:.036)*clamp((y-125)/22)
+        + (id==='9693' || id==='9694'?.15:.055)*clamp((115-y)/18);
+      return spread + taper + sweep + .026*sin(y*.14+seed);
     };
-    const neckR = 7.1 + level*.67 + (opened?.65:0);
-    const neckline = theta => 150.8 + level*.6 -
-      (tank ? 10 : is('cardigan')? 4.1 : collar ? 2.1 : 3.6)*Math.pow(max(0,cos(theta)),2);
-    const hem = theta => length + (shirt?2.6:1.1)*sin(theta)**2 + .58*sin(theta*3+.4*level) +
+    const neckR = 7.2 + level*.76 + (opened?.59:0);
+    const neckline = theta => 150.8 + level*.52 -
+      (tank ? 9 : is('cardigan')? 4.1 : collar ? 3 : 4.2)*Math.pow(max(0,cos(theta)),2);
+    const hem = theta => length + (shirt&&!is('hybrid')?4.3:1.42)*sin(theta)**2 +
+      .79*sin(theta*3+.4*level) + .35*cos(theta*7+1) + .64*sin(theta) +
       (is('mock')? 2.2*sin(theta):0) + (is('plaid')?.52*sin(theta*18):0);
     const body = (a,y,puff=0) => {
       // Rounded-square cross sections transition from neckline to shoulders,
       // then bow gently away from the hip, with a slight pinch at the welt.
       const top = neckline(a);
-      const drop=clamp((top-y)/(7.3+2*cos(a)));
+      const drop=clamp((top-y)/(8.3+1.8*cos(a)));
       const high=clamp((145-y)/10);
       const below=clamp((110-y)/17);
       const waist = clamp((135-y)/25)*(1-below*.75);
       const overhang = clamp((97-y)/57);
       const bound = bloused ? clamp((length+8-y)/5) : 0;
       const cap = 1-Math.pow(1-drop,1.85);
-      let w = 21 + bulk - 1.35*waist + .6*below + (is('coat') ? overhang * 5 : 0);
+      const ease = loose && !fitted ? 1.6*high : 0;
+      let w = 20.45 + bulk - 1.55*waist + 1.48*below + ease + (is('coat') ? overhang * 5 : 0);
       if(tank) w -= 6*(1-high);
       if(is('vest','mock','muscle','cutoff')) w += 1.35*(1-high);
-      let d = 12.65 + bulk - .9*waist + .78*below + (is('coat')?overhang*3:0);
+      let d = 12.64 + bulk - 1.02*waist + 1.55*below + ease*.36 + (is('coat')?overhang*3:0);
       const crush = clamp((length+18-y)/9) * (1-bound);
-      const softFold = .42*sin(9*a+.046*y) + .3*cos(13*a-.066*y)+ .18*cos(17*a+.09*y);
-      const tension = .55*cos(y*.82+2.3*sin(a*3)+a) + .23*sin(y*1.7-4*cos(a*2));
-      const drape = (softFold*(.4+.6*high) + tension*crush + .18*cos(.49*y+sin(a*6)*2))*cap;
+      // Folds change direction at a seam or a point of tension. On the chest
+      // fabric hangs from the clavicle. It gathers diagonally over the hip.
+      const side = sin(a), fall = y-108;
+      const twist = a + .041*cos(fall*.11+a*3) + fall*.0031;
+      const softFold = .46*sin(9*twist-.062*y) + .34*cos(13*twist-.016*y)
+        + .19*cos(21*twist+.069*y) + .1*sin(twist*29+.22*y)
+        + .28*cos(twist*16+seed+fall*.15)*bell((y-128)/20);
+      const stress = fall - 6*side*side - 2.2*side + 2*cos(a*4);
+      const diagonal = (1.12*bell(stress/2.25)-.58*bell((stress+2.8)/1.39)
+        + .82*bell((stress+6.8+1.2*side)/1.94)-.42*bell((stress+8.8)/1.61))*abs(side);
+      const tension = .48*cos(.73*stress+2.7*sin(a*3)+a) + .22*sin(stress*1.62-4*cos(a*2));
+      const pull = 1.02*abs(side)*bell((y-119-8*abs(side))/3.45)-.72*abs(side)*bell((y-118-7*abs(side))/1.34);
+      const drape = (softFold*(.46+.69*high) + diagonal*.81 + tension*crush + pull
+        + .16*cos(.41*y+sin(a*6)*2))*cap;
       // Keep the ribbed welt just clear of the shirt underneath it.
-      const fullness = (bloused? 1.25*crush-(level?.29:1.4)*bound:0) + drape + puff;
+      const fullness = (bloused? (fitted?.69:1.25)*crush-(level?.32:.78)*bound:0) + drape + puff;
       w = lerp(neckR,w,cap)+fullness;
       d = lerp(neckR,d,cap)+fullness;
-      return [w*signedPower(sin(a),.91), y, d*signedPower(cos(a),.88)];
+      // Clearance for the seat and rear patch pockets. The shirt moves over
+      // these rather than intersecting them when seen from behind.
+      const hip = clamp((104-y)/16);
+      if(hip){
+        const rear = clamp(-2*cos(a));
+        w = max(w,16.99+3.62*hip+.94*level+.19*drape+puff);
+        d = max(d,11.69+1.09*hip+1.85*rear+.98*level+.17*drape+puff);
+      }
+      return [w*signedPower(sin(a),.93), y, d*signedPower(cos(a),.9)];
     };
     const turn = (u,y) => lerp(edge(y),TAU-edge(y),u);
     const wrap = (u,v) => {
@@ -170,7 +209,7 @@
       const y = lerp(neckline(angle),hem(angle),v);
       return body(turn(u,y),y);
     };
-    const nu = 44, nv = is('coat') ? 42 : 28;
+    const nu = fitted?48:68, nv = is('coat') ? 64 : fitted ? 33 : 44;
     fabric();
     g.surface(nu,nv,wrap,!opened);
     const thread = (fn,radius=.18,count=20) => g.tube(sample(count,fn),radius,5);
@@ -192,11 +231,14 @@
     thread(u=>wrap(u,1),shirt?.16:.26,nu);
     // Back yoke, shoulder seams and vents on tailored garments.
     if(collar || jacket){
-      part(hemColour);
-      thread(t=>body(lerp(1.75,TAU-1.75,t),137-1.6*sin(t*PI),.23),.18,25);
+      const yoke=(u,v)=>body(lerp(1.75,TAU-1.75,u),137-1.6*sin(u*PI)-v*.58,.31+.13*sin(v*PI));
+      part(tint(shade,-17),cloth,weave,yarn||'#eeeae4');
+      strip(yoke,49,3);
+      part(topstitch);
+      thread(t=>yoke(t,.17),.066,49);
       sides.forEach(s=>{
-        thread(t=>body(s*1.51,lerp(151,138,t),.12),.18,9);
-        if(jacket) thread(t=>body(PI+s*.54,lerp(136,length+4,t),.32),.16,22);
+        thread(t=>body(s*1.51,lerp(151,138,t),.12),.12,9);
+        if(jacket) thread(t=>body(PI+s*.54,lerp(136,length+4,t),.32),.103,40);
       });
     }
     const button = (a,y,color='#ddd8cc',size=.59) => {
@@ -207,23 +249,23 @@
       g.oval(body(a,y,1.18),[size*.45,size*.45,.08],[0,a,0],6,4);
     };
     const placket = (s,yBottom,yTop,width,color) => {
-      part(color);
+      part(color,cloth,shirt&&id!=='9696'?weave:'plain',yarn||'#e9e6e3');
       strip((u,v)=>{
         const y=lerp(yBottom,yTop,v);
-        return body(s*(edge(y)+u*width),y,.34+sin(u*PI)*.19);
-      },4,Math.round((yTop-yBottom)/2.35));
+        return body(s*(edge(y)+u*width),y,.27+sin(u*PI)*.09);
+      },4,Math.round((yTop-yBottom)/1.65));
     };
     if(opened || shirt || is('zip','polo','henley') || jacket){
       const end = is('zip')?125 : is('henley','polo')?134 : length+.7;
       const zipped = is('coat','blouson','bomber','aviator','zip');
       const placketTone = id==='9696' ? trim : hemColour;
       sides.forEach(s=>{
-        placket(s,end,148,opened ? .12 : .055,placketTone);
+        placket(s,end,148,opened ? .12 : .045,placketTone);
         part(zipped ? (id==='archive-boy-bomber'?'#ae8d56':'#968f87') : topstitch,zipped?'metal':cloth);
         if(!is('coat')) thread(t=>{
           const y=lerp(end,148,t);
-          return body(s*(edge(y)+(zipped?.017:.083)),y,.66);
-        },zipped?.175:.095,32);
+          return body(s*(edge(y)+(zipped?.017:opened?.103:.043)),y,.37);
+        },zipped?.145:.056,42);
       });
       if(zipped && !is('coat')){
         const y=end+1.5;
@@ -231,58 +273,132 @@
         g.box(body(edge(y),y,1),[.95,2.65,.45],[0,edge(y),-.18]);
       } else if(fastened) button(.028,118,'#554339',.95);
       else {
-        const step=is('coat')?15 : is('cardigan')?11:7.6;
-        for(let y=is('cardigan','coat')?129:144;y>end+2;y-=step)
-          button(edge(y)+(opened?.065:0),y,is('cardigan','coat')?'#514941':'#dfdac9',is('coat','cardigan')?.9:.52);
+        const step=is('coat')?15 : is('cardigan')?11:8.4;
+        for(let y=is('cardigan','coat')?129:141.3;y>end+2;y-=step){
+          if(level===0 && upper.some(k=>['tee','sweater','vest','mock','muscle']) && y<145 && y>97) continue;
+          button(edge(y)+(opened&&!closedCardigan?.065:0),y,is('cardigan','coat')?'#514941':'#dfdac9',is('coat','cardigan')?.9:.52);
+        }
       }
     }
-    // A turned collar has a standing band plus two independently modelled
-    // triangular leaves. Shape the leaves to follow the chest and lapels.
-    if(collar || is('roll','mock','bomber','zip')){
-      const height = is('roll')?8.5 : is('mock')?5.1 : is('zip')?5.3 : 3.25;
-      const furry = fleece ? (id==='9700'?'#29272a':'#efdfc5') : id==='9696'?trim:shade;
-      const collarRadius = neckR + (is('roll','mock')?.67:.35);
-      const split = opened ? .53 : is('zip')?.34 : 0;
-      part(furry, fleece?'knit':cloth, is('roll','mock','bomber')?'rib':weave, yarn || tint(furry,22));
-      const neck = (u,v)=>{
-        const a=lerp(split,TAU-split,u);
-        const r=collarRadius + (.4+sin(v*PI)*.65) + .18*cos(11*a+v);
-        return [r*sin(a),lerp(neckline(a)-.55,151.4+height,v)+.23*sin(a*3+v),r*cos(a)];
+    // Roll the collar continuously round the nape. The inner fold follows
+    // the base of the neck, while the free edge rests against the yoke.
+    if(collar || fleece){
+      const ivory = id==='9696', turned = jacket || fleece;
+      const openNeck = opened || is('polo','camp');
+      const fleeceTone = id==='9700'?'#29272a':'#eedcc0';
+      const face = fleece?fleeceTone:ivory?trim:shade;
+      const material = fleece?'knit':cloth;
+      const standR = neckR-.26;
+      const split = openNeck ? .45 : .046;
+      const neck = (s,u,v)=>{
+        const a=lerp(split,PI,u),front=max(0,cos(a));
+        const h=154.3 + .47*level - (openNeck ? 4.7:5.45)*front**2;
+        const r=lerp(neckR+.36,standR,v)+.14*sin(PI*v);
+        return [s*r*sin(a),lerp(neckline(a)-.6,h,v),r*cos(a)+.36*front];
       };
-      g.surface(32,7,neck,!split);
-      thread(t=>neck(t,1),.31,32);
-      if(is('roll')) thread(t=>neck(t,.26),.34,32);
-      if(collar || fleece) sides.forEach(s=>{
-        const wide = jacket||fleece;
-        const inner = [s*(opened?neckR*.64:.45),152+level*.4,neckR+1.45];
-        const side = [s*(neckR+.79),151.7+level*.4,0];
-        const tip = body(s*(wide?.65:.32),wide?138.5:141.6,1.34);
-        const wing = body(s*(wide?1.21:.95),wide?144.2:145.9,1.32);
-        // Lift base collars above the rims of V-necks and knitted vests.
-        if(!opened && upper.length) {tip[2]+=1.65;wing[2]+=1.4}
-        const leaf = (u,v)=>{
-          const p = mix(mix(inner,side,u),mix(tip,wing,u),v);
-          p[2]+=1.55*sin(u*PI)+1.95*sin(v*PI);
+      const underKnit=upper.some(type=>['tee','sweater','vest','mock','polo'].includes(type));
+      const lift=underKnit?1.48:0;
+      for(const s of sides){
+        part(tint(face,-15),material,weave,yarn||'#eeeae4');
+        strip((u,v)=>neck(s,u,v),24,4);
+        const e = level*.71;
+        const tipHeight=143.95+level*.45+s*.31;
+        const path = turned ? [
+          [opened?10:6.7, fleece?142.8:139.4, 12.4+e],
+          [fleece?15.4:13.4,143.5,10.96+e],
+          [fleece?18.65:16.63,144.2,7.46+e],
+          [15.37,146.27,3.7],
+          [14.47,146.91,-1.85],
+          [11.9,146.11,-7.93-e*.61],
+          [7.3,145.1,-10.73-e],
+          [0,144.8,-11.61-e]
+        ] : [
+          [openNeck?7.3:4.35,tipHeight-.42,12.91+lift+e],
+          [openNeck?8.56:6.35,tipHeight+1.12,11.56+lift+e],
+          [8.42+e,tipHeight+2.37,9+lift*.6+e],
+          [9.4+e,147.7+e,5.85+lift*.48+e],
+          [9.3+e,148.61+e,.64],
+          [8.42+e,148.66+e,-4.58-e],
+          [5.1,147.9+e,-7.64-e],
+          [0,147.67+e,-8.93-e]
+        ];
+        const fold = (u,v)=>{
+          const anchor = neck(s,u,1), rim = spline(path,u);
+          if(coveredCollar && (turned||openNeck)){
+            rim[0]*=.84;
+            rim[2]*=.91;
+          }
+          rim[0]*=s;
+          const p=mix(anchor,rim,v);
+          const roll=sin(v*PI);
+          p[0]+=s*(.48*(1-u)+sin(u*PI)*.47)*roll;
+          p[1]+=.39*roll;
+          p[2]+=cos(u*PI)*( .87 + (turned?1.43:1.09) + .13*sin(12*u+s))*roll;
           return p;
         };
-        strip(leaf,8,6);
-        thread(t=>leaf(t,1),fleece?.67:.19,10);
-        thread(t=>leaf(0,t),fleece?.65:.2,8);
+        part(face,material,weave,yarn||'#eeeae4');
+        strip(fold,30,9);
+        thread(t=>fold(t,1),fleece?.65:turned?.21:.12,31);
+        thread(t=>fold(0,t),fleece?.57:turned?.23:.11,9);
+        part(tint(face,-20),material);
+        thread(t=>fold(t,.937),fleece?.19:.056,28);
+        thread(t=>fold(.014,t),fleece?.19:.056,9);
         if(is('coat')){
-          const lapel=[body(s*.49,122,1),body(s*.92,141,1.1),body(s*.57,144,1.45)];
-          g.panel(lapel);
-          g.tube(lapel,.25,5);
+          part(tint(shade,4),cloth);
+          const lapel=(u,v)=>{
+            const y=lerp(118,143-2.55*u,v);
+            const a=edge(y)+.025+u*.48*v;
+            return body(s*a,y,1.02+.68*sin(PI*u)*v+.22*u);
+          };
+          strip(lapel,9,16);
+          thread(t=>lapel(1,t),.16,16);
         }
-      });
+      }
+      if(!openNeck){
+        part(ivory?trim:shade);
+        strip((u,v)=>body((u-.5)*.15,145.5+v*3.15,.44),4,5);
+        button(0,147.62,ivory?'#eadfce':'#d9d0bb',.41);
+      }
+    } else if(is('roll','mock','bomber','zip')){
+      const height = is('roll')?5.49 : is('mock')?3.95 : is('zip')?4.64 : 2.36;
+      const collarRadius = neckR + (is('roll','mock')?.42:.35);
+      const split = opened ? .53 : is('zip')?.34 : 0;
+      part(shade,cloth, is('roll','mock','bomber')?'rib':weave, yarn || tint(shade,22));
+      const neck = (u,v)=>{
+        const a=lerp(split,TAU-split,u);
+        const ripple = .52*sin(v*PI*3.4+.91*cos(2*a+v)+.51*sin(5*a));
+        const r=collarRadius + .33+sin(v*PI)*.64+ripple+.14*cos(11*a+v);
+        return [r*sin(a),lerp(neckline(a)-.55,151.4+height-.7*cos(a),v)+.39*sin(a*3+v),r*cos(a)];
+      };
+      g.surface(36,15,neck,!split);
+      thread(t=>neck(t,1),.31,32);
+      if(is('roll')) thread(t=>neck(t,.26),.34,32);
     } else if(is('hoodie')) {
+      // The two sides of the hood rise behind the nape and cross at the
+      // front, then fall into the back panel with a central taped seam.
+      const hood = (u,v)=>{
+        const a=lerp(-.31,TAU+.31,u), f=cos(a), b=max(0,-f);
+        const roll = .61*sin(PI*3.4*v+1.2*sin(a*2))+.17*cos(a*7);
+        const r=14.6+sin(PI*v)+roll;
+        const rise=156.7-7.65*f-1.42*bell((a-TAU)/.32);
+        const base=143.15-3.4*f-19*b*b;
+        const x=(r-2.45*b*(1-v))*sin(a);
+        const z=(r+1.2*b+1.26*bell((a-TAU)/.53)+3.6*b*sin(v*PI))*f;
+        return [x,lerp(base,rise,v),z];
+      };
+      part(shade,'knit');
+      strip(hood,60,22);
+      part(hemColour,'knit');
+      thread(u=>hood(u,1),.41,60);
+      thread(t=>hood(.5,t),.18,22);
+      thread(t=>hood(1,t),.22,18);
+      thread(t=>body(lerp(-.94,.94,t),138-3.9*sin(t*PI),.15),.18,23);
+      const pouch=(u,v)=>body((u-.5)*(1.71-v*.94),90+v*20,.52+sin(v*PI)*.91);
+      part(tint(shade,4));
+      strip(pouch,24,16);
       part(hemColour);
-      g.oval([0,143,-12.3],[16,12,6],[.12,0,0]);
-      part(shade);
-      const cowl = t=>[13*sin(TAU*t),151.8-5.4*cos(TAU*t),11.7*cos(TAU*t)];
-      g.tube(sample(32,cowl).slice(1),3.6,10,true);
-      part(topstitch);
-      thread(cowl,.48,32);
-      sides.forEach(s=>thread(t=>body(s*(.21+.02*sin(7*t)),147-20*t,.9),.24,10));
+      thread(t=>pouch(t,1),.23,16);
+      for(const s of [0,1]) thread(t=>pouch(s,t),.31,18);
     } else {
       part(id==='9729'?'#c62f25':hemColour,'knit');
       thread(u=>wrap(u,0),is('tank')?.48:.82,35);
@@ -290,40 +406,69 @@
     // Set-in sleeves, widened over the elbow with gathering behind the cuff.
     function sleeve(s,attached=false){
       const half = short&&!attached;
-      const end = half ? (id==='9676'?117:121) : 92.5+1.95*level+(jacket?1:0);
-      const top = 147.5+level*.56;
-      const radius = 7.15 + level*1.2 + (jacket?1.05:0) + (bloused?.48:0) - (attached?.59:0);
+      const rolled = id==='9693' && look.id==='compliance-optional';
+      const end = half ? (id==='9676'?117:118.5) : rolled?105 : 92.5+1.79*level+(jacket?.75:0);
+      const top = 147.68+level*.72;
+      const layerRoom = level*1.05;
+      const cuffHeight = half ? 1.79 : shirt ? 5.07 : 4.94;
+      const radius = 6.58 + layerRoom + (jacket?.69:0) + (loose?.65:0) - (attached?.4:0);
+      const full = (loose||is('bomber','aviator')) && !coveredSleeve;
       const frame = (theta,y,puff=0)=>{
-        const t=clamp((top-y)/(top-end));
-        const shoulder=clamp((top-y)/10);
+        const t=clamp((top-y)/(top-end)), st=sin(theta), ct=cos(theta);
+        const shoulder=clamp((top-y)/10.4);
         const elbow=clamp((138-y)/20);
         const wrist=clamp((118-y)/25);
-        const x=lerp(18.9,22.1,shoulder)+elbow*4.9+wrist*3;
-        const bunch = sin(clamp((t-.5+.041*s)*2)*PI);
-        const taper = half ? 1+t*.12 : 1-.12*elbow-.16*wrist;
-        const gathered = half ? 0 : (1.15+.56*level)*bunch;
-        const rib = half ? 0 : clamp((y-end-4)/3);
-        const twist = .66*sin(.27*y+theta+s) + .31*sin(.74*y-theta);
-        const crease = .81*y + 2.2*cos(theta+.25*s) + .84*sin(theta*3) + twist;
-        const fold = .28*cos(theta*5+.08*y) + .19*sin(8*theta+.13*y) +
-          (.31+.58*bunch)*(.74*sin(crease)+.36*cos(crease*1.82+2*theta+s));
-        const r=(radius*taper + gathered + fold*(half?.3:rib) + puff)*
+        const x=lerp(15.54,21.75,1-(1-shoulder)**2.15)+elbow*5.45+wrist*2.51
+          + (full?1.05:.64)*bell((y-113)/11) + .36*s*elbow*(1-wrist);
+        const z = 3*wrist - .44*elbow*(1-wrist)+s*.2*ct;
+        const taper = half ? 1+t*.24 : 1-.09*elbow-.11*wrist;
+        const fabricEnd = y-end-cuffHeight;
+        const cuffBlend = half?1:clamp((fabricEnd+.55)/(full?3.1:3.9));
+        const gathered = half?0:(full?1.27:.61)*bell((fabricEnd-6.8)/6.4);
+        // Small irregular lengthwise pleats on the bicep and a few sharper,
+        // opposed diagonal compression folds where the sleeve meets the wrist.
+        const seam = theta+.22*sin(.122*y+s);
+        const lengthwise = .38*cos(5*seam+.036*y)+.18*sin(8*seam+.14*y)+.08*sin(13*theta-.14*y);
+        const armFold = y - 116 + 2.8*ct + 2.2*s*st + 1.12*sin(3*theta+s*.4+seed*.53);
+        const elbowFold = -.87*bell(armFold/1.24)+.87*bell((armFold-2.08)/1.61)
+          +.76*bell((armFold+3.22-3.15*ct)/1.97);
+        const a = fabricEnd-4.9+1.94*st - 1.54*cos(2*theta+s+seed*.34);
+        const b = fabricEnd-9.34-2.34*st + 1.47*sin(3*theta+s*.74+seed);
+        const wrinkles = (.96*bell(a/1.89)-1.04*bell((a-2.15)/1.26)
+          +.86*bell(b/1.77)-.67*bell((b-2.89)/1.55))*(full?1.13:.58);
+        const fold = lengthwise+(half?.1:1)*(wrinkles+elbowFold*.94);
+        const wristR = (sheath?3.72:4.14) + level*.83 + (jacket?.45:0) + (loose?.29:0) + (rolled?1.45:0);
+        // Compress hidden sleeves around the arm inside a second long sleeve.
+        // This also catches short tees worn under overshirts and coats.
+        const bound = 4.05+.78*level+clamp((y-104)/27)*1.98;
+        const size=lerp(wristR,radius*taper+gathered+fold,cuffBlend);
+        const r=((coveredSleeve ? min(bound,size):size)+puff)*
           sqrt(max(.0001,1-(1-shoulder)**2));
-        return [s*(x+sin(theta)*r),y,3*wrist+cos(theta)*r*1.08];
+        const tilt = half ? 2.36*st + .63*ct + .43*sin(3*theta+s) : st*.53+.36*s*ct;
+        return [s*(x+st*r),y+tilt*t*t,z+ct*r*1.12];
       };
       const sleeveColour = attached ? '#462431' : id==='9706'?'#ead8b9' : id==='9697'?'#66b2a8' : id==='9752'?'#7c74af':shade;
       part(sleeveColour,cloth,attached?'plain':weave,yarn||'#eeeeee');
       // The hybrid's plum undersleeves are sewn into its short sleeve.
-      g.surface(22,half?13:28,(u,v)=>frame(TAU*u,lerp(attached?122:top,end,v)),true);
+      const around = fitted?22:30;
+      const rows = half?21:attached?26:fitted?34:53;
+      g.surface(around,rows,(u,v)=>frame(TAU*u,lerp(attached?122:top,end,v)),true);
       const cuff = (a,b,c,mat=cloth) => {
         part(c,mat);
-        strip((u,v)=>frame(TAU*u,lerp(a,b,v),.35),22,max(2,Math.ceil((b-a)*.58)));
+        strip((u,v)=>frame(TAU*u,lerp(a,b,v),.22+.09*sin(PI*v)),around,max(3,Math.ceil((b-a)*.8)));
       };
       const binding = id==='9729'?'#d62e23' : fleece?(id==='9700'?hemColour:'#f0e0c8'):
         id==='9696'?trim : tint(sleeveColour,-9);
-      if(!half||id==='9729') cuff(end,end+(half?1.45:4.2),binding,fleece?'knit':cloth);
+      if(!half||id==='9729') cuff(end,end+cuffHeight,binding,fleece?'knit':cloth);
       part(binding);
-      thread(u=>frame(TAU*u,end,.33),fleece?.59:.25,22);
+      thread(u=>frame(TAU*u,end,.21),fleece?.37:.14,around);
+      part(tint(binding,16));
+      thread(u=>frame(TAU*u,end+cuffHeight-.34,.31),.086,around);
+      if(!attached){
+        // The head of the sleeve is joined to the yoke around its inner arc.
+        part(id==='9696'?trim:tint(shade,-12));
+        thread(u=>frame(lerp(-PI/5,PI*1.2,u),top-11.25+9.25*sin(u*PI),.13),id==='9696'?.22:.089,26);
+      }
       if(!half&&shirt) {
         part('#ddd6c4','metal');
         g.oval(frame(.4,end+2, .77),[.45,.45,.28],[0,.4*s,0],8,4);
@@ -352,8 +497,10 @@
       [101,117,133].flatMap(y=>[[y,y+6,'#e6d3b8'],[y+6,y+8,'#b62920'],[y+8,y+10.5,'#e6a527']]);
     if(id==='9720'||id==='9735') yarnBands.forEach(([a,b,c])=>band(a,b,c));
     if(!sleeveless) sides.forEach(s=>{
+      g.arm(s);
       if(is('hybrid')) sleeve(s,true);
       sleeve(s);
+      g.arm(0);
     });
     // Shaped patch pockets with separate flaps and metal fastenings.
     function pocket(s,y,a,w,h,flap){
@@ -378,11 +525,31 @@
       pocket(s,108,.7,.64,12,true);
       pocket(s,133,.65,.53,9,s===1);
     });
-    if(is('coat','bomber','blouson','aviator','cardigan','hoodie')) sides.forEach(s=>{
+    if(id==='archive-leather') sides.forEach(s=>{
+      pocket(s,119,.72,.63,15.5,true);
+      part(hemColour);
+      const flap = (u,v)=>body(s*(.41+.62*u),119-v*(4.14+2.11*sin(PI*u)),1.12+sin(PI*v)*.45);
+      strip(flap,13,6);
       part(topstitch);
-      thread(t=>body(s*(.57+.39*t),lerp(113,102,t)-(is('coat')?10:0),.6),.54,13);
+      thread(u=>flap(u,.89),.095,13);
+      part('#8e8376','metal');
+      g.oval(body(s*.72,114.67,1.87),[.69,.67,.22],[0,s*.71,0],10,6);
     });
-    if(id==='9744'||id==='9694') pocket(1,134,.52,.43,9,false);
+    if(is('coat','bomber','blouson','aviator','cardigan')&&id!=='archive-leather'&&id!=='9685') sides.forEach(s=>{
+      const lip=(u,v)=>body(s*(.61+.33*v+.086*u),lerp(115,102,v)+.6*u-(is('coat')?10:0),.51+.27*sin(u*PI));
+      part(hemColour);
+      strip(lip,5,13);
+      part(topstitch);
+      thread(t=>lip(.86,t),.095,13);
+    });
+    if(id==='9744'||id==='9693') pocket(1,134,.62,.43,9,false);
+    if(id==='9694'){
+      part(hemColour);
+      strip((u,v)=>body(.39+.52*u,130.5+1.83*v,.52),10,3);
+      part('#a99e90','metal');
+      thread(t=>body(.4+.5*t,131.56,.69),.19,11);
+      g.box(body(.82,130.86,.96),[.49,1.9,.35],[0,.82,-.55]);
+    }
 
     // Small garment-specific motifs are stitched onto the curved cloth, so
     // the sides and reverse remain inspectable without a planar image decal.
@@ -396,6 +563,22 @@
       loop(x,y,r,r,colour,.32,back);
       print(sample(5,u=>[x+r*sin(2*TAU*u),y+r*cos(2*TAU*u)]),colour,.34,back);
     };
+    if(is('coat')){
+      // The left front of the archive coat carries a length of tonal threadwork.
+      const drawing = (points)=>print(points,'#595454',.117);
+      for(const shift of [0,.53]){
+        drawing([[11.9+shift,74],[15.8+shift,79],[19+shift,74],[19+shift,64],
+          [16.1+shift,60],[16.1+shift,70.2],[11.9+shift,74]]);
+        drawing([[15.8+shift,79],[15.8+shift,91],[20+shift,86],[20+shift,75]]);
+        drawing([[11.9+shift,74],[11.9+shift,67],[15.8+shift,62]]);
+      }
+      for(let i=0;i<38;i++){
+        const y=42+i*1.74;
+        const a=edge(y)+.018;
+        part(i%3===0?'#3f3e3f':'#333233');
+        thread(u=>body(a+u*(.5+.06*sin(i)),y+u*.84+.18*cos(u*7+i),.34),.075,8);
+      }
+    }
     if(id==='archive-boy-jumper'){
       for(const [x,y,w,h] of [[8.5,116,5.9,10.4],[19.3,121,5.2,22.4]]){
         loop(x,y,w,h,'#2b2724',.58);
@@ -428,17 +611,32 @@
       print([[6.4,133],[7.6,136],[9,134],[12,135]],'#87925c',.55);
     }
     if(id==='9703'){
-      for(const s of sides){
-        const slash=[[-11,122-12*s],[0,122],[11,122+12*s]];
-        print(slash,'#ccbb9e',1.85);
-        print(slash,'#a75042',1.1);
+      // Weathered union flag is screen printed, so its parts follow the
+      // surface instead of standing proud through the shirt on top.
+      const flag=(u,v)=>body(lerp(-.83,.83,u),lerp(94,144,v),.31);
+      part('#333746');
+      strip(flag,22,38);
+      for(const s of sides) for(const [width,colour,h] of [[.095,'#b9a88e',.42],[.058,'#83433e',.49]]){
+        part(colour);
+        strip((u,v)=>body(lerp(-.83,.83,v),119+s*(v-.5)*43+width*(u-.5)*48,h),4,38);
       }
-      for(const bar of [[[0,141],[0,103]],[[-12,122],[12,122]]]){
-        print(bar,'#d0c8ad',3.1);
-        print(bar,'#984337',2);
+      for(const [width,colour,h] of [[.23,'#bfad96',.54],[.17,'#8a453f',.65]]){
+        part(colour);
+        strip((u,v)=>body(lerp(-width,width,u),lerp(94,144,v),h),10,38);
+        strip((u,v)=>body(lerp(-.83,.83,u),119+(v-.5)*width*63,h+.05),22,12);
       }
     }
-    if(id==='9697'||id==='9693'){
+    if(id==='9693'){
+      motifs(12,136,2.18,'#aa7433');
+      print([[9,138],[11,136],[13,138],[15,136],[16,139]],'#b98c40',.51);
+      // Navy polo crest on the lower right panel.
+      const navy='#36394e';
+      for(let j=0;j<5;j++) print([[9,102+j*.46],[12,101+j*.47],[14,102+j*.58],[17,102+j*.35]],navy,.38);
+      print([[8,98],[10,101],[9,105],[8,107],[9,109],[11,107],[12,104],[16,103],[18,102],[17,99],[19,96]],navy,.65);
+      print([[12,104],[14,107],[12,109],[16,113]],navy,.48);
+      print([[16,102],[14,98],[15,96]],navy,.43);
+    }
+    if(id==='9697'){
       for(let k=0;k<13;k++){
         const x=(k%2?1:-1)*(9+4*sin(k*1.2)), y=138-3.24*k;
         const color=['#2e5372','#c48e37','#467465','#935235'][k%4];
@@ -475,6 +673,16 @@
     const stack = pieces.filter(p=>Object.prototype.hasOwnProperty.call(book,p.id));
     const order = layers[look?.id];
     if(order) stack.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
+    // Swapping shoes or adding a bag needn't undo the original buttoning.
+    if(look?.custom){
+      const matching = {
+        '9716,9696':'christmas-after-dark',
+        '9677,9685':'red-thread',
+        '9749,9696,9686':'fragile-utility',
+        '9703,9693':'compliance-optional'
+      }[stack.map(piece=>piece.id).join(',')];
+      if(matching) look={...look,id:matching};
+    }
     stack.forEach((piece,index)=>draw(g,piece,index,stack,look||{}));
   };
 })();

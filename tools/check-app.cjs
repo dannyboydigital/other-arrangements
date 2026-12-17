@@ -69,7 +69,22 @@ if(fs.existsSync(dailyFit)){
  for(const l of catalogue)assert.equal(l.manualOnly,l.items.some(id=>['9734','9736','9756'].includes(id)));
  for(const p of garmentIndex)assert.deepEqual(new Set(p.looks),new Set(edit.filter(l=>l.items.includes(p.id)).map(l=>l.id)));
  for(const piece of garmentIndex){assert.ok(piece.looks.length>0);assert.ok(piece.representativeImage&&fs.existsSync(root+'/'+piece.representativeImage));}
- for(const file of ['app.js','viewer.js','studio.js','model.js','lower.js','tailoring.js','accessories.js','software.js'])new vm.Script(fs.readFileSync(dailyFit+'/'+file,'utf8'));
+ for (const page of ['index.html','lookbook.html','studio.html']){
+   const html=fs.readFileSync(dailyFit+'/'+page,'utf8');
+   for(const [,filename] of html.matchAll(/(?:href|src)="([^"?#]+)/g)){
+     assert.ok(fs.existsSync(path.resolve(dailyFit,filename)),page+': missing '+filename);
+   }
+ }
+ const builder=vm.createContext({state:{pieceMap:new Map(garmentIndex.map(p=>[p.id,p]))}});
+ vm.runInContext(fs.readFileSync(dailyFit+'/builder.js','utf8'),builder);
+ for(const look of catalogue){
+   const slots=Array.from(builder.splitOutfit(look));
+   assert.equal(slots.length,8);
+   assert.deepEqual(slots.filter(Boolean).sort(),look.items.slice().sort(),look.id+' loses a piece in the editor');
+ }
+ for(const item of garmentIndex)assert.ok(builder.slotFor(item.id)>=0,item.name+' needs a slot');
+ assert.ok(!fs.readFileSync(dailyFit+'/viewer.js','utf8').includes('camera.pitch=clamp'));
+ for(const file of ['classic.js','cover.js','builder.js','app.js','viewer.js','studio.js','model.js','lower.js','tailoring.js','accessories.js','software.js'])new vm.Script(fs.readFileSync(dailyFit+'/'+file,'utf8'));
 }
 for(const file of ['app.js','flow-model.js'])new vm.Script(fs.readFileSync(root+'/'+file,'utf8'));
 if(process.argv.includes('--final')){

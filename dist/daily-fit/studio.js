@@ -1,7 +1,7 @@
 'use strict';
 // Orthographic studio with an ID and depth buffer. One draw produces both the
 // visible surfaces and exact hit tests, even where several garments overlap.
-FitParts.studio = function(canvas){
+FitParts.studio = function(canvas,refresh){
   const gl=canvas.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false});
   if(!gl) return null;
   const vertex=`#version 300 es
@@ -12,6 +12,14 @@ FitParts.studio = function(canvas){
     layout(location=4) in vec3 ink;
     layout(location=5) in float code;
     uniform vec3 center;
+    uniform bool shadowPass;
+    out vec3 fromLight;
+    // Fixed softbox relative to the camera. Pan and zoom never move the light.
+    vec3 lightView(vec3 p){
+      vec3 L=normalize(vec3(-.68,.92,.73));
+      vec3 x=normalize(vec3(L.z,0.,-L.x));
+      return vec3(dot(p,x)/87.,dot(p,cross(L,x))/119.,-dot(p,L)/160.);
+    }
     uniform vec2 scale;
     uniform vec4 rotation;
     out vec3 normal,local,base,dye;
@@ -24,6 +32,9 @@ FitParts.studio = function(canvas){
     void main(){
       vec3 p=orbit(pos-center);
       gl_Position=vec4(p.xy*scale,-p.z/260.,1.);
+      vec3 d=lightView(orbit(pos-vec3(0.,84.,0.)));
+      fromLight=d*.5+.5;
+      if(shadowPass)gl_Position=vec4(d,1.);
       normal=orbit(nor);local=pos;base=tint;dye=ink;
       finish=int(properties.x);pattern=int(properties.y);id=code;
     }`;
@@ -34,6 +45,25 @@ FitParts.studio = function(canvas){
     flat in float id;
     out vec4 color;
     uniform float focus;
+    in vec3 fromLight;
+    uniform highp sampler2DShadow shadowMap;
+    uniform sampler2D swatches;
+    uniform bool detailed;
+    // Normal offset and filtered depth comparisons keep thin stitching soft.
+    float visibility(float angle) {
+      vec3 here=fromLight;
+      here.z-=(.15+.51*(1.-max(0.,angle)))/320.;
+      vec2 stepUV=vec2(1./1536.);
+      if(!detailed)return texture(shadowMap,here);
+      vec2 dir=vec2(.86,.51);
+      float visible=0.;
+      for(int i=0;i<12;i++){
+        float r=.5+float(i)*.3;
+        visible+=texture(shadowMap,here+vec3(stepUV*r*dir,0.));
+        dir=mat2(-.73737,.67549,-.67549,-.73737)*dir;
+      }
+      return visible/12.;
+    }
     float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.103,.0973));q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
     float band(float v,float w){
       float pixel=clamp(fwidth(v)*.6,.005,.42);
@@ -57,42 +87,92 @@ FitParts.studio = function(canvas){
       if(pattern==6)return base*(.92+.15*band(uv.x/.45,.22));
       return base;
     }
+    // These are samples of the actual cloth in the lookbook. Remove the
+    // large-scale lighting in each sample and keep weave, nap and fine folds.
+    float fibre(vec2 st, float patchId){
+      vec2 cell=vec2(mod(patchId,4.),floor(patchId/4.));
+      vec2 coords=abs(fract(st*.5)*2.-1.);
+      vec2 uv=(cell+.085+.83*coords)*vec2(.25,.5);
+      vec3 weights=vec3(.25,.58,.17);
+      float fabric=dot(textureLod(swatches,uv,0.).rgb,weights);
+      float average=dot(textureLod(swatches,uv,4.2).rgb,weights);
+      return clamp((fabric-average)/max(average,.08),-.52,.55);
+    }
+    float softBox(vec3 v,vec3 centre,vec2 size) {
+      vec3 d=normalize(centre);
+      vec3 x=normalize(vec3(d.z,0.,-d.x));
+      vec2 q=vec2(dot(v,x),dot(v,cross(d,x)))/size;
+      return smoothstep(.0,.5,dot(v,d))*exp(-dot(q*q,q*q));
+    }
     void main(){
       vec3 N=normalize(normal+vec3(0.,0.,.00001));
       if(N.z<0.)N=-N;
       vec2 uv=vec2(local.x+local.z*.37,local.y);
       vec3 albedo=textile(uv);
-      float grain=hash(gl_FragCoord.xy)-.5;
-      if(finish==1||finish==6||finish==0){
-        float weave=sin(uv.x*16.+sin(uv.y*8.))*cos(uv.y*18.);
-        albedo*=1.+(grain+.3*weave)*(finish==1?.16:.085);
+      float grain=hash(floor(local.xy*17.+local.z*8.))-.5;
+      bool fabric=finish==0||finish==1||finish==6;
+      bool leather=finish==2;
+      bool hard=finish==3||finish==7;
+      bool porcelain=finish==5;
+      vec3 L=normalize(vec3(-.68,.92,.73));
+      vec3 F=normalize(vec3(.84,.22,.66));
+      vec3 R=normalize(vec3(.61,.45,-.58));
+      vec3 V=vec3(0.,0.,1.);
+      float rim=pow(1.-clamp(N.z,0.,1.),3.);
+      float nl=dot(N,L);
+      float vis=visibility(nl);
+      float key=max(0.,(nl+.15)/1.15);
+      float fill=max(0.,dot(N,F));
+      float edge=max(0.,dot(N,R));
+      float detail=0.;
+      if(fabric||leather){
+        float zone=local.y<86.?4.:0.;
+        if(finish==1)zone=1.;
+        if(finish==6)zone=2.;
+        if(leather)zone=3.;
+        if(finish==0&&local.y>87.&&base.r>.65&&base.r-base.b>.11)zone=5.;
+        if(finish==0&&local.y>87.&&base.r<.28)zone=6.;
+        if(finish==1&&base.r-base.g>.23)zone=7.;
+        vec2 st=vec2(local.x+.41*local.z+.48*sin(local.y*.18),-local.y+.31*local.z+.66*sin(.32*local.x));
+        detail=fibre(st/vec2(14.,26.)+.11,zone);
+        if(detailed)detail+=.67*fibre(st.yx/vec2(10.,7.)+.36,zone);
+        float yarn=sin(uv.x*15.+sin(uv.y*6.))*cos(uv.y*18.);
+        float weave=grain+(finish==6?.42:.18)*yarn;
+        albedo*=1.+detail*(leather?.63:.85)+weave*(finish==1?.15:leather?.045:.075);
       }
-      vec3 key=normalize(vec3(-.58,.83,.63));
-      vec3 fill=normalize(vec3(.65,.24,.72));
-      vec3 pearl=normalize(vec3(.65,.48,-.45));
-      vec3 H=normalize(key+vec3(0.,0.,1.));
-      float rough=finish==3?116.:finish==7?135.:finish==2?52.:finish==5?24.:10.;
-      float shine=finish==3?.93:finish==7?.62:finish==2?.32:finish==5?.22:finish==4?.055:.043;
-      float rim=pow(1.-N.z,3.);
-      float diffuse=.39+.66*max(0.,dot(N,key))+.22*max(0.,dot(N,fill))+.12*N.y;
-      vec3 lit=albedo*diffuse*vec3(1.02,1.,.99);
-      lit+=vec3(.78,.88,1.)*(.46*pow(max(0.,dot(N,pearl)),2.)+.06*rim);
-      lit+=vec3(1.,.946,.88)*shine*pow(max(0.,dot(N,H)),rough);
-      lit+=vec3(.83,.88,1.)*pow(max(0.,dot(N,normalize(vec3(.88,.17,.49)))),rough*.48)*shine*.72;
-      lit+=vec3(.9,.93,1.)*rim*(shine*.7+.08);
-      if(finish==3||finish==7){
-        vec3 r=reflect(vec3(0.,0.,-1.),N);
-        lit+=vec3(.57,.58,.6)*pow(abs(sin(4.5*r.x+1.4*r.y+.4)),12.)*(.28+.72*rim);
-        lit*=.82+.15*sin(14.*r.x);
+      vec3 ambient=vec3(.355,.366,.386)+vec3(.105)*N.y;
+      vec3 light=ambient+vec3(.63,.61,.58)*key*(.12+.88*vis)+vec3(.19,.203,.22)*fill;
+      vec3 lit=albedo*light;
+      float gloss=hard?134.:leather?52.:porcelain?23.:finish==4?25.:11.;
+      float shine=hard?.66:leather?.16:porcelain?.093:finish==4?.024:.016;
+      float spec=pow(max(0.,dot(N,normalize(L+V))),gloss);
+      vec3 reflection=reflect(-V,N);
+      float streak=softBox(reflection,vec3(-1.,.54,.42),vec2(.16,.7))+
+              .53*softBox(reflection,vec3(1.,.16,.1),vec2(.125,.64));
+      lit+=vec3(1.,.963,.92)*shine*(spec*vis+streak*(leather||hard?.86:.24));
+      lit+=vec3(.79,.88,1.)*(edge*edge*(porcelain?.25:.31)+rim*(fabric?.039:.057));
+      if(fabric){
+        // Velvet-like grazing scatter along woven fibres, with a matt centre.
+        float nap=pow(1.-N.z,2.)*(.15+.85*key*vis);
+        lit+=(.5+.5*albedo)*nap*(finish==1?.165:.076);
       }
+      if(leather||hard){
+        float lobe=pow(max(0.,dot(N,normalize(F+V))),gloss*.73);
+        lit+=vec3(.75,.84,.95)*shine*.55*lobe;
+        lit+=rim*(leather?.08:.19);
+        if(leather)lit*=1.+detail*.18;
+      }
+      if(hard)lit+=vec3(.38,.4,.43)*pow(abs(sin(4.5*reflection.x+1.4*reflection.y+.4)),12.)*(.21+.65*rim);
       if(finish==8){
         float r=length(local.xz);
         vec2 delta=vec2(abs(local.x)-14.,local.z+sign(local.x)*2.8-5.);
         float d=length(delta/vec2(10.,19.));
         lit=vec3(.35,.35,.36)*(1.-.38*r/50.+.045*sin(r*15.)+.07*grain);
         lit+=vec3(.12)*pow(max(0.,-local.z/50.),2.);
-        lit*=.95-.91*exp(-d*d)-.18*exp(-d*d*.25);
+        lit*=(.95-.91*exp(-d*d)-.18*exp(-d*d*.25))*(.62+.38*vis);
       }
+      vec3 peak=max(lit-.80,vec3(0.));
+      lit=min(lit,vec3(.80))+peak/(1.+peak*4.6);
       if(finish==9)lit=albedo;
       if(focus>0.&&id==focus)lit+=.065+.18*rim;
       color=vec4(lit,id/255.);
@@ -116,14 +196,16 @@ FitParts.studio = function(canvas){
       if(z>=1.){outputColor=vec4(0.);return;}
       vec3 c=texture(surface,uv).rgb;
       float ao=0.;
+      float gx=dFdx(z)*520.,gy=dFdy(z)*520.;
+      vec2 gradient=clamp(vec2(gx,gy),vec2(-.42),vec2(.42));
       vec2 d=vec2(.88,.47);
       for(int i=0;i<18;i++){
         float r=.12+float(i)/18.;
         float delta=(z-texture(depth,uv+texel*(radius*r)*d).r)*520.;
-        ao+=smoothstep(.1,1.7*r+.16,delta)*(1.-smoothstep(3.,15.,delta));
+        ao+=smoothstep(.13,1.8*r+.2,delta+dot(gradient,d)*radius*r)*(1.-smoothstep(3.,12.,abs(delta)));
         d=mat2(-.737,.676,-.676,-.737)*d;
       }
-      outputColor=vec4(c*(1.03-.84*ao/18.),1.);
+      outputColor=vec4(c*(1.012-.93*ao/18.),1.);
     }`;
   function program(v,f){
     const p=gl.createProgram();
@@ -156,7 +238,55 @@ FitParts.studio = function(canvas){
   }
   const uniform=(p,n)=>gl.getUniformLocation(p,n);
   gl.useProgram(post);gl.uniform1i(uniform(post,'surface'),0);gl.uniform1i(uniform(post,'depth'),1);
-  function render(mesh,camera){
+  const shadow=program(vertex,`#version 300 es
+    precision highp float;
+    void main(){}`);
+  const shadowTarget=gl.createFramebuffer(),shadowTex=gl.createTexture();
+  gl.bindFramebuffer(gl.FRAMEBUFFER,shadowTarget);
+  gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,shadowTex);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,1536,1536,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
+  for(const param of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,param,gl.LINEAR);
+  for(const param of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,param,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,shadowTex,0);
+  gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);
+  if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Shadow map unavailable');
+  gl.useProgram(shadow);gl.uniform1i(uniform(shadow,'shadowPass'),1);
+  gl.useProgram(scene);gl.uniform1i(uniform(scene,'shadowMap'),2);gl.uniform1i(uniform(scene,'swatches'),3);
+  const atlas=gl.createTexture(),paper=document.createElement('canvas');
+  paper.width=1024;paper.height=512;
+  const paint=paper.getContext('2d');
+  paint.fillStyle='#808080';paint.fillRect(0,0,1024,512);
+  const upload=()=>{
+    gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,atlas);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,paper);
+    gl.generateMipmap(gl.TEXTURE_2D);
+  };
+  upload();
+  // Swatches are small, plain textile regions of the owned reference photos.
+  // No whole outfit or silhouette is projected onto the garment.
+  const patches=[
+    ['christmas-after-dark',.390,.223,.089,.214],
+    ['shearling-blue',.412,.207,.069,.200],
+    ['red-thread',.54,.57,.104,.249],
+    ['chalk-line',.642,.236,.062,.189],
+    ['short-red',.548,.545,.077,.301],
+    ['short-red',.294,.25,.068,.165],
+    ['black-loose',.439,.209,.131,.242],
+    ['red-thread',.351,.236,.089,.195]
+  ];
+  const origins=new Map();
+  Promise.all(patches.map(async ([name,x,y,w,h],i)=>{
+    if(!origins.has(name))origins.set(name,new Promise(resolve=>{
+      const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>resolve(null);
+      img.src='../assets/looks/'+name+'.jpg';
+    }));
+    const img=await origins.get(name);
+    if(img)paint.drawImage(img,x*img.width,y*img.height,w*img.width,h*img.height,256*(i%4),256*(i>>2),256,256);
+  })).then(()=>{origins.clear();if(!gl.isContextLost()){upload();refresh?.()}});
+  let lastLight='';
+  function render(mesh,camera,moving=false){
     gl.bindFramebuffer(gl.FRAMEBUFFER,target);
     if(width!==canvas.width||height!==canvas.height){
       width=canvas.width;height=canvas.height;
@@ -170,9 +300,20 @@ FitParts.studio = function(canvas){
     gl.useProgram(scene);gl.bindVertexArray(vao);
     if(mesh!==last){
       gl.bindBuffer(gl.ARRAY_BUFFER,vbo);gl.bufferData(gl.ARRAY_BUFFER,mesh.vertices,gl.STATIC_DRAW);
-      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,mesh.indices,gl.STATIC_DRAW);last=mesh;
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,mesh.indices,gl.STATIC_DRAW);last=mesh;lastLight="";
     }
     const {yaw,pitch,center,span,highlight}=camera;
+    const key=yaw+'/'+pitch;
+    if(lastLight!==key){
+      gl.bindFramebuffer(gl.FRAMEBUFFER,shadowTarget);
+      gl.viewport(0,0,1536,1536);gl.clear(gl.DEPTH_BUFFER_BIT);
+      gl.useProgram(shadow);
+      gl.uniform4f(uniform(shadow,'rotation'),Math.cos(yaw),Math.sin(yaw),Math.cos(pitch),Math.sin(pitch));
+      gl.drawElements(gl.TRIANGLES,mesh.indices.length,gl.UNSIGNED_INT,0);
+      gl.bindFramebuffer(gl.FRAMEBUFFER,target);gl.viewport(0,0,width,height);gl.useProgram(scene);
+      lastLight=key;
+    }
+    gl.uniform1i(uniform(scene,'detailed'),moving?0:1);
     gl.uniform3fv(uniform(scene,'center'),center);
     gl.uniform4f(uniform(scene,'rotation'),Math.cos(yaw),Math.sin(yaw),Math.cos(pitch),Math.sin(pitch));
     gl.uniform2f(uniform(scene,'scale'),2*height/width/span,2/span);

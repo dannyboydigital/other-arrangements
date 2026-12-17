@@ -21,7 +21,51 @@ window.FitParts = (() => {
   }
   const finishes=['cloth','knit','leather','metal','rubber','skin','denim','glass','platform','light'];
   const patterns=['plain','stripe','breton','check','window','argyle','rib'];
-  function geometry(ids, only) {
+  function geometry(ids, only, pocket) {
+    let sleeve=0,upperBody=false;
+    // Place the garment patterns, bag and body in the same relaxed pose
+    // before computing surface normals. The stand and flat prints stay level.
+    const hood=ids.includes('9717');
+    const ramp=(a,b,x)=>{const d=Math.max(0,Math.min(1,(x-a)/(b-a)));return d*d*(3-2*d)};
+    function pose(p) {
+      if(only||material[8]===255)return p;
+      let [x,y,z]=p;
+      // Blend the bent elbow into the upper arm and carry the wrist into
+      // the pocket. All cloth layers follow the same underlying arm.
+      const turnIn=pocket&&sleeve===1;
+      if(turnIn){
+        const flex=ramp(124,108,y),hand=ramp(95,83,y);
+        const u=x-27,dy=y-116;
+        const a=-.435*flex,b=-.665*flex;
+        const v=dy*Math.cos(a)-z*Math.sin(a);
+        const w=dy*Math.sin(a)+z*Math.cos(a);
+        x=27+u*Math.cos(b)-v*Math.sin(b)+3.0*ramp(145,119,y);
+        y=116+u*Math.sin(b)+v*Math.cos(b)+.6*flex;
+        z=w-.4*flex-17.5*hand;
+        x+=.7*hand;y-=1.3*hand;
+      }else if(pocket&&upperBody&&sleeve===0&&x>0){
+        const lift=ramp(0,18,x)*ramp(125,94,y)*ramp(70,85,y);
+        y+=lift*(8.35+1.15*Math.sin(z*.68));
+        z+=lift*1.35*Math.sin(y*1.12-.23*x);
+      }
+      const ax=Math.abs(x);
+      const arm=turnIn?0:ramp(18,27,ax)*ramp(148,121,y)*ramp(62,78,y);
+      const wrist=arm*ramp(119,82,y);
+      const neck=ramp(146,164,y);
+      const upper=ramp(64,113,y),waist=ramp(10,96,y)*ramp(152,93,y);
+      const drop=ramp(8,29,ax)*ramp(104,143,y)*ramp(156,145,y);
+      const elbow=arm*ramp(94,115,y);
+      // Slight counterturn of the shoulders and head, weight over one leg.
+      const ang=.07*waist-.075*upper-.145*neck;
+      const c=Math.cos(ang),s=Math.sin(ang);
+      const X=x*(1-.054*upper*(1-neck)) - 2.5*waist + upper*.61
+         + (x>0 ? 1.29*elbow-4.26*wrist : .49*wrist-.28*elbow);
+      const Y=y-2.45*drop - .047*x*upper + .029*x*waist
+         + (x>0?2.6*wrist:0) - .037*z*neck;
+      const Z=z+.78*upper + (x>0?4.9*wrist-1.24*elbow:.35*wrist)
+         + 1.46*ramp(4,43,y)*ramp(87,45,y)*ramp(0,9,x);
+      return [X*c+Z*s,Y,Z*c-X*s];
+    }
     let vertices=new Float32Array(15*16384),indices=new Uint32Array(60000);
     let n=0,k=0,material,hidden,world=p=>p;
     const min=[Infinity,Infinity,Infinity],max=min.map(()=>-Infinity);
@@ -31,7 +75,7 @@ window.FitParts = (() => {
         const more=new Float32Array(vertices.length*2);
         more.set(vertices);vertices=more;
       }
-      const pt=world(p);
+      const pt=pose(world(p));
       for(let d=0;d<3;d++) {
         vertices[offset+d]=pt[d];
         min[d]=Math.min(min[d],pt[d]);max[d]=Math.max(max[d],pt[d]);
@@ -49,9 +93,12 @@ window.FitParts = (() => {
       for(const start of [i,j,m]){v[start+3]+=nx;v[start+4]+=ny;v[start+5]+=nz}
     }
     const g={
+      arm(side){sleeve=side},
+      top(value){upperBody=value},
       part(id,color,finish='cloth',pattern='plain',secondary='#eeeeee'){
         hidden=only && only!==id;
         const code=id==='base'?255:id==null?0:ids.indexOf(id)+1;
+        if(finish==='skin')color=hood?'#79787a':'#aaa9aa';
         material=[...rgb(color),Math.max(0,finishes.indexOf(finish)),Math.max(0,patterns.indexOf(pattern)),...rgb(secondary),code];
       },
       group(center,rotation,callback){
@@ -132,6 +179,7 @@ window.FitParts = (() => {
     g.part(null,'#d2cec4','skin');
     g.loft([[97,0,0,14.6,9],[109,0,0,14.4,9],[128,0,0,17.2,10.2],[137,0,0,18,10.7],[142,0,0,19,9.2],[145,0,0,18,7.9],[148,0,0,11,6.2],[150,0,0,5.7,5.4]]);
     for(const s of [-1,1]){
+      g.arm(s);
       const grip=s===-1&&pieces.some(p=>['9759','9766'].includes(p.id));
       g.loft([[90,s*30,3.5,2.45,3.4],[93,s*30,3,2.5,3.4],[97,s*29.6,2.4,2.8,3.5],[108,s*28.5,.7,4,4.6],[113,s*27.6,.25,4.1,4.6],[118,s*27,0,3.9,4.35],[129,s*24.5,0,4.8,5.35],[138,s*21.2,0,5.8,5.9],[142,s*20,0,5.2,5.1],[145,s*19,0,2.6,3]],22);
       g.group([30*s,92,3],[0,-s*.25,s*.04],()=>{
@@ -163,11 +211,14 @@ window.FitParts = (() => {
     }
   }
   function make(pieces,look,only){
-    const g=geometry(pieces.map(p=>p.id),only);
+    const ids=pieces.map(p=>p.id);
+    const pocket=['christmas-after-dark','short-red','sleeve-study','night-accounts','black-loose','yellow-note','tartan-softened','service-hatch','print-without-noise'].includes(look?.id)||
+      (look?.custom&&ids.includes('9732')&&(ids.includes('9696')||ids.includes('9695')));
+    const g=geometry(ids,only,pocket);
     if(!only){pedestal(g);body(g,pieces)}
     const modules=window.FitParts;
-    modules.lower(g,pieces,look);
-    modules.tops(g,pieces,look);
+    g.arm(0);modules.lower(g,pieces,look,only);
+    g.top(true);modules.tops(g,pieces,look);g.top(false);
     modules.accessories(g,pieces,look);
     return g.done();
   }

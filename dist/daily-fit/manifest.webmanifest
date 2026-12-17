@@ -1,6 +1,6 @@
 {
-  "name": "The Daily Fit",
-  "short_name": "Daily Fit",
+  "name": "Other Arrangements",
+  "short_name": "Arrangements",
   "description": "Outfits from Daniel's actual wardrobe.",
   "start_url": "./",
   "display": "standalone",

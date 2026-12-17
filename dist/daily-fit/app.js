@@ -58,7 +58,7 @@ const inRotation=()=>state.looks.filter(l=>!l.manualOnly);
 let viewer;
 const resolveLook=id=>state.looks.find(l=>l.id===id);
 const forPiece=p=>resolveLook(p.representativeLook);
-const wearLog=piece=>state.wears.filter(w=>piece.looks.includes(w.id));
+const wearLog=piece=>state.wears.filter(w=>resolveLook(w.id)?.items.includes(piece.id));
 function openModal(id){
   const dialog=el(id);
   viewer?.modal(true);
@@ -73,20 +73,25 @@ function buildFit(){
   if(ranked.length>1)ranked=ranked.filter(x=>x.look!==state.current);
   const top=ranked.filter(x=>x.score>=ranked[0].score-3).slice(0,4);
   el('builderDialog').close();
+  if(!top.length)return;
   displayLook(top[Math.floor(Math.random()*top.length)].look);
 }
 function displayLook(look){
+  stopEditing();
   viewer?.collapse();
   showTab('builder');
   el('room').hidden=false;
   state.current=look;
   const pieces=look.items.map(id=>state.pieceMap.get(id));
-  el('lookNumber').textContent=look.manualOnly?'From Pieces':'Look '+pad(inRotation().indexOf(look)+1);
+  el('lookNumber').textContent=look.custom?'Your fit':look.manualOnly?'From Pieces':'Look '+pad(inRotation().indexOf(look)+1);
   el('lookTotal').textContent=look.manualOnly?'':'/ '+pad(inRotation().length);
   el('lookTitle').textContent=look.title;
   el('lookTitle').classList.toggle('long',look.title.length>14);
   el('lookImage').src=look.image;
-  el('lookImage').alt=look.title+' in the lookbook';
+  el('photo').querySelector('span').firstChild.textContent=look.custom?'Your fit ':'Original ';
+  el('photo').setAttribute('aria-label',look.custom?'Open fit preview':'Open original lookbook photo');
+  el('sourceDialog').querySelector('small').hidden=!!look.custom;
+  el('lookImage').alt=look.title+(look.custom?' on the mannequin':' in the lookbook');
   syncButtons();
   const list=el('pieceList');
   forgetPrints(list);list.replaceChildren();list.scrollLeft=0;
@@ -101,7 +106,7 @@ function displayLook(look){
     list.append(card);printPiece(card.querySelector('img'),piece,forPiece(piece));
   });
   try{
-    if(!viewer)viewer=createTurntable(openPiece);
+    if(!viewer)viewer=createTurntable(id=>draft?openEditor(id):openPiece(id));
     viewer.show(look,pieces);
   }catch(err){
     console.error(err);
@@ -147,7 +152,7 @@ function markWorn(){
 }
 function emptyNode(){return document.querySelector('#emptyTemplate').content.cloneNode(true)}
 function miniLook(look){const b=document.createElement('button');b.className='mini-look';b.innerHTML=`<img src="${look.image}" alt="${escapeHtml(look.title)}"><b>${escapeHtml(look.title)}</b><small>${look.items.length} pieces</small>`;b.addEventListener('click',()=>displayLook(look));return b}
-function renderRotation(){const saved=state.looks.filter(l=>state.favourites.has(l.id));const savedBox=document.querySelector('#savedLooks');savedBox.innerHTML='';saved.length?saved.forEach(l=>savedBox.append(miniLook(l))):savedBox.append(emptyNode());document.querySelector('#savedCount').textContent=`${saved.length} looks`;document.querySelector('#savedStat').textContent=saved.length;const grouped=new Map();state.wears.filter(w=>resolveLook(w.id)).forEach(w=>{const row=grouped.get(w.id)||{count:0,date:w.date};row.count++;if(w.date>row.date)row.date=w.date;grouped.set(w.id,row)});const wornBox=document.querySelector('#wornLooks');wornBox.innerHTML='';if(!grouped.size)wornBox.append(emptyNode());[...grouped.entries()].sort((a,b)=>b[1].date.localeCompare(a[1].date)).forEach(([id,data])=>{const l=state.looks.find(x=>x.id===id);if(!l)return;const row=document.createElement('button');row.className='wear-row';row.onclick=()=>displayLook(l);row.innerHTML=`<img src="${l.image}" alt=""><div><b>${escapeHtml(l.title)}</b><span>Last worn ${formatDate(data.date)}</span></div><em>×${data.count}</em>`;wornBox.append(row)});document.querySelector('#wornCount').textContent=`${grouped.size} looks`;document.querySelector('#wornStat').textContent=state.wears.filter(w=>resolveLook(w.id)).length;const pieceIds=new Set(state.wears.flatMap(w=>state.looks.find(l=>l.id===w.id)?.items||[]));document.querySelector('#streakStat').textContent=pieceIds.size}
+function renderRotation(){const saved=state.looks.filter(l=>state.favourites.has(l.id));const savedBox=document.querySelector('#savedLooks');savedBox.innerHTML='';saved.length?saved.forEach(l=>savedBox.append(miniLook(l))):savedBox.append(emptyNode());document.querySelector('#savedCount').textContent=`${saved.length} look${saved.length===1?"":"s"}`;document.querySelector('#savedStat').textContent=saved.length;const grouped=new Map();state.wears.filter(w=>resolveLook(w.id)).forEach(w=>{const row=grouped.get(w.id)||{count:0,date:w.date};row.count++;if(w.date>row.date)row.date=w.date;grouped.set(w.id,row)});const wornBox=document.querySelector('#wornLooks');wornBox.innerHTML='';if(!grouped.size)wornBox.append(emptyNode());[...grouped.entries()].sort((a,b)=>b[1].date.localeCompare(a[1].date)).forEach(([id,data])=>{const l=state.looks.find(x=>x.id===id);if(!l)return;const row=document.createElement('button');row.className='wear-row';row.onclick=()=>displayLook(l);row.innerHTML=`<img src="${l.image}" alt=""><div><b>${escapeHtml(l.title)}</b><span>Last worn ${formatDate(data.date)}</span></div><em>×${data.count}</em>`;wornBox.append(row)});document.querySelector('#wornCount').textContent=`${grouped.size} look${grouped.size===1?"":"s"}`;document.querySelector('#wornStat').textContent=state.wears.filter(w=>resolveLook(w.id)).length;const pieceIds=new Set(state.wears.flatMap(w=>state.looks.find(l=>l.id===w.id)?.items||[]));document.querySelector('#streakStat').textContent=pieceIds.size}
 function formatDate(iso){return new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short'}).format(new Date(iso))}
 
 function tagStrength(look,tag){return look._tags.weather[tag]||look._tags.occasion[tag]||look._tags.vibe[tag]||0}
@@ -174,6 +179,7 @@ function openPiece(id){
   const looks=piece.looks.map(resolveLook).filter(Boolean);
   const log=wearLog(piece);
   const manual=looks.every(l=>l.manualOnly);
+  const on=state.current.items.includes(id);
   const body=el('pieceDialogContent');
   body.innerHTML=`<div class="print detail">
       <div class="print-image"><img alt="${escapeHtml(piece.name)}"></div>
@@ -181,11 +187,13 @@ function openPiece(id){
       <div class="meta"><span>${piece.category} &nbsp; / &nbsp; ${pad(state.pieces.indexOf(piece)+1)}</span>
       <span>${log.length?log.length+' wear'+(log.length===1?'':'s')+' · '+formatDate(log[0].date):'No wears logged'}</span></div>
     </div>
-    <button class="build-around">${manual?'View this look':'Build a fit around this'}</button>
+    <button class="build-around" id="tryOn">${on?'Swap this piece':'Try on'}</button>
+    <button class="suggest-around">${manual?'View this look':'Suggest a fit around this'}</button>
     <h3>${looks.length===1?'In one look':'In '+looks.length+' looks'}</h3>
     <div class="piece-look-strip">${looks.map(l=>`<button data-look-id="${l.id}"><img src="${l.image}" alt="" loading="lazy"><span>${escapeHtml(l.title)}</span></button>`).join('')}</div>`;
   printPiece(body.querySelector('img'),piece,forPiece(piece),true);
-  body.querySelector('.build-around').onclick=()=>{
+  el('tryOn').onclick=()=>{el('pieceDialog').close();openEditor(id)};
+  body.querySelector('.suggest-around').onclick=()=>{
     el('pieceDialog').close();
     if(manual)return displayLook(looks[0]);
     state.pinnedPiece=piece.id;
@@ -225,7 +233,7 @@ function setupEvents(){
       };
     });
   });
-  el('openBuild').onclick=()=>openModal('builderDialog');
+  setupBuilder();el('openBuild').onclick=()=>openEditor();el('suggest').onclick=()=>openModal('builderDialog');
   el('fitForm').onsubmit=e=>{e.preventDefault();buildFit()};
   el('prev').onclick=()=>stepLook(-1);el('next').onclick=()=>stepLook(1);
   el('shuffle').onclick=()=>stepLook(1+Math.floor(Math.random()*(inRotation().length-1)));
@@ -235,7 +243,7 @@ function setupEvents(){
   el('photo').onclick=()=>{
     const look=state.current;
     el('sourceImage').src=look.image;el('sourceImage').alt=look.title;
-    el('sourceName').textContent=look.title;el('styling').textContent=look.wear||look.why;
+    el('sourceName').textContent=look.title;el('styling').textContent=look.custom?look.items.map(id=>state.pieceMap.get(id).name).join(' · '):look.wear||look.why;
     openModal('sourceDialog');
   };
   document.querySelectorAll('dialog').forEach(dialog=>{
@@ -251,15 +259,25 @@ function setupEvents(){
     };
   });
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+  function refreshHistory(){
+    if(!state.current)return;
+    state.favourites=new Set(storage.read('dailyFit:favourites',[]));
+    state.wears=storage.read('dailyFit:wears',[]);
+    loadFits();syncButtons();
+    if(el('view-rotation').classList.contains('active'))renderRotation();
+    if(el('view-wardrobe').classList.contains('active'))renderWardrobe();
+  }
+  window.addEventListener('pageshow',e=>{if(e.persisted)refreshHistory()});
+  window.addEventListener('storage',e=>{if(e.key?.startsWith('dailyFit:'))refreshHistory()});
   document.addEventListener('keydown',e=>{
-    if(!state.current||e.defaultPrevented||document.querySelector('dialog[open]')||!el('view-builder').classList.contains('active'))return;
+    if(draft||!state.current||e.defaultPrevented||document.querySelector('dialog[open]')||!el('view-builder').classList.contains('active'))return;
     if(e.key==='ArrowLeft'||e.key==='ArrowRight')stepLook(e.key==='ArrowLeft'?-1:1);
   });
 }
 async function init(){
   setupEvents();
   async function load(file){
-    const r=await fetch(file+'.json?v=6',{cache:'no-store'});
+    const r=await fetch(file+'.json?v=8',{cache:'no-store'});
     if(!r.ok)throw Error('Could not load '+file);
     return r.json();
   }
@@ -271,12 +289,12 @@ async function init(){
     state.looks.forEach(l=>{l._text=textFor(l);l._tags=tagsFor(l)});
     const categories=[...new Set(state.pieces.map(p=>p.category))].sort();
     categories.forEach(c=>el('pieceCategory').add(new Option(c,c)));
-    el('openBuild').disabled=false;
+    loadFits();el('openBuild').disabled=false;el('suggest').disabled=false;
     el('buildButton').disabled=false;
-    el('buildButton').textContent='Build today’s fit';
+    el('buildButton').textContent='Suggest a look';
     el('loading').hidden=true;
     const tab=document.querySelector('[data-tab].active').dataset.tab;
-    displayLook(resolveLook('short-red')||state.looks[0]);
+    displayLook(resolveLook(new URLSearchParams(location.search).get('look'))||resolveLook('short-red')||state.looks[0]);
     if(tab!=='builder')showTab(tab);
   }catch(error){
     el('loading').hidden=true;el('loadError').hidden=false;

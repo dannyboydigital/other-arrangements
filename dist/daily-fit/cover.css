@@ -1,0 +1,34 @@
+@font-face{font-family:Hand;src:url('../assets/fonts/NothingYouCouldDo.ttf') format('truetype');font-display:swap}
+*{box-sizing:border-box}html{background:#09090a;color:#f7f6f2}body,h1,h2{margin:0}
+body{background:radial-gradient(ellipse at 54% 44%,#1b1b1d,transparent 65%);font-family:Hand,"Bradley Hand",cursive}
+body:after{content:"";position:fixed;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='154' height='154'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.79' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");opacity:.085;pointer-events:none}
+main{min-height:100vh;min-height:100svh;display:grid;align-content:center;justify-items:center;padding:calc(4vh + env(safe-area-inset-top)) 0 calc(5vh + env(safe-area-inset-bottom))}
+h1{width:clamp(162px,min(21vw,30vh),330px);transform:rotate(-4deg);margin-bottom:4.1vh}h1 img{display:block;width:100%}
+nav{display:flex;align-items:center;justify-content:center;gap:clamp(32px,8vw,158px)}
+a{display:block;position:relative;text-decoration:none;color:inherit;text-align:center;--width:min(38vw,49vh,560px);width:var(--width);-webkit-tap-highlight-color:transparent}
+.art{height:calc(var(--width)*1.18);position:relative;display:grid;place-items:center;transition:transform .4s cubic-bezier(.24,.8,.36,1)}
+.print{position:absolute;background:#f5f3ec;padding:3% 3% 2%;box-shadow:0 10px 25px #000a,inset 0 0 1px #fff;transform:rotate(-6deg) translateX(-2%);width:70%}
+.print img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:#eae9ec}
+.print .caption{height:auto;width:70%;margin:5% auto 1%;aspect-ratio:auto;background:none;max-height:calc(var(--width)*.09)}
+.spare{transform:rotate(9deg) translate(7%,2%);opacity:.92;padding-bottom:12%}
+.main:before{content:"";position:absolute;top:-4.5%;height:10%;width:47%;left:27%;transform:rotate(3deg);background:linear-gradient(5deg,#d4c39bc4,#efdfb9c4 48%,#eedeb8c4);clip-path:polygon(0 0,99% 0,98% 20%,100% 38%,98% 54%,100% 81%,99% 100%,1% 100%,2% 84%,0 62%,1% 46%,0 20%,1% 11%)}
+.room .art{background:radial-gradient(ellipse closest-side,#545357 0%,#29292c 58%,transparent 100%)}
+.room .art:before{content:"";position:absolute;inset:85% 9% 0;background:radial-gradient(ellipse,#000,transparent 68%)}
+canvas,.still{height:100%;width:100%;position:absolute;inset:0;object-fit:contain;pointer-events:none}
+canvas{opacity:0;transition:opacity .28s}.still{height:88%;width:76%;inset:6% 12%;transform:rotate(4deg);object-fit:contain;background:#eeeeef;border:9px solid #f6f4ee}
+.ready canvas{opacity:1}.ready .still{display:none}
+.orbit{width:21%;position:absolute;top:39%;left:78%;transform:rotate(-12deg);pointer-events:none}
+h2{display:inline-block;position:relative;font:normal clamp(22px,calc(var(--width)*.098),58px)/1.2 Hand,"Bradley Hand",cursive;letter-spacing:-.04em;transform:rotate(-3deg);white-space:nowrap;margin-top:3.5vh;-webkit-text-stroke:.4px}
+h2:after{content:"";position:absolute;width:100%;height:5%;border-radius:50%;background:currentColor;bottom:-8%;left:0;transform-origin:left;transform:scaleX(0) rotate(-1deg);transition:transform .28s}
+a:hover .art,a:focus-visible .art{transform:scale(1.045) rotate(1deg)}a:hover h2:after,a:focus-visible h2:after{transform:scaleX(1) rotate(-1deg)}
+a:focus-visible{outline:1px dashed white;outline-offset:10px}
+@media(max-aspect-ratio:4/5){
+  main{padding:calc(3svh + env(safe-area-inset-top)) 0 calc(5svh + env(safe-area-inset-bottom))}
+  h1{width:min(48vw,22svh);margin-bottom:3.4svh}
+  nav{flex-direction:column;gap:2.9svh}
+  a{--width:min(68vw,26svh);width:82vw}
+  .art{width:var(--width);margin:auto}
+  h2{font-size:clamp(22px,3.55svh,44px);margin-top:1.2svh}
+}
+@media(orientation:landscape) and (max-height:560px){h1{width:25vh;margin-bottom:2vh}a{--width:46vh}h2{font-size:6vh;margin-top:2vh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -64,7 +64,7 @@
     let canvas=$('turntable'),renderer,mesh,software=false,active=true;
     let spin=false,drag=null,velocity=0,frame,previous=0,zoom=1,pan=0;
     let current=[],hover=0,hidden=false,painted=false;
-    const camera={yaw:.29,pitch:.15,center:[0,84,0],span:211,highlight:0};
+    const camera={yaw:.17,pitch:.105,center:[0,84,0],span:211,highlight:0};
     const stage=$('stage'),tip=$('hoverName');
     function fallback(){
       if(software)throw Error('Canvas unavailable');
@@ -73,13 +73,13 @@
       software=true;renderer=FitParts.software(canvas);
       bind();
     }
-    try{renderer=FitParts.studio(canvas)}catch(e){console.warn('Starting software renderer',e)}
+    try{renderer=FitParts.studio(canvas,queue)}catch(e){console.warn('Starting software renderer',e)}
     if(!renderer)fallback();else bind();
     function draw(moving=false){
       if(!mesh||!active||hidden)return;
       const w=canvas.clientWidth,h=canvas.clientHeight;
       if(!w||!h)return;
-      const dpi=Math.min(moving?(software?540:920)/h:(software?1120:1730)/h,Math.max(1.6,devicePixelRatio||1),2.5);
+      const dpi=Math.min(moving?(software?500:960)/h:(software?1150:2048)/h,Math.max(2,devicePixelRatio||1),2.8);
       const width=Math.round(w*dpi),height=Math.round(h*dpi);
       if(width!==canvas.width||height!==canvas.height){canvas.width=width;canvas.height=height}
       camera.span=Math.max(211,112*h/w)/zoom;
@@ -112,7 +112,7 @@
       stage.classList.add('touched');queue();
     }
     function reset(){
-      spinning(false);zoom=1;pan=0;camera.yaw=0;camera.pitch=.15;
+      spinning(false);zoom=1;pan=0;camera.yaw=0;camera.pitch=.105;
       queue();
     }
     function at(event){
@@ -146,7 +146,7 @@
       canvas.addEventListener('pointerdown',e=>{
         if(!e.isPrimary||e.button!==0)return;
         spinning(false);highlight(0);canvas.setPointerCapture(e.pointerId);
-        drag={id:e.pointerId,x:e.clientX,y:e.clientY,last:e.clientX,angle:camera.yaw,pitch:camera.pitch,pan,time:e.timeStamp,speed:0,moved:false};
+        drag={id:e.pointerId,x:e.clientX,y:e.clientY,last:e.clientX,angle:camera.yaw,pan,time:e.timeStamp,speed:0,moved:false};
       });
       canvas.addEventListener('pointermove',e=>{
         if(!drag){
@@ -160,7 +160,7 @@
         const gain=tau/Math.max(340,canvas.clientWidth*.87);
         camera.yaw=drag.angle+gain*dx;
         if(zoom>1)pan=clamp(drag.pan+dy*camera.span/canvas.clientHeight,-84+95/zoom,99-95/zoom);
-        else camera.pitch=clamp(drag.pitch-dy*.003,-.14,.63);
+
         const delta=Math.max(8,e.timeStamp-drag.time);
         drag.speed=.45*drag.speed+.55*gain*(e.clientX-drag.last)/delta;
         drag.last=e.clientX;drag.time=e.timeStamp;queue();
@@ -190,8 +190,7 @@
         if(e.key==='ArrowLeft'||e.key==='ArrowRight')camera.yaw+=(e.key==='ArrowLeft'?-1:1)*Math.PI/8;
         if(e.key==='ArrowUp'||e.key==='ArrowDown'){
           const dir=e.key==='ArrowUp'?1:-1;
-          if(zoom===1)camera.pitch=clamp(camera.pitch+dir*.12,-.14,.63);
-          else pan=clamp(pan+dir*15,-84+95/zoom,99-95/zoom);
+          if(zoom>1)pan=clamp(pan+dir*15,-84+95/zoom,99-95/zoom);
         }
         stage.classList.add('touched');queue();
       });
@@ -215,9 +214,9 @@
     if(window.ResizeObserver)new ResizeObserver(queue).observe(stage);
     document.addEventListener('visibilitychange',queue);
     return {
-      show(look,pieces){
-        highlight(0);current=pieces;drag=null;velocity=0;zoom=1;pan=0;
-        camera.yaw=.29;camera.pitch=.15;
+      show(look,pieces,keep=false){
+        highlight(0);current=pieces;drag=null;velocity=0;
+        if(!keep){zoom=1;pan=0;camera.yaw=.17}
         mesh=FitParts.make(pieces,look);
         draw();
       },

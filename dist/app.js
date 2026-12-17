@@ -1,6 +1,13 @@
 'use strict';
 (() => {
-  const data=window.OA_DATA,model=window.OA_FLOW,byId=new Map(data.looks.map(l=>[l.id,l])),pieces=new Map(data.pieces.map(p=>[p.id,p]));
+  const source=window.OA_DATA;
+  // Leave the original archive and its deep links intact. Only show the Edit
+  // in the lookbook reached from the two-way entrance.
+  const archive=location.hash==='#explore'||source.looks.some(l=>l.collection==='explore'&&location.hash==='#look-'+l.id);
+  const edited=source.looks.filter(l=>l.collection==='core'&&!l.items.some(id=>['9734','9736','9756'].includes(id)));
+  const data=archive?source:{...source,looks:edited.map(l=>({...l,related:l.related.filter(id=>edited.some(r=>r.id===id))})),pieces:source.pieces.filter(p=>edited.some(l=>l.items.includes(p.id)))};
+  const extra=document.querySelector('[data-view="explore"]');if(extra){extra.hidden=!archive;extra.style.display=archive?'':'none';}
+  const model=window.OA_FLOW,byId=new Map(data.looks.map(l=>[l.id,l])),pieces=new Map(data.pieces.map(p=>[p.id,p]));
   const main=document.querySelector('main'),dialog=document.querySelector('#photo-dialog'),filters=document.querySelector('#filter-dialog');
   const state={view:'core',palette:'all',direction:'all',piece:'all',index:0};
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -24,7 +31,7 @@
     document.querySelectorAll('[data-toggle-notes]').forEach(b=>{b.setAttribute('aria-pressed',String(notes));b.textContent='Notes '+(notes?'On':'Off');});
   }
   function updateDetails(){
-    const l=current();if(!l){active.innerHTML='';live.textContent='';detailsOpen.disabled=flowSave.disabled=true;return;}
+    const l=current();const fitting=document.getElementById('try3d');if(fitting)fitting.href='./daily-fit/studio.html'+(l?.collection==='core'?'?look='+encodeURIComponent(l.id):'');if(!l){active.innerHTML='';live.textContent='';detailsOpen.disabled=flowSave.disabled=true;return;}
     const t=data.themes.find(t=>t.id===l.theme),colour=data.palettes.find(p=>p.id===l.palette).title;
     const pdf=window.OA_STANDALONE?(data.pdf?.webUrl||data.pdf?.libraryUrl):data.pdf?.url;
     const pdfLink=pdf?'<a id="pdf-link" href="'+esc(pdf+(window.OA_STANDALONE?'':'#page='+l.pdfPage))+'" target="_blank" rel="noopener">PDF</a>':'';
@@ -131,7 +138,11 @@
     else if(b.hasAttribute('data-browse'))location.hash='#core';
     else if(b.hasAttribute('data-save')){
       const id=b.dataset.save;saved.has(id)?saved.delete(id):saved.add(id);let durable=true;
-      try{localStorage.setItem('other-arrangements-saved',JSON.stringify([...saved]));}catch{durable=false;}
+      try{
+        const previous=JSON.parse(localStorage.getItem('other-arrangements-saved')||'[]');
+        const retained=Array.isArray(previous)?previous.filter(id=>!byId.has(id)):[];
+        localStorage.setItem('other-arrangements-saved',JSON.stringify([...new Set([...retained,...saved])]));
+      }catch{durable=false;}
       if(state.view==='saved')render();else{updateDetails();syncFilters();}
       toast(saved.has(id)?(durable?'Saved on this device':'Saved for this visit'):'Removed from saved');
     }else if(b.hasAttribute('data-jump')){const h='#look-'+b.dataset.jump;if(location.hash===h)route();else location.hash=h;}

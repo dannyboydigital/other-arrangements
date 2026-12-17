@@ -1,14 +1,22 @@
 # Other Arrangements
 
-A personal autumn and winter style zine by Dannyboydigital. Browse 107 new outfits from one existing wardrobe: 47 core looks, 60 further arrangements and 110 itemised pieces.
+A personal lookbook by Dannyboydigital, with two ways to explore The Edit.
 
-**[Open the lookbook](https://dannyboydigital.github.io/other-arrangements/)** · **[Download the PDF](https://dannyboydigital.github.io/other-arrangements/downloads/Other-Arrangements.pdf)**
+**[Home](https://dannyboydigital.github.io/other-arrangements/daily-fit/)** · **[Original lookbook](https://dannyboydigital.github.io/other-arrangements/daily-fit/lookbook.html)** · **[3D dressing room](https://dannyboydigital.github.io/other-arrangements/daily-fit/studio.html)** · **[Original archive PDF](https://dannyboydigital.github.io/other-arrangements/downloads/Other-Arrangements.pdf)**
 
-## The Daily Fit
+The app uses 89 pieces from 47 Edit looks. The main rotation has 44 looks. Three with checked trousers are kept for deliberate selection. The archive PDF retains all 107 original outfits, including Further Out.
 
-**[Open The Daily Fit](https://dannyboydigital.github.io/other-arrangements/daily-fit/)**
+## Original lookbook
 
-The Daily Fit opens in a 3D fitting room with 44 looks in rotation. It uses The Edit only (47 looks, 89 pieces). Three checked-trouser looks can be opened manually from Pieces. Drag the mannequin to spin, drag vertically to tilt or pan when zoomed, and select a garment to inspect its print. Each mesh is a stylised interpretation of the front image and styling notes, not a scan. On the focused mannequin, arrow keys turn and tilt, +/− zoom, Space spins and Home resets. The viewer uses WebGL 2 with a Canvas fallback. The builder uses weather, occasion and mood, with favourites and wear history stored in the browser. Each garment links back to every complete arrangement that uses it and can be pinned as the starting point for a generated fit. The downloadable `dist/daily-fit/garment-index.json` is regenerated from the canonical lookbook catalogue during each Pages build.
+Pick weather, occasion and vibe for a Polaroid, or use **Browse the edit** for Cover Flow. **Try in 3D** carries the same look into the dressing room.
+
+## 3D dressing room
+
+Spin horizontally, zoom and tap garments to open individual Polaroids. In **Build a fit**, start with the current pieces or choose **Start empty**. Choose a top, add layers, trousers, shoes, a bag, headwear and glasses. Name and save the combination to reopen it under Rotation. Use **Suggest a look** for automatic suggestions. Favourites, wear history and custom combinations stay in this browser.
+
+The camera angle is fixed. When the canvas has focus, left and right rotate, + and − zoom, Space toggles automatic rotation and Home resets. The renderer uses WebGL 2 with depth picking, cloth samples from original images and soft shadows. A CPU fallback draws the same shapes on a 2D canvas. Garment shapes and unseen views are approximations reconstructed from front-facing images and styling notes.
+
+## Browsing the edit
 
 The black canvas, white Polaroids and handwritten captions use Cover Flow navigation, swipe/drag, keyboard controls and a page slider. Phone landscape mode fills the viewport with a tighter Cover Flow stack and floor reflections. Flick momentum, interruptible animation and a virtual window of 15 covers keep browsing quick; Details contains pieces, notes and PDF links. Portrait and larger screens retain the expanded layout. Every look has a Pieces disclosure and optional styling Notes. Colour, inspiration and garment filters work alongside browser-local saved looks.
 
