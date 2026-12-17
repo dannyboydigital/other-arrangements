@@ -39,7 +39,7 @@ self.addEventListener('fetch',event=>{
  const request=event.request,url=new URL(request.url),scope=new URL(self.registration.scope);
  if(request.method!=='GET'||request.headers.has('range')||url.origin!==scope.origin||!url.pathname.startsWith(scope.pathname))return;
  event.respondWith((async()=>{
-  const cache=await caches.open(CACHE),isShell=request.mode==='navigate'||SHELL.some(p=>new URL(p,self.location.href).pathname===url.pathname);
+  const cache=await caches.open(CACHE),dailyFitPath=new URL('./daily-fit/',self.location.href).pathname,isDailyFit=url.pathname.startsWith(dailyFitPath),isShell=request.mode==='navigate'||isDailyFit||SHELL.some(p=>new URL(p,self.location.href).pathname===url.pathname);
   if(!isShell){const cached=await cache.match(request);if(cached)return cached;}
   try{const response=await fetch(request);if(response.ok){try{await cache.put(request,response.clone());}catch{}}return response;}
   catch(error){const cached=await cache.match(request);if(cached)return cached;if(request.mode==='navigate')return cache.match('./index.html');throw error;}

@@ -7,24 +7,20 @@
   <meta name="description" content="The Daily Fit — outfits generated from Daniel's actual wardrobe.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="../assets/icon-192.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=5">
   <title>The Daily Fit</title>
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
   <header class="masthead">
-    <button class="wordmark" data-tab-link="builder" aria-label="Go to outfit builder">
-      <span>THE</span><strong>DAILY FIT</strong>
-    </button>
     <div class="date-block"><span id="today"></span><b id="weatherLine">107 arrangements</b></div>
   </header>
 
   <main>
     <section class="view active" id="view-builder" data-view="builder">
       <div class="intro">
-        <p class="eyebrow">YOUR WARDROBE, TODAY</p>
         <h1>What are we<br>working with?</h1>
-        <p>Set the conditions. I’ll pull a full look from clothes you actually own.</p>
+        <p id="loadError" class="load-error" hidden>The wardrobe didn’t load. Refresh the page and try again.</p>
       </div>
 
       <div id="piecePin" class="piece-pin" hidden>
@@ -68,7 +64,7 @@
           <input id="freshToggle" type="checkbox" checked>
           <i aria-hidden="true"></i>
         </label>
-        <button class="build-button" type="submit"><span>BUILD TODAY’S FIT</span><i>+</i></button>
+        <button id="buildButton" class="build-button" type="submit" disabled><span>LOADING WARDROBE</span><i>·</i></button>
       </form>
 
       <section id="result" class="result" hidden aria-live="polite">
@@ -144,6 +140,6 @@
   </dialog>
 
   <template id="emptyTemplate"><div class="empty-state"><span>—</span><p>Nothing here yet.<br>Build a fit and start the rotation.</p></div></template>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=5" defer></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 'use strict';
-const PREFIX='other-arrangements:'+self.registration.scope+':',CACHE=PREFIX+'4507ac9d22f1da0a',SHELL=["./","./index.html","./style.css","./app.js","./flow-model.js","./data.js","./manifest.webmanifest","./assets/wordmark.svg","./assets/icon-192.png","./assets/icon-512.png","./assets/fonts/NothingYouCouldDo.ttf"];
+const PREFIX='other-arrangements:'+self.registration.scope+':',CACHE=PREFIX+'66dae72108cb2af0',SHELL=["./","./index.html","./style.css","./app.js","./flow-model.js","./data.js","./manifest.webmanifest","./assets/wordmark.svg","./assets/icon-192.png","./assets/icon-512.png","./assets/fonts/NothingYouCouldDo.ttf"];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);let next=0;
  async function worker(){while(next<SHELL.length){const url=SHELL[next++],response=await fetch(new Request(url,{cache:'reload'}));if(!response.ok)throw Error('App shell unavailable');await cache.put(url,response);}}
@@ -13,7 +13,7 @@ self.addEventListener('fetch',event=>{
  const request=event.request,url=new URL(request.url),scope=new URL(self.registration.scope);
  if(request.method!=='GET'||request.headers.has('range')||url.origin!==scope.origin||!url.pathname.startsWith(scope.pathname))return;
  event.respondWith((async()=>{
-  const cache=await caches.open(CACHE),isShell=request.mode==='navigate'||SHELL.some(p=>new URL(p,self.location.href).pathname===url.pathname);
+  const cache=await caches.open(CACHE),dailyFitPath=new URL('./daily-fit/',self.location.href).pathname,isDailyFit=url.pathname.startsWith(dailyFitPath),isShell=request.mode==='navigate'||isDailyFit||SHELL.some(p=>new URL(p,self.location.href).pathname===url.pathname);
   if(!isShell){const cached=await cache.match(request);if(cached)return cached;}
   try{const response=await fetch(request);if(response.ok){try{await cache.put(request,response.clone());}catch{}}return response;}
   catch(error){const cached=await cache.match(request);if(cached)return cached;if(request.mode==='navigate')return cache.match('./index.html');throw error;}
