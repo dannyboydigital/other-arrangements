@@ -10,10 +10,20 @@ const looks = JSON.parse(read('looks.json'));
 const catalogue = JSON.parse(read('garment-index.json'));
 const pieces = new Map(catalogue.map(piece => [piece.id, piece]));
 const context = vm.createContext({ window: {} });
-for (const filename of ['model.js', 'lower.js', 'tailoring.js', 'accessories.js', 'software.js']) {
+for (const filename of ['model.js', 'fabrics.js', 'lower.js', 'tailoring.js', 'accessories.js', 'software.js']) {
   vm.runInContext(read(filename), context, { filename });
 }
-const { make, software } = context.window.FitParts;
+const { make, software, printLayout, reference } = context.window.FitParts;
+for(const {src,crop,pixels} of printLayout.entries){
+  assert.ok(fs.existsSync(path.join(root,'../assets',src+'.jpg')),src);
+  const [x,y,w,h]=crop;
+  const width=pixels?900:320;
+  assert.ok(x>=0&&y>=0&&w>0&&h>0&&x+w<=width&&y+h<=width*1.5,src);
+}
+for(const p of catalogue)assert.ok(reference(p),p.name+' needs a source');
+const {width:sheetWidth,height:sheetHeight}=printLayout;
+context.window.FitParts.printSheet={width:sheetWidth,height:sheetHeight,
+  data:new Uint8ClampedArray(sheetWidth*sheetHeight*4).fill(128)};
 const stride = 15; // position, normal, tint, finish, pattern, secondary colour, pick ID
 const body = 0, base = 255;
 let maxTriangles = 0;
@@ -27,6 +37,15 @@ function verify(label, mesh, expected, solo = false) {
     label + ': invalid bounds');
   const count = vertices.length / stride;
   const seen = new Set();
+  let mapped=0;
+  for(let j=0;j<vertices.length;j+=stride){
+    if(vertices[j+10]!==7)continue;
+    for(let c=11;c<14;c++){
+      if(vertices[j+c]<0||vertices[j+c]>1)assert.fail(label+' UV or coverage outside [0,1]');
+    }
+    if(vertices[j+13]>.5)mapped++;
+  }
+  if(solo&&expected[0]==='9730')assert.ok(mapped>1100,'Missing skull or sleeve artwork');
   for (let i = 0; i < indices.length; i += 3) {
     const a = indices[i], b = indices[i + 1], c = indices[i + 2];
     if (a >= count || b >= count || c >= count) assert.fail(label + ': vertex out of bounds at ' + i);
@@ -60,7 +79,8 @@ const ctx = {
 const renderer = software({ width, height, getContext: () => ctx });
 for (const piece of catalogue) {
   const look = looks.find(l => l.id === piece.representativeLook);
-  assert.ok(look?.items.includes(piece.id), piece.id + ': invalid reference look');
+  if (piece.id === '9764g') assert.equal(look, undefined);
+  else assert.ok(look?.items.includes(piece.id), piece.id + ': invalid reference look');
   const mesh = make([piece], look, piece.id);
   verify(piece.name, mesh, [piece.id], true);
   const center = mesh.min.map((v, i) => (v + mesh.max[i]) / 2);
@@ -72,5 +92,8 @@ for (const piece of catalogue) {
   }
   assert.ok(pixels > 0, piece.name + ': no pickable surface');
 }
+const beanieLook = looks.find(l => l.items.includes('9764b'));
+const mix = {id:'mix-lime', custom:true, items:beanieLook.items.map(id=>id==='9764b'?'9764g':id)};
+verify(mix.id, make(mix.items.map(id=>pieces.get(id)), mix), mix.items);
 console.log('Passed ' + looks.length + ' 3D looks and ' + catalogue.length +
   ' standalone garment renders. Peak triangles per scene: ' + maxTriangles + '.');

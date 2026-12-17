@@ -48,6 +48,7 @@ FitParts.studio = function(canvas,refresh){
     in vec3 fromLight;
     uniform highp sampler2DShadow shadowMap;
     uniform sampler2D swatches;
+    uniform highp sampler2D artwork;
     uniform bool detailed;
     // Normal offset and filtered depth comparisons keep thin stitching soft.
     float visibility(float angle) {
@@ -70,6 +71,7 @@ FitParts.studio = function(canvas,refresh){
       return 1.-smoothstep(w-pixel,w+pixel,abs(fract(v+.5)-.5));
     }
     vec3 textile(vec2 uv){
+      if(pattern==7)return mix(base,texture(artwork,dye.xy).rgb,dye.z);
       if(pattern==1)return mix(base,dye,band(uv.x/.9,.094)*.83);
       if(pattern==2)return mix(base,dye,band(uv.y/6.,.24));
       if(pattern==3){
@@ -254,6 +256,25 @@ FitParts.studio = function(canvas,refresh){
   if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Shadow map unavailable');
   gl.useProgram(shadow);gl.uniform1i(uniform(shadow,'shadowPass'),1);
   gl.useProgram(scene);gl.uniform1i(uniform(scene,'shadowMap'),2);gl.uniform1i(uniform(scene,'swatches'),3);
+  const prints=gl.createTexture(),sheet=FitParts.printSheet;
+  gl.uniform1i(uniform(scene,'artwork'),4);
+  gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,prints);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,sheet?.width||1,sheet?.height||1,0,
+    gl.RGBA,gl.UNSIGNED_BYTE,sheet?.data||new Uint8Array(4));
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAX_LEVEL,3);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  function syncPrints(){
+    if(!sheet?.changed.length)return;
+    gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,prints);
+    gl.pixelStorei(gl.UNPACK_ROW_LENGTH,sheet.width);
+    for(const {x,y,cell} of sheet.changed){
+      gl.texSubImage2D(gl.TEXTURE_2D,0,x,y,cell,cell,gl.RGBA,gl.UNSIGNED_BYTE,
+        sheet.data,4*(y*sheet.width+x));
+    }
+    gl.pixelStorei(gl.UNPACK_ROW_LENGTH,0);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    sheet.changed.length=0;
+  }
   const atlas=gl.createTexture(),paper=document.createElement('canvas');
   paper.width=1024;paper.height=512;
   const paint=paper.getContext('2d');
@@ -299,6 +320,7 @@ FitParts.studio = function(canvas,refresh){
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     gl.useProgram(scene);gl.bindVertexArray(vao);
     if(mesh!==last){
+      syncPrints();
       gl.bindBuffer(gl.ARRAY_BUFFER,vbo);gl.bufferData(gl.ARRAY_BUFFER,mesh.vertices,gl.STATIC_DRAW);
       gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,mesh.indices,gl.STATIC_DRAW);last=mesh;lastLight="";
     }

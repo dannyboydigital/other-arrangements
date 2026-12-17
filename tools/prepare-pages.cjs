@@ -11,7 +11,11 @@ if(fs.existsSync(dailyFit)){
  // The fitting room is a curated subset. Keep the source zine intact.
  const edit=data.looks.filter(look=>look.collection==='core');
  const available=new Set(edit.flatMap(look=>look.items));
- const wardrobe=data.pieces.filter(piece=>available.has(piece.id));
+ // Owner additions can be worn in the studio without moving an archive
+ // outfit into the Edit or attaching a new garment to an old Polaroid.
+ const additions=new Map([['9764g','Lime green beanie']]);
+ const wardrobe=data.pieces.filter(piece=>available.has(piece.id)||additions.has(piece.id))
+  .map(piece=>additions.has(piece.id)?{...piece,name:additions.get(piece.id)}:piece);
  const checks=new Set(['9734','9736','9756']);
  const options=edit.map(look=>({
   ...look,manualOnly:look.items.some(id=>checks.has(id)),
@@ -32,7 +36,9 @@ for(const file of files(dist).sort()){
 }
 hash.update(fs.readFileSync(__filename));
 const version=hash.digest('hex').slice(0,16);
-const shell=['./','./index.html','./lookbook.html','./daily-fit/','./daily-fit/cover.css?v=8','./daily-fit/lookbook.html','./daily-fit/studio.html','./daily-fit/classic.css?v=8','./daily-fit/classic.js?v=8','./daily-fit/style.css?v=8','./style.css','./app.js','./flow-model.js','./data.js','./manifest.webmanifest','./assets/wordmark.svg','./assets/icon-192.png','./assets/icon-512.png','./assets/fonts/NothingYouCouldDo.ttf'];
+const shell=['./','./index.html','./lookbook.html','./daily-fit/','./daily-fit/cover.css?v=9','./daily-fit/lookbook.html','./daily-fit/studio.html','./daily-fit/classic.css?v=9','./daily-fit/classic.js?v=9','./daily-fit/style.css?v=9',
+ ...['model','fabrics','tailoring','lower','accessories','studio','software','viewer','builder','app','cover'].map(n=>'./daily-fit/'+n+'.js?v=9'),
+ './daily-fit/garment-index.json?v=9','./daily-fit/looks.json?v=9','./style.css','./app.js','./flow-model.js','./data.js','./manifest.webmanifest','./assets/wordmark.svg','./assets/icon-192.png','./assets/icon-512.png','./assets/fonts/NothingYouCouldDo.ttf'];
 const worker=`'use strict';
 const PREFIX='other-arrangements:'+self.registration.scope+':',CACHE=PREFIX+'${version}',SHELL=${JSON.stringify(shell)};
 self.addEventListener('install',event=>event.waitUntil((async()=>{

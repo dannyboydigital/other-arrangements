@@ -63,12 +63,22 @@ if(fs.existsSync(dailyFit)){
  const catalogue=JSON.parse(fs.readFileSync(dailyFit+'/looks.json'));
  assert.deepEqual(catalogue.map(l=>l.id),edit.map(l=>l.id));
  const ids=new Set(edit.flatMap(l=>l.items));
- assert.deepEqual(garmentIndex.map(p=>p.id),data.pieces.filter(p=>ids.has(p.id)).map(p=>p.id));
+ assert.equal(garmentIndex.length,90);
+ assert.ok(!ids.has('9764g'));
+ assert.deepEqual(garmentIndex.map(p=>p.id),data.pieces.filter(p=>ids.has(p.id)||p.id==='9764g').map(p=>p.id));
  assert.deepEqual(garmentIndex.map(p=>p.id),JSON.parse(fs.readFileSync(dailyFit+'/pieces.json')).map(p=>p.id));
  assert.ok(!ids.has('9706') && !catalogue.some(l=>l.id==='cuff-argument'));
  for(const l of catalogue)assert.equal(l.manualOnly,l.items.some(id=>['9734','9736','9756'].includes(id)));
  for(const p of garmentIndex)assert.deepEqual(new Set(p.looks),new Set(edit.filter(l=>l.items.includes(p.id)).map(l=>l.id)));
- for(const piece of garmentIndex){assert.ok(piece.looks.length>0);assert.ok(piece.representativeImage&&fs.existsSync(root+'/'+piece.representativeImage));}
+ for(const piece of garmentIndex){
+  if(piece.id==='9764g'){
+   assert.match(piece.name,/lime green beanie/i);
+   assert.equal(piece.representativeLook,null);
+   assert.equal(piece.representativeImage,null);
+   continue;
+  }
+  assert.ok(piece.looks.length>0);assert.ok(piece.representativeImage&&fs.existsSync(root+'/'+piece.representativeImage));
+ }
  for (const page of ['index.html','lookbook.html','studio.html']){
    const html=fs.readFileSync(dailyFit+'/'+page,'utf8');
    for(const [,filename] of html.matchAll(/(?:href|src)="([^"?#]+)/g)){
@@ -83,8 +93,9 @@ if(fs.existsSync(dailyFit)){
    assert.deepEqual(slots.filter(Boolean).sort(),look.items.slice().sort(),look.id+' loses a piece in the editor');
  }
  for(const item of garmentIndex)assert.ok(builder.slotFor(item.id)>=0,item.name+' needs a slot');
+ assert.equal(builder.slotFor('9764g'),builder.slotFor('9764b'));
  assert.ok(!fs.readFileSync(dailyFit+'/viewer.js','utf8').includes('camera.pitch=clamp'));
- for(const file of ['classic.js','cover.js','builder.js','app.js','viewer.js','studio.js','model.js','lower.js','tailoring.js','accessories.js','software.js'])new vm.Script(fs.readFileSync(dailyFit+'/'+file,'utf8'));
+ for(const file of ['classic.js','cover.js','builder.js','app.js','viewer.js','studio.js','model.js','fabrics.js','lower.js','tailoring.js','accessories.js','software.js'])new vm.Script(fs.readFileSync(dailyFit+'/'+file,'utf8'));
 }
 for(const file of ['app.js','flow-model.js'])new vm.Script(fs.readFileSync(root+'/'+file,'utf8'));
 if(process.argv.includes('--final')){

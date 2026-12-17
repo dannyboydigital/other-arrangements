@@ -8,6 +8,19 @@
   const signedPow = (x, k) => sign(x) * pow(abs(x), k);
   const sample = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
 
+  // Fit a crop of the photographed print to the actual garment surface.
+  // Clamp the UVs at the edge too, so no neighbouring atlas entry can bleed
+  // into triangles crossing the patch boundary.
+  function print(g, id, point, cols = 20, rows = 10) {
+    const patch = window.FitParts.patch?.(id);
+    if (!patch) return;
+    g.surface(cols, rows, point, false, false, (u, v) => {
+      const [x, y, strength] = patch(u,v);
+      const feather = Math.min(1, cols*u, cols*(1-u), rows*v, rows*(1-v));
+      return [x, y, feather * strength];
+    });
+  }
+
   function curve(rows, t) {
     const end = rows.length - 1;
     const pos = Math.max(0, Math.min(t, 1)) * end;
@@ -79,11 +92,11 @@
       g.group([side * 3.66, 167.55, 9.48], [0, side * .31, side * .055], () => {
         const lens = (u, r) => {
           const a = u * turn;
-          const y = signedPow(cos(a), .82);
-          const x = signedPow(sin(a), .83) * (1 + .13 * y);
-          return [3.04 * x * r, 2.19 * y * r, .39 * (1 - r * r)];
+          const y = signedPow(cos(a), amber ? .55 : .82);
+          const x = signedPow(sin(a), amber ? .55 : .83) * (1 + .13 * y);
+          return [3.04 * x * r, (amber ? 2 : 2.19) * y * r, .39 * (1 - r * r)];
         };
-        g.part(id, amber ? '#f0b13c' : '#252329', 'glass');
+        g.part(id, amber ? '#c38908' : '#252329', 'glass');
         g.surface(26, 4, (u, v) => lens(u, .01 + .99 * v), true);
         g.part(id, frame, 'leather');
         g.tube(sample(26, u => lens(u, 1)).slice(0, -1), .33, 6, true);
@@ -99,9 +112,9 @@
   }
 
   const caps = {
-    '9760': ['#b44239', '#ad392f', '#d69081'],
+    '9760': ['#b53e4b', '#a02936', '#bf5b65'],
     '9762': ['#655a40', '#c4a47f', '#a49472'],
-    '9763': ['#dfdac9', '#d5cbb8', '#b6aa95'],
+    '9763': ['#ede1d1', '#e2d6c4', '#cbbfab'],
     '9765': ['#68666a', '#535258', '#b0a9a0'],
     '9776': ['#222127', '#1b191e', '#737177']
   };
@@ -122,20 +135,30 @@
       return [(rx + drape) * sin(a), y + 2.15 * t * (1 - v) + bump * v + .11*sin(5*a)*sin(v*PI),
         -.43 + (rz + drape) * t];
     }
+    // Paint the front embroidery into the crown itself. For the grey cap
+    // the wash runs up the entire panel and fades around the sides.
+    const patch = window.FitParts.patch?.(id);
+    const photo = patch && ((u,v)=>{
+      const a = u>.5 ? u-1 : u;
+      if (id === '9765') {
+        const around = Math.min(1,abs(a)/.29);
+        const x = .5 + .5*sign(a)*(1-(1-around)**2);
+        return patch(x,1-v/1.07,Math.min(1,(1-around)*1.9,(1-v)*5));
+      }
+      const [width,top,height] = id==='9760' ? [.165,.542,.2] :
+        id==='9763' ? [.163,.463,.088] : [.34,.779,.456];
+      const x=.5+a/width, y=(top-v)/height;
+      const edge = Math.min(x,1-x,y,1-y,id==='9760' ? .73-x+y : 1);
+      return patch(x,y,Math.min(1,Math.max(0,(edge+.064)*5.7)));
+    });
     g.part(id, body, id === '9765' ? 'denim' : 'cloth');
-    g.surface(60, 21, crown, true);
-    // Contrast stonewashed denim inserts on both side panels.
-    if (id === '9765') {
-      g.part(id, '#48464b', 'denim');
-      for (const side of sides)
-        g.surface(10, 14, (u,v) => crown(side*(.079+.143*u),.29 + v*(.39+.14*sin(PI*u)),.14));
-      g.part(id, body, 'denim');
-    }
+    g.surface(photo ? 120 : 60, photo ? 54 : 21, crown, true, false, photo);
     g.oval([0, 181.3, -.4], [.88, .41, .88], [0, 0, 0], 12, 6);
     g.part(id, stitch);
     for (let k = 0; k < 6; k++) {
+      const start = k===0 && photo ? (id==='9763' ? .49 : id==='9760' ? .57 : .8) : 0;
       for (const s of sides)
-        g.tube(sample(14, v => crown(k / 6 + s*.004, v, .09)), .057, 4);
+        g.tube(sample(14, v => crown(k / 6 + s*.004, start+(1-start)*v, .09)), .057, 4);
       g.part(id, '#343132', 'rubber');
       g.oval(crown((k + .5) / 6, .655, .03), [.19, .19, .19], [0, 0, 0], 8, 5);
       g.part(id, stitch);
@@ -158,7 +181,9 @@
         under + v * (front - under)];
     }
     g.part(id, visor);
-    g.surface(32, 8, peak);
+    const denimPeak = id==='9765' && patch ?
+      (u,v)=>patch(.5+(u-.5)*.9,.84-.58*v+.12*cos(turn*u),.63) : undefined;
+    g.surface(32, 8, peak, false, false, denimPeak);
     g.part(id, body);
     g.surface(32, 8, (u,v)=>{const [x,y,z]=peak(u,v);return [x,y-.21,z]});
     g.part(id, visor);
@@ -166,27 +191,10 @@
     for (const u of [0, 1]) g.tube(sample(5, v => peak(u, v)), .16);
     g.part(id, stitch);
     for (const v of [.68, .777, .868]) g.tube(sample(30, u => peak(u, v)), .052, 4);
-    if (id === '9760' || id === '9763' || id === '9776') {
-      g.part(id, id === '9763' ? '#3c3c36' : '#dfd7be', 'knit');
-      // Embroidered contrast mark follows the curved panel.
-      const mark = (x, y) => crown(x * .016, .402 + .041 * y, .17);
-      if (id === '9763') {
-        for (let n = -3; n <= 3; n++) g.tube([mark(n * .73, -.47), mark(n * .73 + .18, .46)], .13, 5);
-      } else if (id === '9776') {
-        for (const s of sides) {
-          g.tube([mark(0, -.86), mark(1.4 * s, -.08), mark(2.35 * s, .82)], .105);
-          for (let n = 0; n < 3; n++) g.tube([mark((.7 + n * .56) * s, n * .4 - .49),
-            mark((.57 + n * .56) * s, n * .4 + .12)], .115);
-        }
-      } else {
-        g.tube([mark(-2.3, -.52), mark(-1, .21), mark(.19, .35), mark(1.17, .87), mark(2.2, .84)],
-          [.1, .42, .32, .25, .09]);
-      }
-    }
   }
 
-  const beanies = { '9761': '#143fdb', '9764g': '#c3ce38', '9764b': '#232326' };
-  function beanie(g, id) {
+  const beanies = { '9761': '#143fdb', '9764g': '#b3ee19', '9764b': '#1b1b20' };
+  function beanie(g, id, glasses) {
     g.part(id, beanies[id], 'knit', 'rib');
     const body = [
       [166.15, 8.49, 10.54], [167.35, 8.96, 11.11], [171.45, 8.71, 10.97],
@@ -201,7 +209,10 @@
       const [y, rx, rz] = curve(cuff ? fold : body, v);
       const a = turn * u;
       const rib = .098 * cos(46 * a) * (cuff ? 1 : 1 - v) + .11 * sin(7 * a + 2 * v);
-      return [(rx + rib) * sin(a), y + 3.38 * cos(a) * (cuff ? 1 - .12 * v : 1 - v),
+      // Tilt the ribbed fold above the frame and its arms, keeping the
+      // crown and nape fixed. Both colourways share this knit pattern.
+      const lift = glasses ? 2.5 * Math.min(1, Math.max(0, .9 + cos(a))) : 0;
+      return [(rx + rib) * sin(a), y + (3.38 * cos(a) + lift) * (cuff ? 1 - .12 * v : 1 - v),
         -.37 - (cuff ? 0 : v * v * 1.56) + (rz + rib) * cos(a)];
     }
     g.surface(48, 16, (u, v) => fabric(u, v, false), true);
@@ -218,13 +229,13 @@
     }
   }
 
-  function bandana(g, id) {
+  function bandana(g, id, glasses) {
     const panel = (u, v) => {
       const a = turn * u;
       const tilt = cos(a), rise = sin(v * PI / 2);
       const r = cos(v * PI / 2) + .081 * sin(v * PI);
       const seam = (.18 * sin(a * 11 + v * 6) + .22 * sin(a * 6)) * (1 - tilt) / 2;
-      return [(8.35 + seam) * sin(a) * r, 166.6 + 14.2 * rise + 4.8 * tilt * (1 - rise),
+      return [(8.35 + seam) * sin(a) * r, 166.6 + 14.2 * rise + (4.8 * tilt + (glasses ? 2.2 * (1 - tilt*tilt) : 0)) * (1 - rise),
         -.61 + (10.47 + seam) * r * tilt];
     };
     g.part(id, '#202025');
@@ -238,17 +249,19 @@
         -10.42 - 3.3 * v - 1.35 * sin(v * PI) * cos(5 * u)
       ]);
     }
-    g.part(id, '#c4c1bb');
     for (let row = 0; row < 3; row++) {
       const count = 13 - row * 2;
       for (let col = 0; col < count; col++) {
         const u = (col + row * .42) / count, v = .105 + .155 * row;
-        g.tube(sample(9, t => panel(u + .012 * sin(t * turn) + .016 * t, v + .038 * cos(t * turn))), .079, 4);
+        print(g, id, (s,t) => {
+          const [x,y,z] = panel(u + (s-.5)*.051, v + (.5-t)*.103);
+          return [x*1.014, y+.08, z*1.014];
+        }, 6, 5);
       }
     }
   }
 
-  function hood(g, id, outer) {
+  function hood(g, id, outer, glasses) {
     g.part(id, '#bb1427', 'knit', 'rib');
     // Draw the front from crown to point as one piece. The cape grows out
     // of its outer edges, with selvedges following the opening to the hem.
@@ -283,8 +296,11 @@
           * (.31 + .62*front + .14*cos(8*v));
         const sag = sin(u*PI/6) * sin(v*PI) * sin(3.2*u+8*v+s) * .56;
         const pace = (outer ? .18 : 2.6) * drape;
-        return [s*x + drape*(.32*sin(9*v+s)-.2), y + sag + drape*(1.2*s),
-          z + crease - pace + .52*sin(12*v+s) * drape];
+        const temple = glasses ? 1.14 * exp(-(((y - 168)/4)**2)) * Math.max(0,1-u/2) : 0;
+        const neck = exp(-(((y-150)/6.8)**2));
+        const ease = outer ? neck * 2.35 : 0;
+        return [s*(x + temple + .34*ease*sin(PI*u/6)) + drape*(.32*sin(9*v+s)-.2), y + sag + drape*(1.2*s),
+          z + crease - pace + .52*sin(12*v+s) * drape + ease*cos(PI*u/6)];
       }
       g.surface(12, stations * 3, (u, v) => knit(2 * u, v));
       g.surface(16, (stations - 4) * 3, (u, v) => {
@@ -349,12 +365,12 @@
 
   // A single folded webbing strip that can turn over the shoulder or through
   // the fingers. Its leading edge and return edge follow the same spline.
-  function webbing(g, anchors, width, length = 26) {
+  function webbing(g, anchors, width, length = 26, slope=0) {
     g.surface(10, length, (u, v) => {
       const [x, y, z, a = 0] = curve(anchors, v);
       const w = width * .5 * signedPow(sin(u * turn), .52);
       const d = .22 * signedPow(cos(u * turn), .55);
-      return [x + w * cos(a) + d * sin(a), y, z + d * cos(a) - w * sin(a)];
+      return [x + w * cos(a) + d * sin(a), y + w*slope*Math.max(0,Math.min(1,(y-136)/10)), z + d * cos(a) - w * sin(a)];
     }, true);
   }
 
@@ -365,7 +381,7 @@
     const finish = canvas ? 'cloth' : 'leather';
     // The tote turns towards the outside of the leg. The inside panel clears
     // the trouser leg even on wide fits.
-    g.group([-38.2, .1, 7], [0, -.76, -.04], () => {
+    g.group([-38.2, .1, 7], [0, canvas ? -.36 : -.76, -.04], () => {
       const rows = [
         [26, .1, .1], [26.4, 13.1, 4.67], [27.9, 14.7, 5.87], [32, 14.8, 6.08],
         [44, 14, 5.1], [53, 14.56, 4.66], [59, 14.72, 4.73],
@@ -381,7 +397,16 @@
           (rz + fold*.61) * signedPow(cos(a), .46)];
       }
       g.part(id, body, finish);
-      g.surface(56, 34, bag, true);
+      // Interpolate the print on the same cloth mesh, including its folds.
+      const patch = canvas && window.FitParts.patch?.(id);
+      const logo = patch ? (u,v) => {
+        const [x,y] = bag(u,v);
+        const a = .5 + x/25, b = .5 + (44.5-y-.056*x)/15.7;
+        const clamp = x => Math.min(1, Math.max(0, x));
+        const [px,py,s] = patch(clamp(a),clamp(b));
+        return [px, py, u>.25 && u<.75 || v>.69 ? 0 : s*clamp(17*Math.min(a,1-a,b,1-b))];
+      } : undefined;
+      g.surface(canvas ? 100 : 56, canvas ? 58 : 34, bag, true, false, logo);
       g.part(id, binding, finish);
       for (const h of [.198, .69])
         g.tube(sample(56, u => bag(u, h)).slice(0, -1), .16, 6, true);
@@ -424,27 +449,90 @@
           }
         }
       }
-      if (canvas) {
-        // Sewn contrast monogram on the canvas front.
-        g.part(id, '#3f3328');
-        const ink = (x, y) => [x, y, 5.82];
-        g.tube(sample(19, u => ink(-5.7 + 2.94 * cos(u * turn) + sin(u * turn), 46 + 3.15 * sin(u * turn))), .29);
-        g.tube([ink(-1.9, 49), ink(4, 49)], .26);
-        g.tube([ink(1.3, 49), ink(-.4, 43)], .32);
-        g.tube([ink(3, 43), ink(4.73, 49), ink(7, 49), ink(8, 48), ink(7, 46.21),
-          ink(4, 46.21), ink(6, 46.21), ink(7.6, 45.2), ink(6.38, 43), ink(3, 43)], .27);
-      }
     });
   }
 
-  function crescent(g, id, outer) {
+  // The grey bag sits across the front in Cranes and Stripes, Hard Soft
+  // and Tartan Aperture. The zipper follows the concave upper edge.
+  function crossbody(g, id, ease, side, scarf) {
+    const z = 16.1 + ease + (scarf ? 2.45 : 0);
+    const y = 149.7 + .57*ease;
+    const edge = [
+      [1.6,115.8,z, .45,.36], [4.35,106,z+1,6.7,2.96],
+      [9,100,z+.71,9.3,4.67], [15,97,z-.1,9.6,4.81],
+      [20.5,96,z-1.45,9.2,4.15], [24.5,98.8,z-4.6,6.8,2.87],
+      [25.3,106,z-7.42,.78,.6]
+    ];
+    function bag(u,v) {
+      const [x,h,d,ry,rz] = curve(edge,v), t = turn*u;
+      const fold = (.33*sin(t*5-7*v) + .22*cos(11*t+24*v) + .31*sin(5*t+15*v))*sin(v*PI);
+      return [side*(x+.38*fold),h+(ry+fold)*cos(t),d+(rz+fold)*sin(t)];
+    }
+    g.part(id,'#6b6c72','denim');
+    g.surface(44,48,bag,true);
+    print(g,id,(u,v)=>{
+      const [x,h,d]=bag(.25+(v-.5)*.174,.547+side*(u-.5)*.255);
+      return [x,h,d+.14];
+    });
+    g.part(id,'#39373a','leather');
+    for (const k of [0,.04,.46,.5]) g.tube(sample(46,v=>bag(k,v)),k===0?.21:.1,5);
+    const strap = [
+      [2.38,113.9,z+.16],[-2.37,124.5,z+.34],[-7.9,137.5,z+.29],
+      [-13,y-5,z-2.48],[-15.3,y-1.5,10.5],[-16,y,3.3],[-16.3,y-.25,-5.8],
+      [-14.3,y-4.44,-12-ease],[-6.4,132,-15.87-ease],[6.1,115,-15.2-ease],
+      [17,104,-13-ease],[20.81,102,-9],[21.71,103,.65],[25.3,106,z-7.42]
+    ].map(([x,h,d],i)=>[side*x,h,d,i<4?0:i<10?.14*side:1.22*side]);
+    webbing(g,strap,3.45,58);
+    g.part(id,'#898377','metal');
+    const [x,h,d]=curve(strap,.086);
+    g.group([x,h,d+.33],[0,0,.39*side],()=>{
+      g.tube([[-1.73,-1.87,0],[1.73,-1.87,0],[1.73,1.87,0],[-1.73,1.87,0]],.18,6,true);
+      g.tube([[-1.73,0,0],[1.73,0,0]],.11,5);
+    });
+    for (let n=0;n<8;n++) {
+      const [x,h,d]=curve(strap,.021+n*.0185);
+      g.oval([x,h,d+.22],[.22,.22,.09],[],8,5);
+    }
+  }
+
+  // In Witching Hour the two corners of the black sling fall from the
+  // fingers. The inside edge sags between them, with the weight at the base.
+  function carriedSling(g, id) {
+    // Inner edge x/y, outer edge x/y, centre depth, half-thickness.
+    const rows = [
+      [28.8,82.2,27.24,82.2,5.48,1.23],
+      [29.01,72,24.82,72.65,6.52,1.8],
+      [29.6,61,22.63,62,7.64,2.57],
+      [31.03,49,20.25,48,8.23,4.48],
+      [32.82,42,19.55,35,8.51,6.43],
+      [35.86,39.8,22.67,25.6,8.24,7.76],
+      [39.95,41.5,32.34,19.14,6.29,8.76],
+      [40.72,45.14,44.87,24.71,3.77,7.69],
+      [38.57,52.83,50.32,35.26,2.03,5.88],
+      [35.04,62.62,46,54.58,1.3,4.28],
+      [31.61,72.24,38.02,70.14,1.92,2.96],
+      [27.4,82.33,28.93,82.33,2.38,1.31]
+    ];
+    function sling(u,v) {
+      const a=turn*u, t=(1-cos(a))*.5;
+      const [ix,iy,ox,oy,z,r]=curve(rows,v);
+      const fold=sin(PI*v)*(.64*sin(5*a+v*9)+.29*sin(8*a-16*v)+.31*sin(12*a+v*8));
+      return [ix+(ox-ix)*t+.63*fold+2.96*sin(PI*v), iy+(oy-iy)*t+fold,
+        z + sin(a)*(r+fold) - 1.25*sin(PI*v)*cos(a*3+9*v)];
+    }
+    g.part(id,'#252529','cloth');
+    g.surface(42,55,sling,true);
+    g.part(id,'#171719','cloth');
+    for (const u of [0,.5]) g.tube(sample(55,v=>sling(u,v)),.17,5);
+  }
+
+  function crescent(g, id, ease, side) {
     const grey = id === '9758';
     const color = grey ? '#79787a' : '#29292d';
     const strap = grey ? '#353337' : '#242429';
     const trim = grey ? '#525053' : '#171719';
     // The panel hangs from the shoulder to the outside hip, pinching under
     // the arm. The back corner is higher where the strap lifts it.
-    const ease = outer ? 2.2 : 0;
     const sections = [
       [-17.78, 114.9, 13.9 + ease, grey ? 1.78 : 2.64, .54],
       [-18.6, 109.6, 13.05 + ease, 3.6, 2.25], [-20.2, 100.6, 11.9 + ease, 5.21, 5.1],
@@ -463,7 +551,7 @@
       const bulge = (rx * compress + fold) * sin(a);
       const drape = (ry * compress + fold) * cos(a);
       const front = Math.max(0,1-v*3.4), back = Math.max(0, v*3-2);
-      return [x + bulge + .17*drape, y + drape - front*bulge*.38 + back*bulge*.67,
+      return [side*(x + bulge + .17*drape - Math.min(1,v*4)*ease*.52), y + drape - front*bulge*.38 + back*bulge*.67,
         z - drape * (.83*front - back*.8) + .35*bulge * Math.sin(PI*v) + fold*.39];
     }
     g.part(id, color, grey ? 'denim' : 'cloth');
@@ -471,23 +559,23 @@
     g.part(id, trim);
     for (const k of [0,.5,.543]) g.tube(sample(40, v => sling(k, v)), k === .543 ? .085 : .21, 6);
     for (const v of [0, 1]) g.panel(sample(28, u => sling(u,v)).slice(0,-1));
-    const h = outer ? 149.47 : 148.16;
+    const h = 147.31 + .52*ease;
     const path = [
-      [-17.78, 114.9, 13.9 + ease, -.28], [-16.81, 125, outer ? 15.91 : 12.21, -.37],
-      [-16.71, 140.25, outer ? 16 : 12.38, -.31], [-16.32, h-2.6, 10.81 + ease*.45, -.23],
-      [-16.31, h-.16, 5.47, -.07], [-16.7,h,-.4,0], [-17.23,h-.88,-7.43,.11],
-      [-19.3, 139, outer ? -14.3 : -10.9, .18], [-23.45, 128.73, -15.7, .36],
-      [-28.1, 120.37, -18.54, .29], [-32, 115, -20.02, .16]
-    ];
+      [-17.78,114.9,13.9+ease,-.28],[-16.81,125,13.38+ease,-.37],
+      [-16.71,140.25,13.5+ease,-.31],[-16.32,h-3.6,10.72+ease*.74,-.23],
+      [-16.31,h-.62,5.47,-.07],[-16.7,h,-.4,0],[-17.23,h-1.06,-7.43,.11],
+      [-19.3,139,-12.1-ease,.18],[-23.45,128.73,-15.7,.36],
+      [-28.1,120.37,-18.54,.29],[-32-ease*.52,115,-20.02,.16]
+    ].map(([x,y,z,a])=>[side*x,y,z,side*a]);
     g.part(id, strap, grey ? 'leather' : 'cloth');
     const width = grey ? 3.23 : 5.18;
-    webbing(g, path, width, 42);
+    webbing(g, path, width, 42, side*.57);
     g.part(id, grey ? '#676163' : '#3e3c42');
     for (const side of sides) {
       const w = (width * .5 - .24) * side;
       g.tube(sample(42, t => {
         const [x,y,z,a]=curve(path,t);
-        return [x+w*cos(a), y+.11*sin(PI*t), z-w*sin(a)+.19*cos(PI*t)];
+        return [x+w*cos(a), y+.11*sin(PI*t)-Math.sign(x)*.57*w*Math.max(0,Math.min(1,(y-136)/10)), z-w*sin(a)+.19*cos(PI*t)];
       }), .071, 5);
     }
     if (grey) {
@@ -501,29 +589,43 @@
         const [x,y,z]=curve(path,.145+n*.021);
         g.oval([x,y,z+.2],[.21,.24,.12], [0,0,0], 8,5);
       }
-      g.part(id, '#383544');
-      const [mx,my,mz] = sling(.75,.648);
-      for (const a of [-.67, 0, .67])
-        g.oval([mx-.24, my+4.37, mz + a*3.36], [.45, 3.25, .99], [a, .1, -.1], 12, 7);
+      g.part(id, color, 'denim');
+      print(g,id,(u,v)=>{
+        const [x,y,z] = sling(.75+(.5-v)*.114,.648+side*(u-.5)*.15);
+        return [x-side*.18,y,z];
+      });
     }
   }
 
-  window.FitParts.accessories = function (g, pieces) {
+  window.FitParts.accessories = function (g, pieces, look) {
     head(g);
     const outer = pieces.some(p => p.category === 'Outerwear');
+    const wears = (...ids) => pieces.some(p=>ids.includes(p.id));
+    const hoodScarf = wears('9717');
+    // Reflect the actual stack thickness used by the tailoring model. In
+    // particular, a jacket worn alone needs less room than a three-layer look.
+    const layers = pieces.filter(p=>['Tops','Knitwear','Outerwear'].includes(p.category)).length;
+    const ease = 1.55 * Math.max(0,layers-1) - 1.32 + (outer ? .86 : 0)
+      + (wears('archive-leather','archive-coat') ? 1.03 : wears('9695','9700') ? .48 : 0);
     const glasses = pieces.some(p => p.id === 'archive-shades' || p.id === 'archive-amber-shades');
     for (const { id } of pieces) {
       if (caps[id]) {
         if (glasses) g.group([0, 2.15, 14.25], [-.084,0,0], () => baseballCap(g,id));
         else baseballCap(g, id);
       }
-      else if (beanies[id]) beanie(g, id);
-      else if (id === '9717') hood(g, id, outer);
+      else if (beanies[id]) beanie(g, id, glasses);
+      else if (id === '9717') hood(g, id, outer, glasses);
       else if (id === '9718' || id === '9755' || id === 'archive-black-rib-scarf') scarf(g, id);
-      else if (id === 'archive-black-bandana') bandana(g, id);
+      else if (id === 'archive-black-bandana') bandana(g, id, glasses);
       else if (id === 'archive-shades' || id === 'archive-amber-shades') shades(g, id);
       else if (id === '9759' || id === '9766') tote(g, id);
-      else if (id === '9758' || id === '9767') crescent(g, id, outer);
+      else if (id === '9767' && look?.id === 'witching-hour') carriedSling(g, id);
+      else if (id === '9758' && look?.id !== 'concrete-blue')
+        crossbody(g, id, ease, look?.id === 'hard-soft' ? 1 : -1, hoodScarf);
+      else if (id === '9758' || id === '9767') {
+        const right = ['blue-print','patch-notes','cargo-bloom'].includes(look?.id);
+        crescent(g, id, ease, right ? -1 : 1);
+      }
     }
   };
 })();

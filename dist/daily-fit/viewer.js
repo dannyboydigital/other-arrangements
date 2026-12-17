@@ -37,7 +37,11 @@
       pending.delete(node);
       if(!node.isConnected)continue;
       if(!node.getClientRects().length){watch?.observe(node);continue}
-      try{node.src=fn()}catch(err){console.warn('Could not draw garment',err)}
+      try{
+        const result=fn();
+        if(!result)continue;
+        node.src=result;
+      }catch(err){console.warn('Could not draw garment',err)}
       break;
     }
     if(pending.size)job=requestAnimationFrame(work);
@@ -51,8 +55,17 @@
     }
   },{rootMargin:'120px'});
   window.printPiece=(target,piece,look,large=false)=>{
-    const draw=()=>itemPrint(piece,look,large);
     const key=piece.id+'-'+(large?640:256);
+    const draw=()=>{
+      const more=FitParts.loadPrints([piece]);
+      if(more)more.then(()=>{
+        prints.delete(key);
+        if(!target.isConnected)return;
+        pending.set(target,()=>itemPrint(piece,look,large));
+        if(!job)job=requestAnimationFrame(work);
+      });
+      if(!more||large||!watch||prints.has(key))return itemPrint(piece,look,large);
+    };
     if(large||prints.has(key)||!watch){target.src=draw();return}
     target.drawPrint=draw;watch.observe(target);
   };
@@ -219,6 +232,13 @@
         if(!keep){zoom=1;pan=0;camera.yaw=.17}
         mesh=FitParts.make(pieces,look);
         draw();
+        // While images decode, the complete fitted mesh remains interactive.
+        // Ignore late completions after a change of look.
+        FitParts.loadPrints(pieces)?.then(()=>{
+          if(current!==pieces)return;
+          mesh=FitParts.make(pieces,look);
+          queue();
+        });
       },
       hover(id){if(!spin&&!drag)highlight(current.findIndex(p=>p.id===id)+1)},
       active(value){active=value;if(!value)spinning(false);else queue()},

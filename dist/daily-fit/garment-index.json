@@ -839,6 +839,15 @@
     "representativeImage": "assets/looks/bone-china.jpg"
   },
   {
+    "id": "9764g",
+    "name": "Lime green beanie",
+    "label": "Lime rib beanie",
+    "category": "Accessories",
+    "looks": [],
+    "representativeLook": null,
+    "representativeImage": null
+  },
+  {
     "id": "9765",
     "name": "Panelled grey denim cap",
     "label": "Panelled grey denim cap",

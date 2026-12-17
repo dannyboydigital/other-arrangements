@@ -280,7 +280,7 @@ async function init(){
   setupEvents();
   el('today').textContent=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short'}).format(new Date());
   const load=async file=>{
-    const response=await fetch(file+'.json?v=8',{cache:'no-store'});
+    const response=await fetch(file+'.json?v=9',{cache:'no-store'});
     if(!response.ok)throw Error('Missing '+file);
     return response.json();
   };

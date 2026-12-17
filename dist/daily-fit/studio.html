@@ -7,7 +7,7 @@
   <meta name="description" content="Explore the lookbook in 3D and build an outfit from the wardrobe.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="../assets/icon-192.png">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
   <title>3D dressing room</title>
 </head>
 <body>
@@ -109,7 +109,7 @@
 
     <section class="view" id="view-wardrobe" data-view="wardrobe">
       <div class="page-heading"><h1>Your wardrobe</h1></div>
-      <div class="wardrobe-hero"><strong id="pieceTotal">89</strong><span>owned pieces<br>in this wardrobe</span></div>
+      <div class="wardrobe-hero"><strong id="pieceTotal">90</strong><span>owned pieces<br>in this wardrobe</span></div>
       <div class="section-title"><h2>Most worn</h2><span>from your logs</span></div>
       <ol id="topPieces" class="rank-list"></ol>
       <div class="section-title"><h2>Coverage gaps</h2><span>your thinnest combinations</span></div>
@@ -125,7 +125,7 @@
         <label class="piece-search"><span class="sr-only">Search pieces</span><input id="pieceSearch" type="search" placeholder="Search the wardrobe…" autocomplete="off"></label>
         <select id="pieceCategory" aria-label="Filter pieces by category"><option value="all">All categories</option></select>
       </div>
-      <div class="piece-file-meta"><span id="pieceResultCount">89 pieces</span><a href="garment-index.json" download>Download the file</a></div>
+      <div class="piece-file-meta"><span id="pieceResultCount">90 pieces</span><a href="garment-index.json" download>Download the file</a></div>
       <div id="pieceGrid" class="piece-grid"></div>
     </section>
   </main>
@@ -185,7 +185,7 @@
     <button type="button" class="close" id="closeSource" aria-label="Close photo"><svg class="icon" aria-hidden="true"><use href="#ic-close"/></svg></button>
     <div class="sourcePrint"><img id="sourceImage" alt=""><h2 id="sourceName"></h2></div>
     <p id="styling"></p>
-    <small>The 3D view is an interpretation of this front image.</small>
+    <small>Details hidden in the photos are approximate.</small>
   </dialog>
   <dialog id="nameDialog" aria-labelledby="nameTitle">
     <button class="close" aria-label="Back to editing" type="button"><svg class="icon" aria-hidden="true"><use href="#ic-close"/></svg></button>
@@ -193,14 +193,15 @@
     <form id="nameForm"><input id="fitName" aria-label="Fit name" maxlength="50" autocomplete="off" required><button class="build-button" type="submit">Save to rotation</button></form>
   </dialog>
   <template id="emptyTemplate"><div class="empty-state"><p>Nothing here yet.</p></div></template>
-  <script src="model.js?v=8" defer></script>
-  <script src="tailoring.js?v=8" defer></script>
-  <script src="lower.js?v=8" defer></script>
-  <script src="accessories.js?v=8" defer></script>
-  <script src="software.js?v=8" defer></script>
-  <script src="studio.js?v=8" defer></script>
-  <script src="viewer.js?v=8" defer></script>
-  <script src="builder.js?v=8" defer></script>
-  <script src="app.js?v=8" defer></script>
+  <script src="model.js?v=9" defer></script>
+  <script src="fabrics.js?v=9" defer></script>
+  <script src="tailoring.js?v=9" defer></script>
+  <script src="lower.js?v=9" defer></script>
+  <script src="accessories.js?v=9" defer></script>
+  <script src="software.js?v=9" defer></script>
+  <script src="studio.js?v=9" defer></script>
+  <script src="viewer.js?v=9" defer></script>
+  <script src="builder.js?v=9" defer></script>
+  <script src="app.js?v=9" defer></script>
 </body>
 </html>

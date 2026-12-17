@@ -106,10 +106,19 @@ window.FitParts = (() => {
         world=p=>parent(local(p));
         try{callback()}finally{world=parent}
       },
-      surface(uCount,vCount,point,wrapU=false,wrapV=false){
+      surface(uCount,vCount,point,wrapU=false,wrapV=false,art=null){
         if(hidden)return;
         const nu=uCount+(wrapU?0:1),nv=vCount+(wrapV?0:1),start=n;
-        for(let j=0;j<nv;j++)for(let i=0;i<nu;i++)vertex(point(i/uCount,j/vCount));
+        for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){
+          const u=i/uCount,v=j/vCount;
+          const k=vertex(point(u,v))*15;
+          // The print replaces the secondary yarn with UV and coverage.
+          // Compute UVs in the cut pattern, before posing and draping.
+          if(art){
+            vertices[k+10]=7;
+            vertices.set(art(u,v),k+11);
+          }
+        }
         for(let j=0;j<vCount;j++){
           const lo=start+j*nu,hi=start+(j+1)%nv*nu;
           for(let i=0;i<uCount;i++){
@@ -175,12 +184,13 @@ window.FitParts = (() => {
     return g;
   }
 
-  function body(g,pieces){
+  function body(g,pieces,look){
     g.part(null,'#d2cec4','skin');
     g.loft([[97,0,0,14.6,9],[109,0,0,14.4,9],[128,0,0,17.2,10.2],[137,0,0,18,10.7],[142,0,0,19,9.2],[145,0,0,18,7.9],[148,0,0,11,6.2],[150,0,0,5.7,5.4]]);
     for(const s of [-1,1]){
       g.arm(s);
-      const grip=s===-1&&pieces.some(p=>['9759','9766'].includes(p.id));
+      const grip=s===-1 ? pieces.some(p=>['9759','9766'].includes(p.id)) :
+        look?.id==='witching-hour' && pieces.some(p=>p.id==='9767');
       g.loft([[90,s*30,3.5,2.45,3.4],[93,s*30,3,2.5,3.4],[97,s*29.6,2.4,2.8,3.5],[108,s*28.5,.7,4,4.6],[113,s*27.6,.25,4.1,4.6],[118,s*27,0,3.9,4.35],[129,s*24.5,0,4.8,5.35],[138,s*21.2,0,5.8,5.9],[142,s*20,0,5.2,5.1],[145,s*19,0,2.6,3]],22);
       g.group([30*s,92,3],[0,-s*.25,s*.04],()=>{
         g.loft([[-10,0,1,1.9,3.7],[-8,.2*s,.8,2.2,4.1],[-4,0,.35,2.5,3.9],[0,0,0,2.45,3.3]],18);
@@ -215,7 +225,7 @@ window.FitParts = (() => {
     const pocket=['christmas-after-dark','short-red','sleeve-study','night-accounts','black-loose','yellow-note','tartan-softened','service-hatch','print-without-noise'].includes(look?.id)||
       (look?.custom&&ids.includes('9732')&&(ids.includes('9696')||ids.includes('9695')));
     const g=geometry(ids,only,pocket);
-    if(!only){pedestal(g);body(g,pieces)}
+    if(!only){pedestal(g);body(g,pieces,look)}
     const modules=window.FitParts;
     g.arm(0);modules.lower(g,pieces,look,only);
     g.top(true);modules.tops(g,pieces,look);g.top(false);

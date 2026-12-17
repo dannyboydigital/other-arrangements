@@ -58,6 +58,7 @@ const inRotation=()=>state.looks.filter(l=>!l.manualOnly);
 let viewer;
 const resolveLook=id=>state.looks.find(l=>l.id===id);
 const forPiece=p=>resolveLook(p.representativeLook);
+const looksFor=p=>state.looks.filter(l=>l.items.includes(p.id));
 const wearLog=piece=>state.wears.filter(w=>resolveLook(w.id)?.items.includes(piece.id));
 function openModal(id){
   const dialog=el(id);
@@ -163,39 +164,64 @@ function renderWardrobe(){document.querySelector('#pieceTotal').textContent=stat
 function renderPieces(){
   const query=el('pieceSearch').value.trim().toLowerCase();
   const category=el('pieceCategory').value;
-  const filtered=state.pieces.filter(p=>(category==='all'||p.category===category)&&(!query||`${p.name} ${p.label||''} ${p.category}`.toLowerCase().includes(query)));
+  const filtered=state.pieces.filter(p=>(category==='all'||p.category===category)&&(!query||`${p.id} ${p.name} ${p.label||''} ${p.category}`.toLowerCase().includes(query)));
   el('pieceResultCount').textContent=filtered.length+' piece'+(filtered.length===1?'':'s');
   const grid=el('pieceGrid');forgetPrints(grid);grid.replaceChildren();
   if(!filtered.length){grid.innerHTML='<p class="piece-no-results">Nothing in that drawer.</p>';return}
   filtered.forEach(piece=>{
+    const count=looksFor(piece).length;
     const card=document.createElement('button');card.className='piece-card';
-    card.innerHTML=`<span class="print"><img alt=""><span>${escapeHtml(piece.name)}</span></span><small>${piece.category} · ${piece.looks.length} look${piece.looks.length===1?'':'s'}</small>`;
+    card.innerHTML=`<span class="print"><img alt=""><span>${escapeHtml(piece.name)}</span></span><small>${piece.category} · ${count?count+' look'+(count===1?'':'s'):'Build a fit'}</small>`;
     card.onclick=()=>openPiece(piece.id);grid.append(card);
     printPiece(card.querySelector('img'),piece,forPiece(piece));
   });
 }
 function openPiece(id){
   const piece=state.pieceMap.get(id);if(!piece)return;
-  const looks=piece.looks.map(resolveLook).filter(Boolean);
+  const looks=looksFor(piece);
   const log=wearLog(piece);
-  const manual=looks.every(l=>l.manualOnly);
+  const suggest=looks.some(l=>!l.manualOnly);
+  const reference=/^\d+[a-z]?$/.test(piece.id)?piece.id:pad(state.pieces.indexOf(piece)+1);
   const on=state.current.items.includes(id);
   const body=el('pieceDialogContent');
+  const related=looks.length?`
+    <button class="suggest-around">${suggest?'Suggest a fit around this':looks.length===1?'View this look':'View first look'}</button>
+    <h3>${looks.length===1?'In one look':'In '+looks.length+' looks'}</h3>
+    <div class="piece-look-strip">${looks.map(l=>`<button data-look-id="${l.id}"><img src="${l.image}" alt="" loading="lazy"><span>${escapeHtml(l.title)}</span></button>`).join('')}</div>`:'';
   body.innerHTML=`<div class="print detail">
-      <div class="print-image"><img alt="${escapeHtml(piece.name)}"></div>
+      <button type="button" class="print-image" id="flipPrint">
+        <img alt="${escapeHtml(piece.name)}">
+        <span>View photo</span>
+      </button>
       <h2 id="pieceDialogTitle">${escapeHtml(piece.name)}</h2>
-      <div class="meta"><span>${piece.category} &nbsp; / &nbsp; ${pad(state.pieces.indexOf(piece)+1)}</span>
+      <div class="meta"><span>${piece.category} &nbsp; / &nbsp; ${reference}</span>
       <span>${log.length?log.length+' wear'+(log.length===1?'':'s')+' · '+formatDate(log[0].date):'No wears logged'}</span></div>
     </div>
-    <button class="build-around" id="tryOn">${on?'Swap this piece':'Try on'}</button>
-    <button class="suggest-around">${manual?'View this look':'Suggest a fit around this'}</button>
-    <h3>${looks.length===1?'In one look':'In '+looks.length+' looks'}</h3>
-    <div class="piece-look-strip">${looks.map(l=>`<button data-look-id="${l.id}"><img src="${l.image}" alt="" loading="lazy"><span>${escapeHtml(l.title)}</span></button>`).join('')}</div>`;
+    <button class="build-around" id="tryOn">${on?'Swap this piece':'Try on'}</button>${related}`;
   printPiece(body.querySelector('img'),piece,forPiece(piece),true);
+  const flip=el('flipPrint'),label=flip.querySelector('span');
+  const shot=window.FitParts.reference(piece);
+  const img=new Image();
+  img.className='real-piece';
+  img.alt=piece.name+' in the original lookbook';
+  img.style.objectPosition='50% '+(100*(shot.cy-shot.size/2)/(480-shot.size))+'%';
+  img.style.transformOrigin=(100*(shot.cx-shot.size/2)/(320-shot.size||1))+'% '+(100*(shot.cy-shot.size/2)/(480-shot.size))+'%';
+  img.style.transform='scale('+(320/shot.size)+')';
+  img.hidden=true;
+  flip.insertBefore(img,label);
+  function turn(over){
+    if(over&&!img.src)img.src=shot.src;
+    img.hidden=!over;
+    label.textContent=over?'View 3D piece':'View photo';
+    flip.setAttribute('aria-label',label.textContent+' · '+piece.name);
+  }
+  flip.onclick=()=>turn(img.hidden);
+  img.onerror=()=>{turn(false);label.textContent='Photo unavailable'};
+  turn(false);
   el('tryOn').onclick=()=>{el('pieceDialog').close();openEditor(id)};
-  body.querySelector('.suggest-around').onclick=()=>{
+  if(looks.length)body.querySelector('.suggest-around').onclick=()=>{
     el('pieceDialog').close();
-    if(manual)return displayLook(looks[0]);
+    if(!suggest)return displayLook(looks[0]);
     state.pinnedPiece=piece.id;
     el('piecePinName').textContent=piece.name;el('piecePin').hidden=false;
     openModal('builderDialog');
@@ -277,14 +303,15 @@ function setupEvents(){
 async function init(){
   setupEvents();
   async function load(file){
-    const r=await fetch(file+'.json?v=8',{cache:'no-store'});
+    const r=await fetch(file+'.json?v=9',{cache:'no-store'});
     if(!r.ok)throw Error('Could not load '+file);
     return r.json();
   }
   try{
     const [looks,pieces]=await Promise.all([load('looks'),load('garment-index')]);
     state.looks=looks.filter(l=>l.collection==='core').map(l=>({...l,image:'../'+l.image}));
-    state.pieces=pieces.filter(p=>state.looks.some(l=>l.items.includes(p.id)));
+    // The generated studio catalogue includes individually added garments.
+    state.pieces=pieces;
     state.pieceMap=new Map(state.pieces.map(p=>[p.id,p]));
     state.looks.forEach(l=>{l._text=textFor(l);l._tags=tagsFor(l)});
     const categories=[...new Set(state.pieces.map(p=>p.category))].sort();
@@ -294,8 +321,10 @@ async function init(){
     el('buildButton').textContent='Suggest a look';
     el('loading').hidden=true;
     const tab=document.querySelector('[data-tab].active').dataset.tab;
-    displayLook(resolveLook(new URLSearchParams(location.search).get('look'))||resolveLook('short-red')||state.looks[0]);
+    const params=new URLSearchParams(location.search);
+    displayLook(resolveLook(params.get('look'))||resolveLook('short-red')||state.looks[0]);
     if(tab!=='builder')showTab(tab);
+    if(params.has('piece'))openPiece(params.get('piece'));
   }catch(error){
     el('loading').hidden=true;el('loadError').hidden=false;
     console.error(error);

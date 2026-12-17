@@ -26,6 +26,14 @@
     }
   }
 
+  // Orthographic projection makes these barycentric UVs exact. Use the
+  // same 4-texel filter for isolated Polaroids and the software turntable.
+  function sample(data,offset,step,fx,fy) {
+    const top=data[offset]*(1-fx)+data[offset+4]*fx;
+    const bottom=data[offset+step]*(1-fx)+data[offset+step+4]*fx;
+    return ((1-fy)*top+fy*bottom)/255;
+  }
+
   // Screen-space ambient occlusion. Use the surface normal to avoid dimming
   // unbroken sloping planes, and reject distant occluders behind the profile.
   function contacts(width, unit, count=12) {
@@ -233,7 +241,7 @@
         mapScale=keyMap(count,idx,p,projector,map,size,unit,midX,midY);
       }
       const grainTaps=contacts(w,unit), smoothTaps=contacts(w,unit,44);
-      const aa=max(.045,unit);
+      const aa=max(.045,unit),sheet=window.FitParts.printSheet;
       for(let k=0;k<owner.length;k++){
         const t=owner[k];
         if(t<0) continue;
@@ -254,7 +262,20 @@
         const vx=(x-midX)*unit,vy=(midY-y)*unit,vz=cy*z-sy*vy;
         const X=cx*vx-sx*vz+center[0],Y=cy*vy+sy*z+center[1],Z=sx*vx+cx*vz+center[2];
         const u=X+.37*Z;
-        const ink=pattern?fabric(pattern,u,Y,aa):0;
+        let ink=pattern?fabric(pattern,u,Y,aa):0;
+        let r=v[f+11],g=v[f+12],blueInk=v[f+13];
+        if(pattern===7 && sheet){
+          const j=idx[t+1]*15,q=idx[t+2]*15;
+          ink=l*blueInk+m*v[j+13]+n*v[q+13];
+          if(ink>0){
+            const x=(l*r+m*v[j+11]+n*v[q+11])*sheet.width-.5;
+            const y=(l*g+m*v[j+12]+n*v[q+12])*sheet.height-.5;
+            const offset=4*((y|0)*sheet.width+(x|0)),step=4*sheet.width,fx=x-(x|0),fy=y-(y|0);
+            r=sample(sheet.data,offset,step,fx,fy);
+            g=sample(sheet.data,offset+1,step,fx,fy);
+            blueInk=sample(sheet.data,offset+2,step,fx,fy);
+          }
+        }
         const facing=-.45*nx+elev*ny+.6*nz;
         const key=moving ? 1 : penumbra(map,size,mapScale,vx,vy,z,nx,ny,nz,facing,finish===5);
         const fill=diffuse(.72*nx+.13*ny+.68*nz);
@@ -325,9 +346,9 @@
           shade=1-min(.49,occ*(finish===5 ? .017 : .095));
         }
         if(moving && id && id!==255 && id===highlight) {light*=1.12;white+=.096+.21*edge}
-        rgba[i]=255*tone(shade*((v[f+6]+ink*(v[f+11]-v[f+6]))*light*1.012+white+blue*.83));
-        rgba[i+1]=255*tone(shade*((v[f+7]+ink*(v[f+12]-v[f+7]))*light+white*.978+blue*.925));
-        rgba[i+2]=255*tone(shade*((v[f+8]+ink*(v[f+13]-v[f+8]))*light*.994+white*.95+blue));
+        rgba[i]=255*tone(shade*((v[f+6]+ink*(r-v[f+6]))*light*1.012+white+blue*.83));
+        rgba[i+1]=255*tone(shade*((v[f+7]+ink*(g-v[f+7]))*light+white*.978+blue*.925));
+        rgba[i+2]=255*tone(shade*((v[f+8]+ink*(blueInk-v[f+8]))*light*.994+white*.95+blue));
       }
       if(moving) return ctx.putImageData(image,0,0);
       // Cache the base image in triangle storage. Pointer-only changes
