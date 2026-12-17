@@ -37,7 +37,8 @@ for(const file of files(dist).sort()){
 hash.update(fs.readFileSync(__filename));
 const version=hash.digest('hex').slice(0,16);
 const shell=['./','./index.html','./lookbook.html','./daily-fit/','./daily-fit/cover.css?v=9','./daily-fit/lookbook.html','./daily-fit/studio.html','./daily-fit/classic.css?v=9','./daily-fit/classic.js?v=9','./daily-fit/style.css?v=9',
- ...['model','fabrics','tailoring','lower','accessories','studio','software','viewer','builder','app','cover'].map(n=>'./daily-fit/'+n+'.js?v=9'),
+ ...['model','fabrics','tailoring','lower','accessories','studio','software','viewer','builder','app'].map(n=>'./daily-fit/'+n+'.js?v=9'),
+ './daily-fit/cover.js?v=10','./assets/looks/shearling-blue.jpg',
  './daily-fit/garment-index.json?v=9','./daily-fit/looks.json?v=9','./style.css','./app.js','./flow-model.js','./data.js','./manifest.webmanifest','./assets/wordmark.svg','./assets/icon-192.png','./assets/icon-512.png','./assets/fonts/NothingYouCouldDo.ttf'];
 const worker=`'use strict';
 const PREFIX='other-arrangements:'+self.registration.scope+':',CACHE=PREFIX+'${version}',SHELL=${JSON.stringify(shell)};
