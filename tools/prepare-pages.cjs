@@ -8,10 +8,19 @@ fs.writeFileSync(path.join(dist,'looks.json'),JSON.stringify(data.looks,null,2)+
 fs.writeFileSync(path.join(dist,'pieces.json'),JSON.stringify(data.pieces,null,2)+'\n');
 const dailyFit=path.join(dist,'daily-fit');
 if(fs.existsSync(dailyFit)){
- fs.writeFileSync(path.join(dailyFit,'looks.json'),JSON.stringify(data.looks,null,2)+'\n');
- fs.writeFileSync(path.join(dailyFit,'pieces.json'),JSON.stringify(data.pieces,null,2)+'\n');
- const garmentIndex=data.pieces.map(piece=>{
-  const looks=data.looks.filter(look=>look.items.includes(piece.id));
+ // The fitting room is a curated subset. Keep the source zine intact.
+ const edit=data.looks.filter(look=>look.collection==='core');
+ const available=new Set(edit.flatMap(look=>look.items));
+ const wardrobe=data.pieces.filter(piece=>available.has(piece.id));
+ const checks=new Set(['9734','9736','9756']);
+ const options=edit.map(look=>({
+  ...look,manualOnly:look.items.some(id=>checks.has(id)),
+  related:(look.related||[]).filter(id=>edit.some(l=>l.id===id))
+ }));
+ fs.writeFileSync(path.join(dailyFit,'looks.json'),JSON.stringify(options,null,2)+'\n');
+ fs.writeFileSync(path.join(dailyFit,'pieces.json'),JSON.stringify(wardrobe,null,2)+'\n');
+ const garmentIndex=wardrobe.map(piece=>{
+  const looks=options.filter(look=>look.items.includes(piece.id)).sort((a,b)=>Number(a.manualOnly)-Number(b.manualOnly));
   return {...piece,looks:looks.map(look=>look.id),representativeLook:looks[0]?.id||null,representativeImage:looks[0]?.image||null};
  });
  fs.writeFileSync(path.join(dailyFit,'garment-index.json'),JSON.stringify(garmentIndex,null,2)+'\n');

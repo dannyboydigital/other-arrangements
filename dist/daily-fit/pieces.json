@@ -12,12 +12,6 @@
     "category": "Tops"
   },
   {
-    "id": "9678",
-    "name": "Scattered-type white shirt",
-    "label": "Scattered-type white shirt",
-    "category": "Tops"
-  },
-  {
     "id": "9679",
     "name": "Navy open-collar knit",
     "label": "Navy open-collar knit",
@@ -27,12 +21,6 @@
     "id": "9680",
     "name": "Soft grey shirt",
     "label": "Soft grey shirt",
-    "category": "Tops"
-  },
-  {
-    "id": "9681",
-    "name": "Fitted greige-pink tee",
-    "label": "Fitted greige-pink tee",
     "category": "Tops"
   },
   {
@@ -66,33 +54,15 @@
     "category": "Outerwear"
   },
   {
-    "id": "9687",
-    "name": "Shearling denim jacket",
-    "label": "Shearling denim jacket",
-    "category": "Outerwear"
-  },
-  {
     "id": "9688",
     "name": "Stone trucker jacket",
     "label": "Stone trucker jacket",
     "category": "Outerwear"
   },
   {
-    "id": "9689",
-    "name": "Small-check shirt",
-    "label": "Small-check shirt",
-    "category": "Tops"
-  },
-  {
     "id": "9690",
     "name": "Navy and cream plaid",
     "label": "Navy and cream plaid",
-    "category": "Tops"
-  },
-  {
-    "id": "9691",
-    "name": "Only the Blind graphic tee",
-    "label": "Only the Blind graphic tee",
     "category": "Tops"
   },
   {
@@ -126,22 +96,10 @@
     "category": "Tops"
   },
   {
-    "id": "9697",
-    "name": "Abstract mint polo",
-    "label": "Abstract mint polo",
-    "category": "Tops"
-  },
-  {
     "id": "9698",
     "name": "Black leather trucker",
     "label": "Black leather trucker",
     "category": "Outerwear"
-  },
-  {
-    "id": "9699",
-    "name": "Mustard cardigan",
-    "label": "Mustard cardigan",
-    "category": "Knitwear"
   },
   {
     "id": "9700",
@@ -165,24 +123,6 @@
     "id": "9703",
     "name": "Washed Union Jack tee",
     "label": "Washed Union Jack tee",
-    "category": "Tops"
-  },
-  {
-    "id": "9704",
-    "name": "Diesel sleeve-print top",
-    "label": "Diesel sleeve-print top",
-    "category": "Tops"
-  },
-  {
-    "id": "9705",
-    "name": "Cream waffle henley",
-    "label": "Cream waffle henley",
-    "category": "Tops"
-  },
-  {
-    "id": "9706",
-    "name": "Navy and cream raglan tee",
-    "label": "Navy and cream raglan tee",
     "category": "Tops"
   },
   {
@@ -216,12 +156,6 @@
     "category": "Tops"
   },
   {
-    "id": "9712",
-    "name": "Washed red tee",
-    "label": "Washed red tee",
-    "category": "Tops"
-  },
-  {
     "id": "9713",
     "name": "Burgundy Breton top",
     "label": "Burgundy Breton top",
@@ -234,12 +168,6 @@
     "category": "Bottoms"
   },
   {
-    "id": "9715",
-    "name": "Citrus muscle tee",
-    "label": "Citrus muscle tee",
-    "category": "Tops"
-  },
-  {
     "id": "9716",
     "name": "Plain black long sleeve",
     "label": "Black long sleeve",
@@ -249,12 +177,6 @@
     "id": "9717",
     "name": "Red knitted hood-scarf",
     "label": "Red hood-scarf",
-    "category": "Accessories"
-  },
-  {
-    "id": "9718",
-    "name": "Olive plaid scarf",
-    "label": "Olive plaid scarf",
     "category": "Accessories"
   },
   {
@@ -298,12 +220,6 @@
     "name": "Wolf chest-print tee",
     "label": "Wolf chest-print tee",
     "category": "Tops"
-  },
-  {
-    "id": "9727",
-    "name": "Fine stripe black knit",
-    "label": "Fine stripe black knit",
-    "category": "Knitwear"
   },
   {
     "id": "9728",
@@ -352,12 +268,6 @@
     "name": "Colour-stripe crochet knit",
     "label": "Colour-stripe crochet knit",
     "category": "Knitwear"
-  },
-  {
-    "id": "9736",
-    "name": "Bold check trousers",
-    "label": "Bold check trousers",
-    "category": "Bottoms"
   },
   {
     "id": "9737",
@@ -432,12 +342,6 @@
     "category": "Tops"
   },
   {
-    "id": "9750",
-    "name": "Washed Modelo muscle tee",
-    "label": "Washed Modelo muscle tee",
-    "category": "Tops"
-  },
-  {
     "id": "9751",
     "name": "Greige waffle jumper",
     "label": "Greige waffle jumper",
@@ -450,22 +354,10 @@
     "category": "Knitwear"
   },
   {
-    "id": "9753",
-    "name": "Black and cream plaid",
-    "label": "Black and cream plaid",
-    "category": "Tops"
-  },
-  {
     "id": "9754",
     "name": "Yellow tartan jacket",
     "label": "Yellow tartan jacket",
     "category": "Outerwear"
-  },
-  {
-    "id": "9755",
-    "name": "Red tartan scarf",
-    "label": "Red tartan scarf",
-    "category": "Accessories"
   },
   {
     "id": "9756",
@@ -498,12 +390,6 @@
     "category": "Accessories"
   },
   {
-    "id": "9761",
-    "name": "Cobalt knit beanie",
-    "label": "Cobalt knit beanie",
-    "category": "Accessories"
-  },
-  {
     "id": "9762",
     "name": "Olive and tan cap",
     "label": "Olive and tan cap",
@@ -519,12 +405,6 @@
     "id": "9764b",
     "name": "Black rib beanie",
     "label": "Black beanie",
-    "category": "Accessories"
-  },
-  {
-    "id": "9764g",
-    "name": "Lime rib beanie",
-    "label": "Lime rib beanie",
     "category": "Accessories"
   },
   {
@@ -634,12 +514,6 @@
     "name": "Black BOY London MA-1 bomber",
     "label": "BOY MA-1 bomber",
     "category": "Outerwear"
-  },
-  {
-    "id": "archive-black-rib-scarf",
-    "name": "Black rib-knit scarf",
-    "label": "Black rib-knit scarf",
-    "category": "Accessories"
   },
   {
     "id": "archive-black-bandana",

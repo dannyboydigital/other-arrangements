@@ -41,7 +41,8 @@
       "wear": "The same four pieces with every chiffon button undone. Keep the black long-sleeve T-shirt tucked in and let the translucent front panels fall freely."
     },
     "pageImage": "assets/pages/christmas-after-dark.jpg",
-    "pdfPage": 2
+    "pdfPage": 2,
+    "manualOnly": false
   },
   {
     "id": "black-loose",
@@ -71,7 +72,8 @@
       "sleeve-study"
     ],
     "pageImage": "assets/pages/black-loose.jpg",
-    "pdfPage": 6
+    "pdfPage": 6,
+    "manualOnly": false
   },
   {
     "id": "witching-hour",
@@ -99,7 +101,8 @@
       "sheer-underneath"
     ],
     "pageImage": "assets/pages/witching-hour.jpg",
-    "pdfPage": 7
+    "pdfPage": 7,
+    "manualOnly": false
   },
   {
     "id": "chalk-line",
@@ -141,7 +144,8 @@
       "wear": "Let the ribbed black tee show in full. Keep the same trousers, footwear and accessories, with empty hands."
     },
     "pageImage": "assets/pages/chalk-line.jpg",
-    "pdfPage": 22
+    "pdfPage": 22,
+    "manualOnly": false
   },
   {
     "id": "red-thread",
@@ -174,7 +178,8 @@
       "tartan-softened"
     ],
     "pageImage": "assets/pages/red-thread.jpg",
-    "pdfPage": 40
+    "pdfPage": 40,
+    "manualOnly": false
   },
   {
     "id": "short-red",
@@ -203,7 +208,8 @@
       "red-thread"
     ],
     "pageImage": "assets/pages/short-red.jpg",
-    "pdfPage": 41
+    "pdfPage": 41,
+    "manualOnly": false
   },
   {
     "id": "blue-print",
@@ -235,7 +241,8 @@
       "red-thread"
     ],
     "pageImage": "assets/pages/blue-print.jpg",
-    "pdfPage": 52
+    "pdfPage": 52,
+    "manualOnly": false
   },
   {
     "id": "sheer-underneath",
@@ -265,7 +272,8 @@
     ],
     "annotations": [],
     "pageImage": "assets/pages/sheer-underneath.jpg",
-    "pdfPage": 8
+    "pdfPage": 8,
+    "manualOnly": false
   },
   {
     "id": "concrete-blue",
@@ -313,7 +321,8 @@
     },
     "annotations": [],
     "pageImage": "assets/pages/concrete-blue.jpg",
-    "pdfPage": 23
+    "pdfPage": 23,
+    "manualOnly": false
   },
   {
     "id": "shearling-shadow",
@@ -359,7 +368,8 @@
       "wear": "Let the black rollneck show in full. Keep the same trousers, footwear and accessories, with empty hands."
     },
     "pageImage": "assets/pages/shearling-shadow.jpg",
-    "pdfPage": 9
+    "pdfPage": 9,
+    "manualOnly": false
   },
   {
     "id": "red-reconstructed",
@@ -392,7 +402,8 @@
     ],
     "annotations": [],
     "pageImage": "assets/pages/red-reconstructed.jpg",
-    "pdfPage": 42
+    "pdfPage": 42,
+    "manualOnly": false
   },
   {
     "id": "sleeve-study",
@@ -440,7 +451,8 @@
     },
     "annotations": [],
     "pageImage": "assets/pages/sleeve-study.jpg",
-    "pdfPage": 10
+    "pdfPage": 10,
+    "manualOnly": false
   },
   {
     "id": "late-library",
@@ -484,7 +496,8 @@
     },
     "annotations": [],
     "pageImage": "assets/pages/late-library.jpg",
-    "pdfPage": 11
+    "pdfPage": 11,
+    "manualOnly": true
   },
   {
     "id": "shearling-grey",
@@ -512,7 +525,8 @@
     ],
     "annotations": [],
     "pageImage": "assets/pages/shearling-grey.jpg",
-    "pdfPage": 24
+    "pdfPage": 24,
+    "manualOnly": false
   },
   {
     "id": "hard-soft",
@@ -559,7 +573,8 @@
       "wear": "Let the blue and lilac argyle knit show in full. Keep the same trousers, footwear and accessories, with empty hands."
     },
     "pageImage": "assets/pages/hard-soft.jpg",
-    "pdfPage": 53
+    "pdfPage": 53,
+    "manualOnly": false
   },
   {
     "id": "tartan-softened",
@@ -605,7 +620,8 @@
     },
     "annotations": [],
     "pageImage": "assets/pages/tartan-softened.jpg",
-    "pdfPage": 43
+    "pdfPage": 43,
+    "manualOnly": false
   },
   {
     "id": "shearling-blue",
@@ -636,7 +652,8 @@
       "Two buckles echo the wire drawing"
     ],
     "pageImage": "assets/pages/shearling-blue.jpg",
-    "pdfPage": 25
+    "pdfPage": 25,
+    "manualOnly": false
   },
   {
     "id": "mineral-workwear",
@@ -669,7 +686,8 @@
       "shearling-pinstripe"
     ],
     "pageImage": "assets/pages/mineral-workwear.jpg",
-    "pdfPage": 26
+    "pdfPage": 26,
+    "manualOnly": false
   },
   {
     "id": "bone-china",
@@ -713,7 +731,8 @@
     },
     "annotations": [],
     "pageImage": "assets/pages/bone-china.jpg",
-    "pdfPage": 12
+    "pdfPage": 12,
+    "manualOnly": false
   },
   {
     "id": "shearling-pinstripe",
@@ -748,7 +767,8 @@
       "shearling-chambray"
     ],
     "pageImage": "assets/pages/shearling-pinstripe.jpg",
-    "pdfPage": 27
+    "pdfPage": 27,
+    "manualOnly": false
   },
   {
     "id": "cranes-and-stripes",
@@ -782,7 +802,8 @@
     ],
     "annotations": [],
     "pageImage": "assets/pages/cranes-and-stripes.jpg",
-    "pdfPage": 54
+    "pdfPage": 54,
+    "manualOnly": false
   },
   {
     "id": "ribbon-of-red",
@@ -830,7 +851,8 @@
     },
     "annotations": [],
     "pageImage": "assets/pages/ribbon-of-red.jpg",
-    "pdfPage": 44
+    "pdfPage": 44,
+    "manualOnly": false
   },
   {
     "id": "after-hours",
@@ -861,7 +883,8 @@
     ],
     "annotations": [],
     "pageImage": "assets/pages/after-hours.jpg",
-    "pdfPage": 28
+    "pdfPage": 28,
+    "manualOnly": false
   },
   {
     "id": "patch-notes",
@@ -896,7 +919,8 @@
       "yellow-note"
     ],
     "pageImage": "assets/pages/patch-notes.jpg",
-    "pdfPage": 56
+    "pdfPage": 56,
+    "manualOnly": false
   },
   {
     "id": "print-without-noise",
@@ -944,7 +968,8 @@
     },
     "annotations": [],
     "pageImage": "assets/pages/print-without-noise.jpg",
-    "pdfPage": 29
+    "pdfPage": 29,
+    "manualOnly": false
   },
   {
     "id": "black-circuit",
@@ -993,7 +1018,8 @@
       "wear": "Let the black technical half-zip show in full. Keep the same trousers, footwear and accessories, with empty hands."
     },
     "pageImage": "assets/pages/black-circuit.jpg",
-    "pdfPage": 13
+    "pdfPage": 13,
+    "manualOnly": false
   },
   {
     "id": "soft-uniform",
@@ -1028,7 +1054,8 @@
       "short-red"
     ],
     "pageImage": "assets/pages/soft-uniform.jpg",
-    "pdfPage": 45
+    "pdfPage": 45,
+    "manualOnly": false
   },
   {
     "id": "yellow-note",
@@ -1063,7 +1090,8 @@
       "shearling-grey"
     ],
     "pageImage": "assets/pages/yellow-note.jpg",
-    "pdfPage": 57
+    "pdfPage": 57,
+    "manualOnly": false
   },
   {
     "id": "shearling-chambray",
@@ -1098,7 +1126,8 @@
       "shearling-grey"
     ],
     "pageImage": "assets/pages/shearling-chambray.jpg",
-    "pdfPage": 30
+    "pdfPage": 30,
+    "manualOnly": false
   },
   {
     "id": "grey-matter",
@@ -1126,7 +1155,8 @@
     ],
     "annotations": [],
     "pageImage": "assets/pages/grey-matter.jpg",
-    "pdfPage": 31
+    "pdfPage": 31,
+    "manualOnly": true
   },
   {
     "id": "loose-check",
@@ -1174,69 +1204,8 @@
     },
     "annotations": [],
     "pageImage": "assets/pages/loose-check.jpg",
-    "pdfPage": 14
-  },
-  {
-    "id": "olive-frequency",
-    "title": "Olive frequency",
-    "collection": "explore",
-    "theme": "soft-armour",
-    "items": [
-      "9719",
-      "9715",
-      "9738",
-      "9772",
-      "9762",
-      "9767",
-      "archive-shades"
-    ],
-    "why": "The tiny citrus graphic sits within grey, stone and olive. Rounded black shades give the soft shirt-and-vest logic a sharper daytime finish.",
-    "wear": "Wear the citrus muscle tee over the fine grey rollneck. Let the stone cargos fall onto the olive boots; finish with the cap and dark glasses.",
-    "image": "assets/looks/olive-frequency.jpg",
-    "outside": null,
-    "palette": "contrast",
-    "alsoPalettes": [],
-    "caption": "assets/captions/olive-frequency.svg",
-    "tilt": 0.55,
-    "related": [
-      "shearling-stone",
-      "field-then-foyer"
-    ],
-    "annotations": [],
-    "pageImage": "assets/pages/olive-frequency.jpg",
-    "pdfPage": 77
-  },
-  {
-    "id": "shearling-stone",
-    "title": "Stone layers",
-    "collection": "explore",
-    "theme": "slow-volume",
-    "items": [
-      "9719",
-      "9708",
-      "9695",
-      "9740",
-      "9772",
-      "9766"
-    ],
-    "why": "Fine grey knit and black rib sit inside a beige pile collar. Black denim carries the dark centre down, leaving the jacket as the single warm pale area.",
-    "wear": "Leave the black cardigan and beige jacket open around the fine grey rollneck. Wear the existing relaxed black drawstring trousers and black tote; keep the olive Chelsea boots visible.",
-    "outside": null,
-    "image": "assets/looks/shearling-stone.jpg",
-    "annotations": [
-      "Dark denim below",
-      "Fine rib inside pile"
-    ],
-    "palette": "contrast",
-    "alsoPalettes": [],
-    "caption": "assets/captions/shearling-stone.svg",
-    "tilt": 0.65,
-    "related": [
-      "pale-varsity",
-      "soft-terror"
-    ],
-    "pageImage": "assets/pages/shearling-stone.jpg",
-    "pdfPage": 78
+    "pdfPage": 14,
+    "manualOnly": false
   },
   {
     "id": "seams-at-noon",
@@ -1265,10 +1234,7 @@
     ],
     "caption": "assets/captions/seams-at-noon.svg",
     "tilt": -0.65,
-    "related": [
-      "borrowed-hem",
-      "black-without-armour"
-    ],
+    "related": [],
     "underneath": {
       "image": "assets/underneath/seams-at-noon.jpg",
       "items": [
@@ -1285,187 +1251,8 @@
       "wear": "Let the grey sleeveless sweatshirt show in full. Keep the same trousers, footwear and accessories, with empty hands."
     },
     "pageImage": "assets/pages/seams-at-noon.jpg",
-    "pdfPage": 15
-  },
-  {
-    "id": "sleeve-splice",
-    "title": "Sleeve splice",
-    "collection": "explore",
-    "theme": "inside-out",
-    "items": [
-      "9676",
-      "9686",
-      "9728",
-      "9768",
-      "9767",
-      "9765"
-    ],
-    "why": "The red hybrid shirt reads as deliberate construction beneath a utility vest, with a dark cap and metal shoe straps rather than more colour.",
-    "wear": "Wear the one-piece red hybrid shirt with its attached plum-brown long sleeves under the black utility vest. Vest open; attached cuffs fully visible.",
-    "image": "assets/looks/sleeve-splice.jpg",
-    "outside": null,
-    "annotations": [
-      "Keep attached cuffs visible",
-      "Let the wide denim fall"
-    ],
-    "palette": "red",
-    "alsoPalettes": [],
-    "caption": "assets/captions/sleeve-splice.svg",
-    "tilt": 0.8,
-    "related": [
-      "sunday-collage",
-      "open-channel"
-    ],
-    "pageImage": "assets/pages/sleeve-splice.jpg",
-    "pdfPage": 95
-  },
-  {
-    "id": "cut-and-blue",
-    "title": "Cut and blue",
-    "collection": "explore",
-    "theme": "inside-out",
-    "items": [
-      "9748",
-      "9710",
-      "9740",
-      "9775",
-      "9767",
-      "9761"
-    ],
-    "why": "The raw check vest reverses the usual shirt-and-tee layering. Blue stays above the waist while smooth black trouser cloth and a black bag give the rough edges a darker setting.",
-    "wear": "Wear the raw-edge sleeveless check shirt open over the boxy blue tee. Keep the actual black drawstring trousers relaxed over the rubber-bumper boots; add the cobalt beanie and black crescent.",
-    "image": "assets/looks/cut-and-blue.jpg",
-    "outside": null,
-    "annotations": [
-      "Blue above, black below",
-      "Raw armholes over short sleeves"
-    ],
-    "palette": "blue",
-    "alsoPalettes": [],
-    "caption": "assets/captions/cut-and-blue.svg",
-    "tilt": -0.8,
-    "related": [
-      "two-shirt-logic",
-      "varsity-falling"
-    ],
-    "pageImage": "assets/pages/cut-and-blue.jpg",
-    "pdfPage": 106
-  },
-  {
-    "id": "borrowed-hem",
-    "title": "Borrowed hem",
-    "collection": "explore",
-    "theme": "inside-out",
-    "items": [
-      "9693",
-      "9691",
-      "archive-coat",
-      "9732",
-      "9774",
-      "9767",
-      "9764b"
-    ],
-    "why": "The long cream shirt becomes printed collar, sleeves and hem beneath a large graphic tee. Raw seams continue the deliberately visible construction below. The long open coat adds an outer frame while keeping the inner construction visible.",
-    "wear": "Put the black only the blind graphic short-sleeve tee over the cream printed long-sleeve shirt. Wear raw-seam flowing trousers long over pointed black ankle boots, with black crescent bag and only black rib beanie.",
-    "image": "assets/looks/borrowed-hem.jpg",
-    "outside": null,
-    "annotations": [
-      "Let the printed shirttail hang",
-      "Open the long coat"
-    ],
-    "palette": "black",
-    "alsoPalettes": [
-      "contrast"
-    ],
-    "caption": "assets/captions/borrowed-hem.svg",
-    "tilt": 0.55,
-    "related": [
-      "black-without-armour",
-      "seams-at-noon"
-    ],
-    "underneath": {
-      "image": "assets/underneath/borrowed-hem.jpg",
-      "items": [
-        "9693",
-        "9691",
-        "9732",
-        "9774",
-        "9764b"
-      ],
-      "removed": [
-        "archive-coat",
-        "9767"
-      ],
-      "caption": "Underneath",
-      "wear": "Let the only the blind graphic tee show in full. Keep the same trousers, footwear and accessories, with empty hands."
-    },
-    "pageImage": "assets/pages/borrowed-hem.jpg",
-    "pdfPage": 62
-  },
-  {
-    "id": "seam-allowance",
-    "title": "Seam allowance",
-    "collection": "explore",
-    "theme": "inside-out",
-    "items": [
-      "9705",
-      "9750",
-      "9724",
-      "9768",
-      "9766"
-    ],
-    "why": "Waffle sleeves under distressed armholes repeat a rough-smooth idea without sacrificing comfort; the cuffed denim shows the shoe hardware.",
-    "wear": "Wear the washed Modelo muscle tee over the cream waffle long-sleeve henley. Leave the henley neckline just visible.",
-    "image": "assets/looks/seam-allowance.jpg",
-    "outside": null,
-    "annotations": [
-      "Expose the waffle sleeves",
-      "Turn one broad cuff"
-    ],
-    "palette": "contrast",
-    "alsoPalettes": [
-      "black"
-    ],
-    "caption": "assets/captions/seam-allowance.svg",
-    "tilt": -0.45,
-    "related": [
-      "worn-at-home",
-      "pressed-and-unpressed"
-    ],
-    "pageImage": "assets/pages/seam-allowance.jpg",
-    "pdfPage": 79
-  },
-  {
-    "id": "panel-meeting",
-    "title": "Panel meeting",
-    "collection": "explore",
-    "theme": "inside-out",
-    "items": [
-      "9716",
-      "9709",
-      "9724",
-      "9772",
-      "9758",
-      "9762"
-    ],
-    "why": "The patchwork shirt supplies its own construction. Olive pocket edges in the dark wide jeans quietly connect its muted panels to the boots.",
-    "wear": "Wear the patchwork shirt mostly buttoned over the thin black long sleeve. Keep its connected blue-grey and brown check panels intact. Turn the broad dark jeans enough to show the olive reverse.",
-    "image": "assets/looks/panel-meeting.jpg",
-    "outside": null,
-    "annotations": [
-      "Patchwork stays one shirt",
-      "Olive at pocket and cuff"
-    ],
-    "palette": "mixed",
-    "alsoPalettes": [],
-    "caption": "assets/captions/panel-meeting.svg",
-    "tilt": 0.65,
-    "related": [
-      "night-technician",
-      "moss-and-brick"
-    ],
-    "pageImage": "assets/pages/panel-meeting.jpg",
-    "pdfPage": 118
+    "pdfPage": 15,
+    "manualOnly": false
   },
   {
     "id": "unfinished-black",
@@ -1492,239 +1279,10 @@
     "alsoPalettes": [],
     "caption": "assets/captions/unfinished-black.svg",
     "tilt": -0.65,
-    "related": [
-      "black-without-armour",
-      "bright-at-the-edge"
-    ],
+    "related": [],
     "pageImage": "assets/pages/unfinished-black.jpg",
-    "pdfPage": 16
-  },
-  {
-    "id": "two-shirt-logic",
-    "title": "Two shirt logic",
-    "collection": "explore",
-    "theme": "inside-out",
-    "items": [
-      "9683",
-      "9710",
-      "9728",
-      "9774",
-      "9766",
-      "archive-shades"
-    ],
-    "why": "Small check, pale stripe and a raw armhole make a light vest arrangement; the pointed boot pulls it toward evening.",
-    "wear": "Wear the raw-edge sleeveless check shirt mostly buttoned over the lilac stripe long-sleeve shirt. Show lilac collar, sleeves and a little shirttail; the check shirt keeps its own collar and frayed armholes.",
-    "image": "assets/looks/two-shirt-logic.jpg",
-    "outside": null,
-    "annotations": [
-      "Show the lilac collar",
-      "Let the wide denim fall"
-    ],
-    "palette": "blue",
-    "alsoPalettes": [
-      "contrast"
-    ],
-    "caption": "assets/captions/two-shirt-logic.svg",
-    "tilt": 0.8,
-    "related": [
-      "raglan-promenade",
-      "shift-ended"
-    ],
-    "pageImage": "assets/pages/two-shirt-logic.jpg",
-    "pdfPage": 107
-  },
-  {
-    "id": "cuff-argument",
-    "title": "Cuff argument",
-    "collection": "explore",
-    "theme": "inside-out",
-    "items": [
-      "9713",
-      "9706",
-      "9723",
-      "9775",
-      "9758",
-      "9760"
-    ],
-    "why": "Raglan colour blocks, Breton sleeves and raw denim cuffs use three kinds of edge, held together by navy, cream and red.",
-    "wear": "Wear the navy-and-cream short-sleeve raglan tee over the burgundy-and-cream Breton long-sleeve top. Show striped sleeves below the cream short sleeves.",
-    "image": "assets/looks/cuff-argument.jpg",
-    "outside": null,
-    "annotations": [
-      "Expose the striped sleeves",
-      "Keep the broad denim cuffs"
-    ],
-    "palette": "red",
-    "alsoPalettes": [
-      "blue"
-    ],
-    "caption": "assets/captions/cuff-argument.svg",
-    "tilt": -0.8,
-    "related": [
-      "sunday-collage",
-      "return-to-library"
-    ],
-    "pageImage": "assets/pages/cuff-argument.jpg",
-    "pdfPage": 96
-  },
-  {
-    "id": "printed-lining",
-    "title": "Printed lining",
-    "collection": "explore",
-    "theme": "inside-out",
-    "items": [
-      "9719",
-      "9697",
-      "9686",
-      "9722",
-      "9770",
-      "9759"
-    ],
-    "why": "A playful knit polo sits inside a practical vest as though it were an unexpected lining. Grey fine knit sleeves keep the short-sleeve piece winter-ready.",
-    "wear": "Wear the abstract mint short-sleeve button polo over the fine grey rollneck, then the black utility vest open over it. Show the mint sleeves, pale abstract front and grey lower sleeves.",
-    "image": "assets/looks/printed-lining.jpg",
-    "outside": null,
-    "annotations": [
-      "Leave the utility vest open",
-      "Show the grey lower sleeves"
-    ],
-    "palette": "mixed",
-    "alsoPalettes": [],
-    "caption": "assets/captions/printed-lining.svg",
-    "tilt": 0.55,
-    "related": [
-      "kitchen-table",
-      "surface-tension"
-    ],
-    "pageImage": "assets/pages/printed-lining.jpg",
-    "pdfPage": 119
-  },
-  {
-    "id": "shift-ended",
-    "title": "Shift ended",
-    "collection": "explore",
-    "theme": "off-the-clock",
-    "items": [
-      "9683",
-      "9701",
-      "9739",
-      "9774",
-      "9766",
-      "9763"
-    ],
-    "why": "The top half borrows a quiet office uniform while track trousers and pointed boots complicate its formality.",
-    "wear": "Wear the black chunky rib knit vest over the lilac stripe shirt; collar, sleeves and shirttail visible. Add navy three-stripe track trousers, black pointed zip ankle boots, structured black tote and ecru slogan cap.",
-    "image": "assets/looks/shift-ended.jpg",
-    "outside": null,
-    "annotations": [
-      "Let the shirttail show",
-      "Keep the track stripes visible"
-    ],
-    "palette": "blue",
-    "alsoPalettes": [],
-    "caption": "assets/captions/shift-ended.svg",
-    "tilt": -0.45,
-    "related": [
-      "two-shirt-logic",
-      "raglan-promenade"
-    ],
-    "pageImage": "assets/pages/shift-ended.jpg",
-    "pdfPage": 108
-  },
-  {
-    "id": "office-air",
-    "title": "Office air",
-    "collection": "explore",
-    "theme": "off-the-clock",
-    "items": [
-      "9716",
-      "9696",
-      "9756",
-      "9769",
-      "9758"
-    ],
-    "why": "A translucent shirt over opaque jersey gives tailoring a lighter, stranger surface; suede boots and the worn bag loosen the grey check trousers.",
-    "wear": "Wear the sheer white shirt open over the plain black long-sleeve crew neck, dark sleeves visible through the white. Grey fine-check wide trousers fall over tall black suede lace-up boots.",
-    "image": "assets/looks/office-air.jpg",
-    "outside": null,
-    "annotations": [
-      "Leave the sheer shirt open",
-      "Let wide hems cover boots"
-    ],
-    "palette": "contrast",
-    "alsoPalettes": [],
-    "caption": "assets/captions/office-air.svg",
-    "tilt": 0.65,
-    "related": [
-      "pale-check-sharp-toe",
-      "half-time-hush"
-    ],
-    "pageImage": "assets/pages/office-air.jpg",
-    "pdfPage": 80
-  },
-  {
-    "id": "pressed-and-unpressed",
-    "title": "Pressed and unpressed",
-    "collection": "explore",
-    "theme": "off-the-clock",
-    "items": [
-      "9678",
-      "9742",
-      "9722",
-      "9768",
-      "9766",
-      "9761"
-    ],
-    "why": "Scattered letters and cut-away sweatshirt armholes interrupt the office shirt; a blue beanie makes the finish deliberately off-duty.",
-    "wear": "Put the grey sleeveless sweatshirt over the scattered-type white long-sleeve shirt. Expose collar, lettering on sleeves and a little hem.",
-    "image": "assets/looks/pressed-and-unpressed.jpg",
-    "outside": null,
-    "annotations": [
-      "Show the printed shirt sleeves",
-      "Keep the drawstring waist relaxed"
-    ],
-    "palette": "contrast",
-    "alsoPalettes": [],
-    "caption": "assets/captions/pressed-and-unpressed.svg",
-    "tilt": -0.65,
-    "related": [
-      "compliance-optional",
-      "seam-allowance"
-    ],
-    "pageImage": "assets/pages/pressed-and-unpressed.jpg",
-    "pdfPage": 81
-  },
-  {
-    "id": "wrong-collar",
-    "title": "Wrong collar",
-    "collection": "explore",
-    "theme": "off-the-clock",
-    "items": [
-      "9696",
-      "9679",
-      "9734",
-      "9770",
-      "9759",
-      "9764b"
-    ],
-    "why": "A soft open-collar polo over a thin shirt makes the double collar feel relaxed; a grid trouser supplies the sharper line.",
-    "wear": "Wear the navy open-collar rib knit over the sheer white long-sleeve shirt. Show white collar inside navy neckline and white cuffs only.",
-    "image": "assets/looks/wrong-collar.jpg",
-    "outside": null,
-    "annotations": [
-      "Nest the white collar inside",
-      "Let the shirt cuffs show"
-    ],
-    "palette": "blue",
-    "alsoPalettes": [],
-    "caption": "assets/captions/wrong-collar.svg",
-    "tilt": 0.8,
-    "related": [
-      "varsity-falling",
-      "low-light-argyle"
-    ],
-    "pageImage": "assets/pages/wrong-collar.jpg",
-    "pdfPage": 109
+    "pdfPage": 16,
+    "manualOnly": false
   },
   {
     "id": "night-accounts",
@@ -1755,8 +1313,7 @@
     "caption": "assets/captions/night-accounts.svg",
     "tilt": -0.8,
     "related": [
-      "tartan-aperture",
-      "open-channel"
+      "tartan-aperture"
     ],
     "underneath": {
       "image": "assets/underneath/night-accounts.jpg",
@@ -1775,56 +1332,8 @@
       "wear": "Let the star cardigan show in full. Keep the same trousers, footwear and accessories, with empty hands. Keep the connected red hood UP over the head with its two short pointed ends at the chest."
     },
     "pageImage": "assets/pages/night-accounts.jpg",
-    "pdfPage": 46
-  },
-  {
-    "id": "half-day",
-    "title": "Half day",
-    "collection": "explore",
-    "theme": "off-the-clock",
-    "items": [
-      "9677",
-      "9711",
-      "archive-leather",
-      "9756",
-      "9775",
-      "9767"
-    ],
-    "why": "A technical zip interrupts business stripes and small checks; the heavy rubber toe makes the trouser crop look intentional. The oversized zip bomber adds softer, broader outer volume.",
-    "wear": "Wear the crinkled black technical half-zip over the blue pinstripe shirt. Open the silver zip to show stripe collar and allow a short shirttail below the hem.",
-    "image": "assets/looks/half-day.jpg",
-    "outside": null,
-    "annotations": [
-      "Open both original zips",
-      "Let a striped hem show"
-    ],
-    "palette": "black",
-    "alsoPalettes": [
-      "blue"
-    ],
-    "caption": "assets/captions/half-day.svg",
-    "tilt": 0.55,
-    "related": [
-      "rubber-service",
-      "home-frequencies"
-    ],
-    "underneath": {
-      "image": "assets/underneath/half-day.jpg",
-      "items": [
-        "9677",
-        "9711",
-        "9756",
-        "9775"
-      ],
-      "removed": [
-        "archive-leather",
-        "9767"
-      ],
-      "caption": "Underneath",
-      "wear": "Let the black technical half-zip show in full. Keep the same trousers, footwear and accessories, with empty hands."
-    },
-    "pageImage": "assets/pages/half-day.jpg",
-    "pdfPage": 63
+    "pdfPage": 46,
+    "manualOnly": false
   },
   {
     "id": "leisure-department",
@@ -1851,92 +1360,11 @@
     "caption": "assets/captions/leisure-department.svg",
     "tilt": -0.45,
     "related": [
-      "return-to-library",
       "good-awkwardness"
     ],
     "pageImage": "assets/pages/leisure-department.jpg",
-    "pdfPage": 47
-  },
-  {
-    "id": "pattern-in-the-minutes",
-    "title": "Pattern in the minutes",
-    "collection": "explore",
-    "theme": "off-the-clock",
-    "items": [
-      "9689",
-      "9743",
-      "9698",
-      "9736",
-      "9774",
-      "9766"
-    ],
-    "why": "Tiny check sleeves, fine black rib and larger check legs work at different scales; a leather trucker gives the combination a firm edge.",
-    "wear": "Wear the black fine-vertical-rib short-sleeve tee over the small-check long-sleeve shirt, then the black leather trucker open. Check collar and full sleeves visible.",
-    "image": "assets/looks/pattern-in-the-minutes.jpg",
-    "outside": null,
-    "annotations": [
-      "Expose the small-check sleeves",
-      "Leave the leather trucker open"
-    ],
-    "palette": "black",
-    "alsoPalettes": [
-      "contrast"
-    ],
-    "caption": "assets/captions/pattern-in-the-minutes.svg",
-    "tilt": 0.65,
-    "related": [
-      "check-on-skin",
-      "pockets-quiet"
-    ],
-    "underneath": {
-      "image": "assets/underneath/pattern-in-the-minutes.jpg",
-      "items": [
-        "9689",
-        "9743",
-        "9736",
-        "9774"
-      ],
-      "removed": [
-        "9698",
-        "9766"
-      ],
-      "caption": "Underneath",
-      "wear": "Let the ribbed black tee show in full. Keep the same trousers, footwear and accessories, with empty hands."
-    },
-    "pageImage": "assets/pages/pattern-in-the-minutes.jpg",
-    "pdfPage": 64
-  },
-  {
-    "id": "out-of-office",
-    "title": "Out of office",
-    "collection": "explore",
-    "theme": "off-the-clock",
-    "items": [
-      "9683",
-      "9746",
-      "9732",
-      "9768",
-      "9758",
-      "9765"
-    ],
-    "why": "A small white wordmark becomes an understated office crest over lilac sleeves; raw-seam trousers prevent the shirt-and-vest idea feeling conventional.",
-    "wear": "Put the black small-logo muscle tee over the lilac stripe long-sleeve shirt. Show lilac collar, full sleeves and a sliver of shirt hem.",
-    "image": "assets/looks/out-of-office.jpg",
-    "outside": null,
-    "annotations": [
-      "Show the lilac long sleeves",
-      "Let the raw seams fall"
-    ],
-    "palette": "blue",
-    "alsoPalettes": [],
-    "caption": "assets/captions/out-of-office.svg",
-    "tilt": -0.65,
-    "related": [
-      "raglan-promenade",
-      "two-shirt-logic"
-    ],
-    "pageImage": "assets/pages/out-of-office.jpg",
-    "pdfPage": 110
+    "pdfPage": 47,
+    "manualOnly": false
   },
   {
     "id": "compliance-optional",
@@ -1963,245 +1391,10 @@
     "alsoPalettes": [],
     "caption": "assets/captions/compliance-optional.svg",
     "tilt": 0.8,
-    "related": [
-      "camp-after-close",
-      "sport-takes-a-bow"
-    ],
+    "related": [],
     "pageImage": "assets/pages/compliance-optional.jpg",
-    "pdfPage": 32
-  },
-  {
-    "id": "tea-then-trouble",
-    "title": "Tea then trouble",
-    "collection": "explore",
-    "theme": "house-rules",
-    "items": [
-      "9713",
-      "9699",
-      "9740",
-      "9775",
-      "9766",
-      "9762"
-    ],
-    "why": "Mustard rib and burgundy stripes keep the upper half playful. Black drawstring trousers and a black tote make the colour combination less polite and more grounded.",
-    "wear": "Wear the mustard cardigan open over the burgundy Breton. Let the existing relaxed black drawstring trousers settle onto the rubber-bumper boots; carry the black tote.",
-    "image": "assets/looks/tea-then-trouble.jpg",
-    "outside": null,
-    "annotations": [
-      "Warm colour, dark denim",
-      "Keep the Breton sleeves visible"
-    ],
-    "palette": "mixed",
-    "alsoPalettes": [
-      "red"
-    ],
-    "caption": "assets/captions/tea-then-trouble.svg",
-    "tilt": -0.8,
-    "related": [
-      "forest-folded",
-      "old-new-pattern"
-    ],
-    "pageImage": "assets/pages/tea-then-trouble.jpg",
-    "pdfPage": 120
-  },
-  {
-    "id": "sofa-to-studio",
-    "title": "Sofa to studio",
-    "collection": "explore",
-    "theme": "house-rules",
-    "items": [
-      "9705",
-      "9735",
-      "9756",
-      "9774",
-      "9758"
-    ],
-    "why": "Open crochet, waffle and small check form a tactile pattern stack with an elegant pointed finish below.",
-    "wear": "Wear the multicolour stripe crochet jumper over the cream waffle henley, pale texture visible through open stitches and at the neckline. Grey fine-check wide trousers fall to pointed black boots.",
-    "image": "assets/looks/sofa-to-studio.jpg",
-    "outside": null,
-    "annotations": [
-      "Show waffle through open stitches",
-      "Let wide hems skim boots"
-    ],
-    "palette": "mixed",
-    "alsoPalettes": [],
-    "caption": "assets/captions/sofa-to-studio.svg",
-    "tilt": 0.55,
-    "related": [
-      "weathered-ornament",
-      "cargo-bloom"
-    ],
-    "pageImage": "assets/pages/sofa-to-studio.jpg",
-    "pdfPage": 121
-  },
-  {
-    "id": "embroidery-hour",
-    "title": "Embroidery hour",
-    "collection": "explore",
-    "theme": "house-rules",
-    "items": [
-      "9682",
-      "9684",
-      "9723",
-      "9769",
-      "9767",
-      "9760"
-    ],
-    "why": "The cardigan motifs sit over a pale stripe like a hand-worked frame. Blue cuffs, suede and a faded red cap keep it casual.",
-    "wear": "Wear the graphic dark cardigan open over the pale blue stripe shirt. Keep coloured motifs, black collar and full stripe sleeves recognizable.",
-    "image": "assets/looks/embroidery-hour.jpg",
-    "outside": null,
-    "annotations": [
-      "Leave the graphic cardigan open",
-      "Show the broad denim cuffs"
-    ],
-    "palette": "blue",
-    "alsoPalettes": [
-      "red"
-    ],
-    "caption": "assets/captions/embroidery-hour.svg",
-    "tilt": -0.45,
-    "related": [
-      "cut-and-blue",
-      "varsity-falling"
-    ],
-    "pageImage": "assets/pages/embroidery-hour.jpg",
-    "pdfPage": 111
-  },
-  {
-    "id": "kitchen-table",
-    "title": "Kitchen table",
-    "collection": "explore",
-    "theme": "house-rules",
-    "items": [
-      "9719",
-      "9697",
-      "9734",
-      "9772",
-      "9759",
-      "archive-shades"
-    ],
-    "why": "Abstract knit shapes, grey sleeves and a windowpane leg produce a quietly odd domestic geometry.",
-    "wear": "Wear the abstract mint short-sleeve button polo over the fine grey rollneck, leaving the polo top two buttons open. Grey sleeves extend below mint sleeves.",
-    "image": "assets/looks/kitchen-table.jpg",
-    "outside": null,
-    "annotations": [
-      "Open the top polo buttons",
-      "Show the grey lower sleeves"
-    ],
-    "palette": "mixed",
-    "alsoPalettes": [],
-    "caption": "assets/captions/kitchen-table.svg",
-    "tilt": 0.65,
-    "related": [
-      "printed-lining",
-      "nights-in-yellow"
-    ],
-    "pageImage": "assets/pages/kitchen-table.jpg",
-    "pdfPage": 122
-  },
-  {
-    "id": "low-light-argyle",
-    "title": "Low light argyle",
-    "collection": "explore",
-    "theme": "house-rules",
-    "items": [
-      "9752",
-      "9686",
-      "archive-leather",
-      "9733",
-      "9770",
-      "9766"
-    ],
-    "why": "The argyle centre behaves like a little tapestry framed by pockets. A pale trouser makes the colour placement feel more surprising. The oversized zip bomber adds softer, broader outer volume.",
-    "wear": "Wear the black utility vest open over the blue-and-lilac argyle jumper. Expose the blue/turquoise front diamonds and lilac diamond-pattern sleeves.",
-    "image": "assets/looks/low-light-argyle.jpg",
-    "outside": null,
-    "annotations": [
-      "Open bomber and utility vest",
-      "Let the lilac knit show"
-    ],
-    "palette": "blue",
-    "alsoPalettes": [
-      "contrast"
-    ],
-    "caption": "assets/captions/low-light-argyle.svg",
-    "tilt": -0.65,
-    "related": [
-      "varsity-falling",
-      "surface-tension"
-    ],
-    "underneath": {
-      "image": "assets/underneath/low-light-argyle.jpg",
-      "items": [
-        "9752",
-        "9686",
-        "9733",
-        "9770"
-      ],
-      "removed": [
-        "archive-leather",
-        "9766"
-      ],
-      "caption": "Underneath",
-      "wear": "Let the blue and lilac argyle knit show in full. Keep the same trousers, footwear and accessories, with empty hands."
-    },
-    "pageImage": "assets/pages/low-light-argyle.jpg",
-    "pdfPage": 112
-  },
-  {
-    "id": "home-frequencies",
-    "title": "Home frequencies",
-    "collection": "explore",
-    "theme": "house-rules",
-    "items": [
-      "9677",
-      "9716",
-      "archive-boy-bomber",
-      "9707",
-      "9775",
-      "9767",
-      "archive-black-rib-scarf"
-    ],
-    "why": "The smooth short MA-1 and broad washed-grey denim make a relaxed frame. A little blue pinstripe breaks the black, while the substantial ribbed scarf adds a second black texture.",
-    "wear": "Layer black long sleeves over pinstripes, then add the open MA-1 and a loosely crossed rib scarf. Keep the grey denim leg broad.",
-    "image": "assets/looks/home-frequencies.jpg",
-    "outside": null,
-    "annotations": [
-      "Smooth MA-1 / ribbed scarf",
-      "A narrow pinstripe edge",
-      "Grey denim keeps the leg broad"
-    ],
-    "palette": "black",
-    "alsoPalettes": [
-      "blue",
-      "contrast"
-    ],
-    "caption": "assets/captions/home-frequencies.svg",
-    "tilt": 0.8,
-    "related": [
-      "half-day",
-      "unfinished-black"
-    ],
-    "underneath": {
-      "image": "assets/underneath/home-frequencies.jpg",
-      "items": [
-        "9677",
-        "9716",
-        "9707",
-        "9775",
-        "archive-black-rib-scarf"
-      ],
-      "removed": [
-        "archive-boy-bomber",
-        "9767"
-      ],
-      "caption": "Underneath",
-      "wear": "Let the black long sleeve show in full. Keep the same trousers, footwear and accessories, with empty hands."
-    },
-    "pageImage": "assets/pages/home-frequencies.jpg",
-    "pdfPage": 65
+    "pdfPage": 32,
+    "manualOnly": false
   },
   {
     "id": "soft-terror",
@@ -2229,77 +1422,11 @@
     "caption": "assets/captions/soft-terror.svg",
     "tilt": -0.8,
     "related": [
-      "shearling-stone",
       "pale-varsity"
     ],
     "pageImage": "assets/pages/soft-terror.jpg",
-    "pdfPage": 33
-  },
-  {
-    "id": "return-to-library",
-    "title": "Return to library",
-    "collection": "explore",
-    "theme": "house-rules",
-    "items": [
-      "9712",
-      "9685",
-      "9756",
-      "9773",
-      "9758",
-      "9763"
-    ],
-    "why": "Two worn reds form a close-toned upper half above small grey checks. Matte, battered boots keep the soft cardigan from feeling precious.",
-    "wear": "Washed red plain tee under the rust-red cardigan, cardigan buttoned only in the middle. Grey fine-check wide trousers fall onto classic worn black leather lace-up boots.",
-    "image": "assets/looks/return-to-library.jpg",
-    "outside": null,
-    "annotations": [
-      "Button the cardigan centre",
-      "Keep the red tee loose"
-    ],
-    "palette": "red",
-    "alsoPalettes": [],
-    "caption": "assets/captions/return-to-library.svg",
-    "tilt": 0.55,
-    "related": [
-      "leisure-department",
-      "final-whistle"
-    ],
-    "pageImage": "assets/pages/return-to-library.jpg",
-    "pdfPage": 97
-  },
-  {
-    "id": "worn-at-home",
-    "title": "Worn at home",
-    "collection": "explore",
-    "theme": "house-rules",
-    "items": [
-      "9693",
-      "9701",
-      "9724",
-      "9771",
-      "9759",
-      "9718"
-    ],
-    "why": "Cream lettering under chunky rib and a muted scarf make an assembled, literary upper half; rolled dark denim keeps it generous.",
-    "wear": "Wear the black chunky rib knit vest over the cream printed long-sleeve shirt. Show cream collar, sleeves and a little illustrated hem.",
-    "image": "assets/looks/worn-at-home.jpg",
-    "outside": null,
-    "annotations": [
-      "Let the printed shirttail show",
-      "Wrap the scarf loosely once"
-    ],
-    "palette": "contrast",
-    "alsoPalettes": [
-      "mixed"
-    ],
-    "caption": "assets/captions/worn-at-home.svg",
-    "tilt": -0.45,
-    "related": [
-      "sport-takes-a-bow",
-      "compliance-optional"
-    ],
-    "pageImage": "assets/pages/worn-at-home.jpg",
-    "pdfPage": 82
+    "pdfPage": 33,
+    "manualOnly": false
   },
   {
     "id": "good-awkwardness",
@@ -2327,62 +1454,11 @@
     "caption": "assets/captions/good-awkwardness.svg",
     "tilt": 0.65,
     "related": [
-      "sleeve-splice",
       "leisure-department"
     ],
     "pageImage": "assets/pages/good-awkwardness.jpg",
-    "pdfPage": 48
-  },
-  {
-    "id": "surface-tension",
-    "title": "Surface tension",
-    "collection": "explore",
-    "theme": "soft-armour",
-    "items": [
-      "9711",
-      "9686",
-      "archive-leather",
-      "9732",
-      "9775",
-      "9767",
-      "9764g"
-    ],
-    "why": "Crinkled technical cloth and flap pockets meet loose raw seams; one lime note keeps the dark surfaces readable. The oversized zip bomber adds softer, broader outer volume.",
-    "wear": "Wear black utility vest open over the crinkled black technical half-zip; silver zip partly open. Let raw-seam flowing trousers hang long over black rubber-bumper Chelsea boots.",
-    "image": "assets/looks/surface-tension.jpg",
-    "outside": null,
-    "annotations": [
-      "Open the leather bomber",
-      "Leave the utility vest open"
-    ],
-    "palette": "mixed",
-    "alsoPalettes": [
-      "black"
-    ],
-    "caption": "assets/captions/surface-tension.svg",
-    "tilt": -0.65,
-    "related": [
-      "pocket-radio",
-      "cargo-bloom"
-    ],
-    "underneath": {
-      "image": "assets/underneath/surface-tension.jpg",
-      "items": [
-        "9711",
-        "9686",
-        "9732",
-        "9775",
-        "9764g"
-      ],
-      "removed": [
-        "archive-leather",
-        "9767"
-      ],
-      "caption": "Underneath",
-      "wear": "Let the black technical half-zip show in full. Keep the same trousers, footwear and accessories, with empty hands."
-    },
-    "pageImage": "assets/pages/surface-tension.jpg",
-    "pdfPage": 123
+    "pdfPage": 48,
+    "manualOnly": true
   },
   {
     "id": "service-hatch",
@@ -2413,8 +1489,7 @@
     "caption": "assets/captions/service-hatch.svg",
     "tilt": 0.8,
     "related": [
-      "seams-at-noon",
-      "borrowed-hem"
+      "seams-at-noon"
     ],
     "underneath": {
       "image": "assets/underneath/service-hatch.jpg",
@@ -2432,7 +1507,8 @@
       "wear": "Remove the long coat and retain the same huge charcoal-taupe cowl hoodie in full, including its dropped shoulders, curved yoke, angled riveted pockets and long loose sleeves/body. Keep the wide olive-detail jeans and turned olive cuff, rubber-bumper Chelsea boots, grey denim cap and rounded-square sunglasses. Natural empty hands, no bag or strap."
     },
     "pageImage": "assets/pages/service-hatch.jpg",
-    "pdfPage": 17
+    "pdfPage": 17,
+    "manualOnly": false
   },
   {
     "id": "cargo-bloom",
@@ -2459,94 +1535,10 @@
     "alsoPalettes": [],
     "caption": "assets/captions/cargo-bloom.svg",
     "tilt": -0.8,
-    "related": [
-      "surface-tension",
-      "pocket-radio"
-    ],
+    "related": [],
     "pageImage": "assets/pages/cargo-bloom.jpg",
-    "pdfPage": 58
-  },
-  {
-    "id": "rubber-service",
-    "title": "Rubber service",
-    "collection": "explore",
-    "theme": "soft-armour",
-    "items": [
-      "9711",
-      "archive-leather",
-      "9728",
-      "9775",
-      "9766",
-      "9764b"
-    ],
-    "why": "A short pale trucker reveals the dark technical neck. The broad denim and rubber toe stretch the lower half without adding more pockets. The oversized zip bomber adds softer, broader outer volume.",
-    "wear": "Black technical half-zip under the oversized black pebbled zip leather bomber, bomber open and both real zips visible. Sculpted indigo wide jeans fall over black rubber-bumper Chelsea boots.",
-    "image": "assets/looks/rubber-service.jpg",
-    "outside": null,
-    "annotations": [
-      "Keep both zips visible",
-      "Let wide denim cover boots"
-    ],
-    "palette": "black",
-    "alsoPalettes": [],
-    "caption": "assets/captions/rubber-service.svg",
-    "tilt": 0.55,
-    "related": [
-      "half-day",
-      "surface-tension"
-    ],
-    "underneath": {
-      "image": "assets/underneath/rubber-service.jpg",
-      "items": [
-        "9711",
-        "9728",
-        "9775",
-        "9764b"
-      ],
-      "removed": [
-        "archive-leather",
-        "9766"
-      ],
-      "caption": "Underneath",
-      "wear": "Let the black technical half-zip show in full. Keep the same trousers, footwear and accessories, with empty hands."
-    },
-    "pageImage": "assets/pages/rubber-service.jpg",
-    "pdfPage": 66
-  },
-  {
-    "id": "moving-parts",
-    "title": "Moving parts",
-    "collection": "explore",
-    "theme": "soft-armour",
-    "items": [
-      "9704",
-      "9701",
-      "9740",
-      "9773",
-      "9758",
-      "9761"
-    ],
-    "why": "The broad ribbed mock-neck vest exposes the Diesel printed sleeves. Smooth drawstring trousers keep the centre calm, while combat boots carry the heavy shoulder volume.",
-    "wear": "Let the high-neck vest frame the Diesel sleeves. Leave the drawstring leg soft above the combat boot and keep the cobalt beanie as the colour accent.",
-    "image": "assets/looks/moving-parts.jpg",
-    "outside": null,
-    "annotations": [
-      "Mock-neck vest over Diesel sleeves",
-      "Smooth black drawstring trousers",
-      "Combat boots balance the knit shoulders"
-    ],
-    "palette": "black",
-    "alsoPalettes": [
-      "blue"
-    ],
-    "caption": "assets/captions/moving-parts.svg",
-    "tilt": -0.45,
-    "related": [
-      "fragile-utility",
-      "unfinished-black"
-    ],
-    "pageImage": "assets/pages/moving-parts.jpg",
-    "pdfPage": 67
+    "pdfPage": 58,
+    "manualOnly": false
   },
   {
     "id": "soft-shell",
@@ -2576,44 +1568,10 @@
     ],
     "caption": "assets/captions/soft-shell.svg",
     "tilt": 0.65,
-    "related": [
-      "cream-wake",
-      "grey-in-motion"
-    ],
+    "related": [],
     "pageImage": "assets/pages/soft-shell.jpg",
-    "pdfPage": 34
-  },
-  {
-    "id": "pocket-radio",
-    "title": "Pocket radio",
-    "collection": "explore",
-    "theme": "soft-armour",
-    "items": [
-      "9754",
-      "9686",
-      "9732",
-      "9772",
-      "9767",
-      "9776"
-    ],
-    "why": "A black utility vest interrupts the yellow tartan jacket without hiding its thicker sleeves. Long raw seams and olive boots take the pattern into a looser utility shape.",
-    "wear": "Wear the black utility vest open over the thicker yellow tartan jacket. The tartan is a substantial jacket/overshirt, not thin shirting. Keep its sleeves and uneven raw hem visible above the long black flowing trousers.",
-    "image": "assets/looks/pocket-radio.jpg",
-    "outside": null,
-    "annotations": [
-      "Vest interrupts a thick check",
-      "Long seams below"
-    ],
-    "palette": "mixed",
-    "alsoPalettes": [],
-    "caption": "assets/captions/pocket-radio.svg",
-    "tilt": -0.65,
-    "related": [
-      "surface-tension",
-      "nights-in-yellow"
-    ],
-    "pageImage": "assets/pages/pocket-radio.jpg",
-    "pdfPage": 124
+    "pdfPage": 34,
+    "manualOnly": false
   },
   {
     "id": "light-industry",
@@ -2640,10 +1598,7 @@
     "alsoPalettes": [],
     "caption": "assets/captions/light-industry.svg",
     "tilt": 0.8,
-    "related": [
-      "half-time-hush",
-      "earth-stitch"
-    ],
+    "related": [],
     "underneath": {
       "image": "assets/underneath/light-industry.jpg",
       "items": [
@@ -2659,373 +1614,8 @@
       "wear": "Let the plain beige ribbed jumper show in full, with the same baggy grey jeans, pointed boots and amber glasses. Keep hands empty."
     },
     "pageImage": "assets/pages/light-industry.jpg",
-    "pdfPage": 35
-  },
-  {
-    "id": "open-channel",
-    "title": "Open channel",
-    "collection": "explore",
-    "theme": "soft-armour",
-    "items": [
-      "9741",
-      "9687",
-      "9728",
-      "9771",
-      "9767",
-      "9755"
-    ],
-    "why": "Blue denim surrounds a soft black collar, while red tartan and worn plain boots supply a less glossy kind of edge.",
-    "wear": "Black fine long-sleeve polo under the shearling denim jacket, jacket open. Wear sculpted indigo wide jeans over the plain rounded-toe worn black zip boots.",
-    "image": "assets/looks/open-channel.jpg",
-    "outside": null,
-    "annotations": [
-      "Leave the denim jacket open",
-      "Let the scarf ends fall"
-    ],
-    "palette": "red",
-    "alsoPalettes": [],
-    "caption": "assets/captions/open-channel.svg",
-    "tilt": -0.8,
-    "related": [
-      "night-accounts",
-      "blue-collar-tale"
-    ],
-    "pageImage": "assets/pages/open-channel.jpg",
-    "pdfPage": 98
-  },
-  {
-    "id": "night-technician",
-    "title": "Night technician",
-    "collection": "explore",
-    "theme": "soft-armour",
-    "items": [
-      "9716",
-      "9715",
-      "9698",
-      "9722",
-      "9769",
-      "9766",
-      "9764g"
-    ],
-    "why": "A tiny fruit mark and lime knit undermine the seriousness of leather, technical-looking dark trousers and matte combat boots.",
-    "wear": "Wear citrus muscle tee over thin plain black long sleeves, then black leather trucker open. Keep small yellow fruit graphic visible.",
-    "image": "assets/looks/night-technician.jpg",
-    "outside": null,
-    "annotations": [
-      "Leave the leather trucker open",
-      "Expose the plain black sleeves"
-    ],
-    "palette": "mixed",
-    "alsoPalettes": [
-      "black"
-    ],
-    "caption": "assets/captions/night-technician.svg",
-    "tilt": 0.55,
-    "related": [
-      "panel-meeting",
-      "printed-lining"
-    ],
-    "underneath": {
-      "image": "assets/underneath/night-technician.jpg",
-      "items": [
-        "9716",
-        "9715",
-        "9722",
-        "9769",
-        "9764g"
-      ],
-      "removed": [
-        "9698",
-        "9766"
-      ],
-      "caption": "Underneath",
-      "wear": "Let the citrus muscle tee show in full. Keep the same trousers, footwear and accessories, with empty hands."
-    },
-    "pageImage": "assets/pages/night-technician.jpg",
-    "pdfPage": 125
-  },
-  {
-    "id": "pale-horizon",
-    "title": "Pale horizon",
-    "collection": "explore",
-    "theme": "slow-volume",
-    "items": [
-      "black-rollneck",
-      "9733",
-      "9774",
-      "9764b"
-    ],
-    "why": "A loose black rollneck gives the narrower ecru trousers a strong upper shape.",
-    "wear": "Let the confirmed loose black turtleneck hang untucked, with dropped shoulders and roomy sleeves. Keep the ecru trousers slimmer and straight, not baggy. Finish with pointed black boots and a black beanie. No bag; keep the hands empty.",
-    "image": "assets/looks/pale-horizon.jpg",
-    "outside": null,
-    "annotations": [
-      "Loose black above",
-      "One narrow pale line"
-    ],
-    "palette": "contrast",
-    "alsoPalettes": [],
-    "caption": "assets/captions/pale-horizon.svg",
-    "tilt": -0.45,
-    "related": [
-      "cream-wake",
-      "blue-hour-room"
-    ],
-    "pageImage": "assets/pages/pale-horizon.jpg",
-    "pdfPage": 83
-  },
-  {
-    "id": "dusk-on-dusk",
-    "title": "Dusk on dusk",
-    "collection": "explore",
-    "theme": "slow-volume",
-    "items": [
-      "9741",
-      "9708",
-      "9724",
-      "9771",
-      "9764b"
-    ],
-    "why": "Soft black rib over a dark collar lets washed denim take the light. Plain zip boots keep the whole outline unhurried.",
-    "wear": "Fine black long-sleeve polo under fine horizontal-rib black cardigan, cardigan open. Wear washed black wide jeans, hems unrolled to fall softly on plain rounded-toe worn black zip boots. No bag; keep the hands empty.",
-    "image": "assets/looks/dusk-on-dusk.jpg",
-    "outside": null,
-    "annotations": [
-      "Leave the cardigan open",
-      "Unroll the wide denim hems"
-    ],
-    "palette": "black",
-    "alsoPalettes": [],
-    "caption": "assets/captions/dusk-on-dusk.svg",
-    "tilt": 0.65,
-    "related": [
-      "unfinished-black",
-      "black-without-armour"
-    ],
-    "pageImage": "assets/pages/dusk-on-dusk.jpg",
-    "pdfPage": 68
-  },
-  {
-    "id": "grey-in-motion",
-    "title": "Grey in motion",
-    "collection": "explore",
-    "theme": "slow-volume",
-    "items": [
-      "black-rollneck",
-      "9751",
-      "9740",
-      "9770"
-    ],
-    "why": "A black polo neck draws an edge around the cool greige waffle knit. Smooth black drawstring cloth and glossy apron-toe shoes keep the texture concentrated above the waist.",
-    "wear": "Let black show at the neck and cuffs of the greige knit. Keep the layers untucked and the trouser hem loose above the apron-toe shoes.",
-    "image": "assets/looks/grey-in-motion.jpg",
-    "outside": null,
-    "annotations": [
-      "Black neck frames the waffle knit",
-      "Smooth drawstrings below",
-      "Empty hands"
-    ],
-    "palette": "contrast",
-    "alsoPalettes": [],
-    "caption": "assets/captions/grey-in-motion.svg",
-    "tilt": -0.65,
-    "related": [
-      "soft-shell",
-      "pale-horizon"
-    ],
-    "pageImage": "assets/pages/grey-in-motion.jpg",
-    "pdfPage": 84
-  },
-  {
-    "id": "blue-hour-room",
-    "title": "Wire / grey",
-    "collection": "explore",
-    "theme": "slow-volume",
-    "items": [
-      "black-rollneck",
-      "archive-boy-jumper",
-      "9707",
-      "9774"
-    ],
-    "why": "A black polo neck and washed-grey wide denim cool the oatmeal jumper. The big irregular wire drawing and a pointed boot make the oversized knit feel sharper.",
-    "wear": "Show a narrow black collar and cuff beneath the oatmeal knit, and keep the wide grey jeans long over the pointed toe.",
-    "image": "assets/looks/blue-hour-room.jpg",
-    "outside": null,
-    "annotations": [
-      "Black polo neck under oatmeal knit",
-      "Broad washed-grey leg",
-      "Pointed toe under the hem"
-    ],
-    "palette": "contrast",
-    "alsoPalettes": [],
-    "caption": "assets/captions/blue-hour-room.svg",
-    "tilt": 0.8,
-    "related": [
-      "pale-horizon",
-      "soft-shell"
-    ],
-    "pageImage": "assets/pages/blue-hour-room.jpg",
-    "pdfPage": 85
-  },
-  {
-    "id": "pockets-quiet",
-    "title": "Pockets quiet",
-    "collection": "explore",
-    "theme": "slow-volume",
-    "items": [
-      "9681",
-      "9698",
-      "9732",
-      "9772",
-      "9767",
-      "9762"
-    ],
-    "why": "The closer greige-pink tee sits inside black leather. Flowing black trousers supply the volume; olive boots and a muted brim keep the small pale centre soft.",
-    "wear": "Wear the fitted greige-pink tee as a closer base beneath the open black leather trucker. Keep the raw-seam trousers wide and long over the olive Chelsea boots. Carry the black crescent.",
-    "image": "assets/looks/pockets-quiet.jpg",
-    "outside": null,
-    "annotations": [
-      "Closer tee, flowing leg",
-      "Pale colour stays at the centre"
-    ],
-    "palette": "black",
-    "alsoPalettes": [
-      "contrast"
-    ],
-    "caption": "assets/captions/pockets-quiet.svg",
-    "tilt": -0.8,
-    "related": [
-      "shadow-length",
-      "pattern-in-the-minutes"
-    ],
-    "underneath": {
-      "image": "assets/underneath/pockets-quiet.jpg",
-      "items": [
-        "9681",
-        "9732",
-        "9772",
-        "9762"
-      ],
-      "removed": [
-        "9698",
-        "9767"
-      ],
-      "caption": "Underneath",
-      "wear": "Let the fitted greige-pink tee show in full. Keep the same trousers, footwear and accessories, with empty hands."
-    },
-    "pageImage": "assets/pages/pockets-quiet.jpg",
-    "pdfPage": 69
-  },
-  {
-    "id": "black-without-armour",
-    "title": "Black without armour",
-    "collection": "explore",
-    "theme": "slow-volume",
-    "items": [
-      "9716",
-      "9708",
-      "archive-coat",
-      "9732",
-      "9774",
-      "9767"
-    ],
-    "why": "Fine jersey, horizontal rib and flowing seams make a dark look through movement instead of heavy outerwear. The long open coat adds an outer frame while keeping the inner construction visible.",
-    "wear": "Plain black thin long-sleeve crew neck under fine horizontal-rib black cardigan, cardigan open and untucked. Raw-seam flowing trousers stay very long over pointed black zip ankle boots.",
-    "image": "assets/looks/black-without-armour.jpg",
-    "outside": null,
-    "annotations": [
-      "Open the long coat",
-      "Let the soft layers hang"
-    ],
-    "palette": "black",
-    "alsoPalettes": [],
-    "caption": "assets/captions/black-without-armour.svg",
-    "tilt": 0.55,
-    "related": [
-      "unfinished-black",
-      "borrowed-hem"
-    ],
-    "underneath": {
-      "image": "assets/underneath/black-without-armour.jpg",
-      "items": [
-        "9716",
-        "9708",
-        "9732",
-        "9774"
-      ],
-      "removed": [
-        "archive-coat",
-        "9767"
-      ],
-      "caption": "Underneath",
-      "wear": "Let the fine-rib black cardigan show in full. Keep the same trousers, footwear and accessories, with empty hands."
-    },
-    "pageImage": "assets/pages/black-without-armour.jpg",
-    "pdfPage": 70
-  },
-  {
-    "id": "cream-wake",
-    "title": "Cream wake",
-    "collection": "explore",
-    "theme": "slow-volume",
-    "items": [
-      "black-rollneck",
-      "9700",
-      "9733",
-      "9771",
-      "9766",
-      "9764b"
-    ],
-    "why": "A padded black shell and loose black knit make the slimmer ecru leg the only pale garment. Worn plain zip boots stop the contrast from feeling polished.",
-    "wear": "Wear the black padded bomber open over the loose black rollneck. The knit stays generously roomy and untucked; the ecru trousers stay slimmer straight. Use the black tote and beanie.",
-    "image": "assets/looks/cream-wake.jpg",
-    "outside": null,
-    "annotations": [
-      "Padded black frame",
-      "Ecru is the only pale garment"
-    ],
-    "palette": "contrast",
-    "alsoPalettes": [],
-    "caption": "assets/captions/cream-wake.svg",
-    "tilt": -0.45,
-    "related": [
-      "soft-shell",
-      "pale-horizon"
-    ],
-    "pageImage": "assets/pages/cream-wake.jpg",
-    "pdfPage": 86
-  },
-  {
-    "id": "forest-folded",
-    "title": "Forest folded",
-    "collection": "explore",
-    "theme": "slow-volume",
-    "items": [
-      "9680",
-      "9699",
-      "9756",
-      "9772",
-      "9759",
-      "9718"
-    ],
-    "why": "Mustard, grey and muted olive produce a soft autumn palette; a small check at the trouser sits quietly beneath the larger scarf pattern.",
-    "wear": "Wear mustard cardigan open over soft grey shirt, grey collar relaxed and cuffs showing. Grey fine-check wide trousers fall over olive lug-sole Chelsea boots.",
-    "image": "assets/looks/forest-folded.jpg",
-    "outside": null,
-    "annotations": [
-      "Leave the mustard cardigan open",
-      "Wrap the scarf loosely once"
-    ],
-    "palette": "mixed",
-    "alsoPalettes": [],
-    "caption": "assets/captions/forest-folded.svg",
-    "tilt": 0.65,
-    "related": [
-      "old-new-pattern",
-      "tea-then-trouble"
-    ],
-    "pageImage": "assets/pages/forest-folded.jpg",
-    "pdfPage": 126
+    "pdfPage": 35,
+    "manualOnly": false
   },
   {
     "id": "unhurried",
@@ -3054,156 +1644,10 @@
     ],
     "caption": "assets/captions/unhurried.svg",
     "tilt": -0.65,
-    "related": [
-      "pale-check-sharp-toe",
-      "olive-frequency"
-    ],
+    "related": [],
     "pageImage": "assets/pages/unhurried.jpg",
-    "pdfPage": 36
-  },
-  {
-    "id": "shadow-length",
-    "title": "Shadow length",
-    "collection": "explore",
-    "theme": "slow-volume",
-    "items": [
-      "9681",
-      "9702",
-      "9732",
-      "9773",
-      "9764b"
-    ],
-    "why": "A closer greige-pink tee becomes a pale short sleeve beneath the long black tank. The tank and flowing trouser seams supply the length and looseness.",
-    "wear": "Wear the longer black tank over the fitted greige-pink tee. The tee stays closer to the body; its short sleeves remain visible. Keep the raw-seam trousers broad and long over the combat boots. No bag; keep the hands empty.",
-    "image": "assets/looks/shadow-length.jpg",
-    "outside": null,
-    "annotations": [
-      "Closer tee, longer tank",
-      "Volume comes from the leg"
-    ],
-    "palette": "black",
-    "alsoPalettes": [
-      "contrast"
-    ],
-    "caption": "assets/captions/shadow-length.svg",
-    "tilt": 0.8,
-    "related": [
-      "pockets-quiet",
-      "check-on-skin"
-    ],
-    "pageImage": "assets/pages/shadow-length.jpg",
-    "pdfPage": 71
-  },
-  {
-    "id": "pale-check-sharp-toe",
-    "title": "Pale check sharp toe",
-    "collection": "explore",
-    "theme": "after-dark-outside",
-    "items": [
-      "9749",
-      "9696",
-      "9690",
-      "9732",
-      "9774",
-      "9767"
-    ],
-    "why": "A sheer shirt sits between dark tank and outdoor plaid, with long raw seams and pointed boots making the lower half more romantic.",
-    "wear": "Black scoop tank under sheer white shirt, both under the navy-and-cream plaid overshirt; shirt and overshirt open. Keep white sleeves slightly visible at plaid cuffs.",
-    "image": "assets/looks/pale-check-sharp-toe.jpg",
-    "outside": null,
-    "annotations": [
-      "Open both shirt layers",
-      "Let long hems skim boots"
-    ],
-    "palette": "contrast",
-    "alsoPalettes": [],
-    "caption": "assets/captions/pale-check-sharp-toe.svg",
-    "tilt": -0.8,
-    "related": [
-      "office-air",
-      "unhurried"
-    ],
-    "pageImage": "assets/pages/pale-check-sharp-toe.jpg",
-    "pdfPage": 87
-  },
-  {
-    "id": "check-on-skin",
-    "title": "Check on skin",
-    "collection": "explore",
-    "theme": "after-dark-outside",
-    "items": [
-      "9702",
-      "9710",
-      "9698",
-      "9734",
-      "9774",
-      "9766"
-    ],
-    "why": "A raw sleeveless shirt and tank add lightness inside a leather jacket. Two scales of check move the outfit away from a conventional dark uniform.",
-    "wear": "Black longline tank under raw-edge sleeveless check shirt, check shirt loosely buttoned at centre only; black leather trucker open over both. Keep raw armhole edges visible near shoulders.",
-    "image": "assets/looks/check-on-skin.jpg",
-    "outside": null,
-    "annotations": [
-      "Fasten the check shirt centre",
-      "Leave the leather trucker open"
-    ],
-    "palette": "black",
-    "alsoPalettes": [],
-    "caption": "assets/captions/check-on-skin.svg",
-    "tilt": 0.55,
-    "related": [
-      "pattern-in-the-minutes",
-      "pockets-quiet"
-    ],
-    "underneath": {
-      "image": "assets/underneath/check-on-skin.jpg",
-      "items": [
-        "9702",
-        "9710",
-        "9734",
-        "9774"
-      ],
-      "removed": [
-        "9698",
-        "9766"
-      ],
-      "caption": "Underneath",
-      "wear": "Let the raw-edge sleeveless check show in full. Keep the same trousers, footwear and accessories, with empty hands."
-    },
-    "pageImage": "assets/pages/check-on-skin.jpg",
-    "pdfPage": 72
-  },
-  {
-    "id": "camp-after-close",
-    "title": "Camp after close",
-    "collection": "explore",
-    "theme": "after-dark-outside",
-    "items": [
-      "9743",
-      "9693",
-      "9740",
-      "9774",
-      "9766",
-      "9763"
-    ],
-    "why": "A cream printed shirt opens over fine black rib, while cargo pockets and a pointed toe bring two different kinds of attitude.",
-    "wear": "Wear cream printed shirt open over the black fine-vertical-rib short-sleeve tee. Black cargo trouser hems fall over pointed black zip ankle boots.",
-    "image": "assets/looks/camp-after-close.jpg",
-    "outside": null,
-    "annotations": [
-      "Leave the printed shirt open",
-      "Let cargo hems cover boots"
-    ],
-    "palette": "contrast",
-    "alsoPalettes": [],
-    "caption": "assets/captions/camp-after-close.svg",
-    "tilt": 0.65,
-    "related": [
-      "compliance-optional",
-      "sport-takes-a-bow"
-    ],
-    "pageImage": "assets/pages/camp-after-close.jpg",
-    "pdfPage": 88
+    "pdfPage": 36,
+    "manualOnly": false
   },
   {
     "id": "tartan-aperture",
@@ -3232,8 +1676,7 @@
     "caption": "assets/captions/tartan-aperture.svg",
     "tilt": -0.65,
     "related": [
-      "night-accounts",
-      "tartan-softens"
+      "night-accounts"
     ],
     "underneath": {
       "image": "assets/underneath/tartan-aperture.jpg",
@@ -3252,7 +1695,8 @@
       "wear": "Let the red tartan shirt show in full. Keep the same trousers, footwear and accessories, with empty hands."
     },
     "pageImage": "assets/pages/tartan-aperture.jpg",
-    "pdfPage": 49
+    "pdfPage": 49,
+    "manualOnly": false
   },
   {
     "id": "fragile-utility",
@@ -3282,403 +1726,11 @@
     "caption": "assets/captions/fragile-utility.svg",
     "tilt": 0.8,
     "related": [
-      "moving-parts",
       "cargo-bloom"
     ],
     "pageImage": "assets/pages/fragile-utility.jpg",
-    "pdfPage": 18
-  },
-  {
-    "id": "field-then-foyer",
-    "title": "Field then foyer",
-    "collection": "explore",
-    "theme": "after-dark-outside",
-    "items": [
-      "9741",
-      "9698",
-      "9738",
-      "9774",
-      "9767",
-      "9718"
-    ],
-    "why": "A soft dark collar and leather trucker meet pale cargos; a muted scarf is the only pattern, and the pointed boot changes the destination.",
-    "wear": "Wear fine black long-sleeve polo under black leather trucker, jacket open. Drape olive plaid scarf lightly inside the leather collar.",
-    "image": "assets/looks/field-then-foyer.jpg",
-    "outside": null,
-    "annotations": [
-      "Tuck scarf inside jacket collar",
-      "Let cargo hems cover boots"
-    ],
-    "palette": "contrast",
-    "alsoPalettes": [
-      "mixed"
-    ],
-    "caption": "assets/captions/field-then-foyer.svg",
-    "tilt": -0.8,
-    "related": [
-      "olive-frequency",
-      "earth-stitch"
-    ],
-    "underneath": {
-      "image": "assets/underneath/field-then-foyer.jpg",
-      "items": [
-        "9741",
-        "9738",
-        "9774",
-        "9718"
-      ],
-      "removed": [
-        "9698",
-        "9767"
-      ],
-      "caption": "Underneath",
-      "wear": "Let the black long-sleeve polo show in full. Keep the same trousers, footwear and accessories, with empty hands."
-    },
-    "pageImage": "assets/pages/field-then-foyer.jpg",
-    "pdfPage": 89
-  },
-  {
-    "id": "bright-at-the-edge",
-    "title": "Bright at the edge",
-    "collection": "explore",
-    "theme": "after-dark-outside",
-    "items": [
-      "9719",
-      "9746",
-      "9684",
-      "9732",
-      "9770",
-      "9767"
-    ],
-    "why": "The oversized cardigan carries colour at its edges around a quiet chest mark. Fine grey sleeves and long raw seams keep the centre soft and dark.",
-    "wear": "Wear the single muscle tee over the fine grey rollneck, with the larger witchy cardigan open around both. Only the small pale wordmark appears at the front; the large western illustration is on the back. Keep the cardigan broad, loose and generous through the sleeves.",
-    "image": "assets/looks/bright-at-the-edge.jpg",
-    "outside": null,
-    "annotations": [
-      "Colour at the edges",
-      "Small front mark only"
-    ],
-    "palette": "black",
-    "alsoPalettes": [],
-    "caption": "assets/captions/bright-at-the-edge.svg",
-    "tilt": 0.55,
-    "related": [
-      "unfinished-black",
-      "borrowed-hem"
-    ],
-    "pageImage": "assets/pages/bright-at-the-edge.jpg",
-    "pdfPage": 73
-  },
-  {
-    "id": "nights-in-yellow",
-    "title": "Nights in yellow",
-    "collection": "explore",
-    "theme": "after-dark-outside",
-    "items": [
-      "9749",
-      "9754",
-      "9734",
-      "9774",
-      "9767",
-      "9776"
-    ],
-    "why": "A substantial yellow tartan jacket worn open over black meets a cleaner trouser grid. Pointed boots keep the two checks from becoming too workmanlike.",
-    "wear": "Wear the thicker yellow tartan jacket open over the black scoop tank. Keep its substantial sleeves and raw uneven hem. Let the black windowpane trousers fall over pointed ankle boots; add the black embroidered cap.",
-    "image": "assets/looks/nights-in-yellow.jpg",
-    "outside": null,
-    "annotations": [
-      "Two scales of check",
-      "Tartan is outerwear"
-    ],
-    "palette": "mixed",
-    "alsoPalettes": [],
-    "caption": "assets/captions/nights-in-yellow.svg",
-    "tilt": -0.45,
-    "related": [
-      "pocket-radio",
-      "cargo-bloom"
-    ],
-    "pageImage": "assets/pages/nights-in-yellow.jpg",
-    "pdfPage": 127
-  },
-  {
-    "id": "moss-and-brick",
-    "title": "Moss and brick",
-    "collection": "explore",
-    "theme": "craft-street",
-    "items": [
-      "9727",
-      "9753",
-      "9724",
-      "9772",
-      "9759",
-      "9718"
-    ],
-    "why": "Narrow cream and muted red knit stripes, bold black-and-cream plaid and a muted olive scarf make three scales inside a weathered palette.",
-    "wear": "Wear the black-and-cream large plaid overshirt open over the black fine-stripe knit with cream and muted red horizontal lines. Drape olive plaid scarf once loosely at neck, leaving fine stripe knit visible.",
-    "image": "assets/looks/moss-and-brick.jpg",
-    "outside": null,
-    "annotations": [
-      "Leave the plaid overshirt open",
-      "Turn one broad denim cuff"
-    ],
-    "palette": "mixed",
-    "alsoPalettes": [],
-    "caption": "assets/captions/moss-and-brick.svg",
-    "tilt": -0.65,
-    "related": [
-      "panel-meeting",
-      "forest-folded"
-    ],
-    "pageImage": "assets/pages/moss-and-brick.jpg",
-    "pdfPage": 128
-  },
-  {
-    "id": "colour-graft",
-    "title": "Colour graft",
-    "collection": "explore",
-    "theme": "craft-street",
-    "items": [
-      "9748",
-      "9735",
-      "9728",
-      "9769",
-      "9759",
-      "9762"
-    ],
-    "why": "Blue jersey is seen through open crochet, linking the warm stripe sections to dark denim and matte boots.",
-    "wear": "Wear multicolour stripe crochet jumper over washed blue boxy tee, blue jersey visible through the open stitches. Keep tee hem only slightly showing.",
-    "image": "assets/looks/colour-graft.jpg",
-    "outside": null,
-    "annotations": [
-      "Show blue through open stitches",
-      "Let wide denim cover boots"
-    ],
-    "palette": "mixed",
-    "alsoPalettes": [],
-    "caption": "assets/captions/colour-graft.svg",
-    "tilt": 0.8,
-    "related": [
-      "cargo-bloom",
-      "sofa-to-studio"
-    ],
-    "pageImage": "assets/pages/colour-graft.jpg",
-    "pdfPage": 129
-  },
-  {
-    "id": "blue-collar-tale",
-    "title": "Blue collar tale",
-    "collection": "explore",
-    "theme": "craft-street",
-    "items": [
-      "9678",
-      "9687",
-      "9738",
-      "9768",
-      "9758",
-      "9717"
-    ],
-    "why": "Printed shirt letters and a short red knitted hood sit inside washed denim and pile. Stone-grey cargos give the collage room without another beige jacket.",
-    "wear": "Wear the shearling denim jacket open over the printed white shirt. The red accessory is one hood-scarf: show its hood raised over the head and its two short pointed ends at the upper abdomen. Keep the actual stone-grey cargos loose. Keep the connected red knitted hood raised, its face opening clear and both pointed ends short.",
-    "image": "assets/looks/blue-collar-tale.jpg",
-    "outside": null,
-    "annotations": [
-      "Printed collar inside denim",
-      "Red hood with short points"
-    ],
-    "palette": "red",
-    "alsoPalettes": [
-      "contrast"
-    ],
-    "caption": "assets/captions/blue-collar-tale.svg",
-    "tilt": -0.8,
-    "related": [
-      "sunday-collage",
-      "open-channel"
-    ],
-    "pageImage": "assets/pages/blue-collar-tale.jpg",
-    "pdfPage": 99
-  },
-  {
-    "id": "old-new-pattern",
-    "title": "Old new pattern",
-    "collection": "explore",
-    "theme": "craft-street",
-    "items": [
-      "9681",
-      "9699",
-      "9690",
-      "9707",
-      "9771",
-      "9759"
-    ],
-    "why": "A closer greige-pink base sits beneath mustard rib and big navy plaid. The straighter dark jean leaves the loose outer layers to carry the volume.",
-    "wear": "Keep the greige-pink tee more fitted. Wear the mustard cardigan loosely buttoned over it and the navy-and-cream plaid open over both. Let the baggy washed-grey jeans meet the worn round-toe zip boots.",
-    "image": "assets/looks/old-new-pattern.jpg",
-    "outside": null,
-    "annotations": [
-      "Close base, loose outer layers",
-      "Two scales of texture"
-    ],
-    "palette": "mixed",
-    "alsoPalettes": [],
-    "caption": "assets/captions/old-new-pattern.svg",
-    "tilt": 0.55,
-    "related": [
-      "forest-folded",
-      "tea-then-trouble"
-    ],
-    "pageImage": "assets/pages/old-new-pattern.jpg",
-    "pdfPage": 130
-  },
-  {
-    "id": "weathered-ornament",
-    "title": "Weathered ornament",
-    "collection": "explore",
-    "theme": "craft-street",
-    "items": [
-      "9705",
-      "9684",
-      "9756",
-      "9772",
-      "9767",
-      "9764g"
-    ],
-    "why": "The embroidered cardigan and waffle base feel tactile against fine check. A lime beanie picks out the cardigan’s small warm marks without matching them exactly.",
-    "wear": "Wear graphic dark cardigan open over cream waffle henley. Grey fine-check wide trousers fall over olive lug-sole Chelsea boots.",
-    "image": "assets/looks/weathered-ornament.jpg",
-    "outside": null,
-    "annotations": [
-      "Leave the graphic cardigan open",
-      "Let the waffle neckline show"
-    ],
-    "palette": "mixed",
-    "alsoPalettes": [],
-    "caption": "assets/captions/weathered-ornament.svg",
-    "tilt": -0.45,
-    "related": [
-      "sofa-to-studio",
-      "forest-folded"
-    ],
-    "pageImage": "assets/pages/weathered-ornament.jpg",
-    "pdfPage": 131
-  },
-  {
-    "id": "tartan-softens",
-    "title": "Tartan softens",
-    "collection": "explore",
-    "theme": "craft-street",
-    "items": [
-      "9757",
-      "9695",
-      "9724",
-      "9769",
-      "9767",
-      "9764b"
-    ],
-    "why": "Red tartan stays visible inside the beige pile collar, but dark wide jeans give it a more familiar base. Olive frayed edges and matte boots keep the outfit weathered.",
-    "wear": "Wear the tartan shirt mostly buttoned under the open beige aviator. Keep the olive-detail dark jeans wide, with the pocket detail visible and a broad cuff above the suede boots. Use the black crescent and black beanie.",
-    "image": "assets/looks/tartan-softens.jpg",
-    "outside": null,
-    "annotations": [
-      "Tartan inside pile",
-      "Dark wide denim grounds it"
-    ],
-    "palette": "red",
-    "alsoPalettes": [
-      "contrast"
-    ],
-    "caption": "assets/captions/tartan-softens.svg",
-    "tilt": 0.65,
-    "related": [
-      "tartan-aperture",
-      "sleeve-splice"
-    ],
-    "pageImage": "assets/pages/tartan-softens.jpg",
-    "pdfPage": 100
-  },
-  {
-    "id": "earth-stitch",
-    "title": "Earth stitch",
-    "collection": "explore",
-    "theme": "craft-street",
-    "items": [
-      "9679",
-      "archive-leather",
-      "9738",
-      "9772",
-      "9758",
-      "9718"
-    ],
-    "why": "A broad black leather jacket puts the navy collar and pale cargo cloth in contrast. Olive scarf and olive boots connect the top and bottom without making the outfit beige throughout.",
-    "wear": "Wear the navy open-collar knit inside the open oversized black pebbled leather jacket. Keep the actual stone-grey cargo trousers loose. Drape the olive plaid scarf inside the collar without hiding the knit neckline.",
-    "image": "assets/looks/earth-stitch.jpg",
-    "outside": null,
-    "annotations": [
-      "Black leather over pale cargo",
-      "Olive repeats at the ends"
-    ],
-    "palette": "contrast",
-    "alsoPalettes": [
-      "mixed"
-    ],
-    "caption": "assets/captions/earth-stitch.svg",
-    "tilt": -0.65,
-    "related": [
-      "pale-varsity",
-      "light-industry"
-    ],
-    "underneath": {
-      "image": "assets/underneath/earth-stitch.jpg",
-      "items": [
-        "9679",
-        "9738",
-        "9772",
-        "9718"
-      ],
-      "removed": [
-        "archive-leather",
-        "9758"
-      ],
-      "caption": "Underneath",
-      "wear": "Let the navy open-collar knit show in full. Keep the same trousers, footwear and accessories, with empty hands."
-    },
-    "pageImage": "assets/pages/earth-stitch.jpg",
-    "pdfPage": 90
-  },
-  {
-    "id": "sunday-collage",
-    "title": "Sunday collage",
-    "collection": "explore",
-    "theme": "craft-street",
-    "items": [
-      "9676",
-      "9687",
-      "9723",
-      "9768",
-      "9759",
-      "9762"
-    ],
-    "why": "The hybrid shirt’s connected sleeves sit inside pile-lined denim; big pale cuffs and buckle shoes turn the outfit into a carefully assembled collage.",
-    "wear": "Wear the one-piece red hybrid shirt with attached plum long sleeves under shearling denim jacket, jacket open. Let the attached dark cuffs peek below denim cuffs.",
-    "image": "assets/looks/sunday-collage.jpg",
-    "outside": null,
-    "annotations": [
-      "Keep attached shirt cuffs visible",
-      "Show the broad denim cuffs"
-    ],
-    "palette": "red",
-    "alsoPalettes": [
-      "blue"
-    ],
-    "caption": "assets/captions/sunday-collage.svg",
-    "tilt": 0.8,
-    "related": [
-      "sleeve-splice",
-      "blue-collar-tale"
-    ],
-    "pageImage": "assets/pages/sunday-collage.jpg",
-    "pdfPage": 101
+    "pdfPage": 18,
+    "manualOnly": false
   },
   {
     "id": "court-at-midnight",
@@ -3705,214 +1757,11 @@
     "caption": "assets/captions/court-at-midnight.svg",
     "tilt": -0.8,
     "related": [
-      "tartan-aperture",
-      "cuff-argument"
+      "tartan-aperture"
     ],
     "pageImage": "assets/pages/court-at-midnight.jpg",
-    "pdfPage": 50
-  },
-  {
-    "id": "half-time-hush",
-    "title": "Half time hush",
-    "collection": "explore",
-    "theme": "court-ballroom",
-    "items": [
-      "9683",
-      "9701",
-      "archive-leather",
-      "9756",
-      "9774",
-      "9766",
-      "archive-shades"
-    ],
-    "why": "A short soft jacket above a long collared shirt and knit vest gives gentle varsity proportions to grey tailoring. The oversized zip bomber adds softer, broader outer volume.",
-    "wear": "Wear black chunky rib knit vest over lilac stripe shirt, then oversized black pebbled zip leather bomber open. Grey fine-check wide trousers fall over pointed black ankle boots.",
-    "image": "assets/looks/half-time-hush.jpg",
-    "outside": null,
-    "annotations": [
-      "Leave the leather bomber open",
-      "Let the shirttail hang"
-    ],
-    "palette": "contrast",
-    "alsoPalettes": [
-      "blue"
-    ],
-    "caption": "assets/captions/half-time-hush.svg",
-    "tilt": 0.55,
-    "related": [
-      "sport-takes-a-bow",
-      "light-industry"
-    ],
-    "underneath": {
-      "image": "assets/underneath/half-time-hush.jpg",
-      "items": [
-        "9683",
-        "9701",
-        "9756",
-        "9774",
-        "archive-shades"
-      ],
-      "removed": [
-        "archive-leather",
-        "9766"
-      ],
-      "caption": "Underneath",
-      "wear": "Let the high mock neck and split rib/nubbly knit show in full, with the shirt sleeves visible and hands empty."
-    },
-    "pageImage": "assets/pages/half-time-hush.jpg",
-    "pdfPage": 91
-  },
-  {
-    "id": "varsity-falling",
-    "title": "Varsity falling",
-    "collection": "explore",
-    "theme": "court-ballroom",
-    "items": [
-      "9696",
-      "9752",
-      "9688",
-      "9740",
-      "9770",
-      "9758",
-      "9760"
-    ],
-    "why": "Argyle and a white collar sit inside one stone trucker. Black drawstring trousers give the colour and the faded red cap a darker setting than another full pale outfit.",
-    "wear": "Layer the blue-and-lilac argyle over the sheer white shirt, showing collar and cuffs, then leave the stone trucker open. Wear the existing black drawstring trousers over glossy apron-toe shoes; finish with the faded red cap.",
-    "image": "assets/looks/varsity-falling.jpg",
-    "outside": null,
-    "annotations": [
-      "Argyle over a white collar",
-      "Black denim below"
-    ],
-    "palette": "blue",
-    "alsoPalettes": [
-      "red",
-      "contrast"
-    ],
-    "caption": "assets/captions/varsity-falling.svg",
-    "tilt": -0.45,
-    "related": [
-      "wrong-collar",
-      "low-light-argyle"
-    ],
-    "pageImage": "assets/pages/varsity-falling.jpg",
-    "pdfPage": 113
-  },
-  {
-    "id": "raglan-promenade",
-    "title": "Raglan promenade",
-    "collection": "explore",
-    "theme": "court-ballroom",
-    "items": [
-      "9683",
-      "9706",
-      "9698",
-      "9728",
-      "9774",
-      "9758",
-      "9763"
-    ],
-    "why": "Raglan colour blocks over a long pale shirt meet a compact leather jacket and generous denim, balancing sports detail with a sharper toe.",
-    "wear": "Wear navy-and-cream raglan short-sleeve tee over lilac stripe long-sleeve shirt, then black leather trucker open. Expose lilac collar and long shirttail; stripe cuffs peek beneath jacket sleeves.",
-    "image": "assets/looks/raglan-promenade.jpg",
-    "outside": null,
-    "annotations": [
-      "Leave the leather trucker open",
-      "Let the striped shirttail hang"
-    ],
-    "palette": "blue",
-    "alsoPalettes": [
-      "contrast"
-    ],
-    "caption": "assets/captions/raglan-promenade.svg",
-    "tilt": 0.65,
-    "related": [
-      "two-shirt-logic",
-      "shift-ended"
-    ],
-    "underneath": {
-      "image": "assets/underneath/raglan-promenade.jpg",
-      "items": [
-        "9683",
-        "9706",
-        "9728",
-        "9774",
-        "9763"
-      ],
-      "removed": [
-        "9698",
-        "9758"
-      ],
-      "caption": "Underneath",
-      "wear": "Let the navy and cream raglan tee show in full. Keep the same trousers, footwear and accessories, with empty hands."
-    },
-    "pageImage": "assets/pages/raglan-promenade.jpg",
-    "pdfPage": 114
-  },
-  {
-    "id": "scarf-at-half-time",
-    "title": "Scarf at half time",
-    "collection": "explore",
-    "theme": "court-ballroom",
-    "items": [
-      "9680",
-      "9708",
-      "9700",
-      "9756",
-      "9770",
-      "9766",
-      "9717"
-    ],
-    "why": "A padded black outer layer surrounds cardigan and long shirt. The short red hood-scarf sharpens the neckline above broad grey checks without making another long hem.",
-    "wear": "Layer the black cardigan over the soft grey shirt, then leave the black padded bomber open. Keep the red hood raised over the head, with its two pointed ends stopping at the chest or upper abdomen. Show a little grey shirttail below the cardigan. Keep the connected red knitted hood raised, its face opening clear and both pointed ends short.",
-    "image": "assets/looks/scarf-at-half-time.jpg",
-    "outside": null,
-    "annotations": [
-      "Short red at the neck",
-      "Grey hem below black rib"
-    ],
-    "palette": "red",
-    "alsoPalettes": [],
-    "caption": "assets/captions/scarf-at-half-time.svg",
-    "tilt": -0.65,
-    "related": [
-      "return-to-library",
-      "final-whistle"
-    ],
-    "pageImage": "assets/pages/scarf-at-half-time.jpg",
-    "pdfPage": 102
-  },
-  {
-    "id": "sport-takes-a-bow",
-    "title": "Sport takes a bow",
-    "collection": "explore",
-    "theme": "court-ballroom",
-    "items": [
-      "9693",
-      "9701",
-      "9739",
-      "9774",
-      "9766",
-      "9762"
-    ],
-    "why": "A printed cream shirt and rib vest make the upper half dressier than the track trouser; the pointed boot continues the unexpected formal line.",
-    "wear": "Wear black chunky rib knit vest over cream printed long-sleeve shirt. Show cream collar, plain cream sleeves and long shirttail below vest.",
-    "image": "assets/looks/sport-takes-a-bow.jpg",
-    "outside": null,
-    "annotations": [
-      "Let the printed shirttail hang",
-      "Keep track stripes visible"
-    ],
-    "palette": "contrast",
-    "alsoPalettes": [],
-    "caption": "assets/captions/sport-takes-a-bow.svg",
-    "tilt": 0.8,
-    "related": [
-      "worn-at-home",
-      "camp-after-close"
-    ],
-    "pageImage": "assets/pages/sport-takes-a-bow.jpg",
-    "pdfPage": 92
+    "pdfPage": 50,
+    "manualOnly": false
   },
   {
     "id": "pale-varsity",
@@ -3943,44 +1792,10 @@
     "caption": "assets/captions/pale-varsity.svg",
     "tilt": -0.8,
     "related": [
-      "shearling-stone",
       "soft-terror"
     ],
     "pageImage": "assets/pages/pale-varsity.jpg",
-    "pdfPage": 37
-  },
-  {
-    "id": "final-whistle",
-    "title": "Final whistle",
-    "collection": "explore",
-    "theme": "court-ballroom",
-    "items": [
-      "9696",
-      "9745",
-      "9756",
-      "9768",
-      "9758",
-      "9755"
-    ],
-    "why": "A loose dark sweatshirt over a formal collar meets full grey checks, with a red scarf as the soft neck detail and silver buckles below.",
-    "wear": "Wear Japanese-print black sweatshirt over sheer white long-sleeve shirt; show white collar, cuffs and curved shirttail. Grey fine-check wide trousers meet two-buckle black low lace-ups.",
-    "image": "assets/looks/final-whistle.jpg",
-    "outside": null,
-    "annotations": [
-      "Let the shirttail hang",
-      "Loop the scarf loosely once"
-    ],
-    "palette": "red",
-    "alsoPalettes": [
-      "contrast"
-    ],
-    "caption": "assets/captions/final-whistle.svg",
-    "tilt": 0.55,
-    "related": [
-      "return-to-library",
-      "scarf-at-half-time"
-    ],
-    "pageImage": "assets/pages/final-whistle.jpg",
-    "pdfPage": 103
+    "pdfPage": 37,
+    "manualOnly": false
   }
 ]

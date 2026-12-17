@@ -5,9 +5,7 @@
     "label": "Red hybrid check shirt",
     "category": "Tops",
     "looks": [
-      "red-reconstructed",
-      "sleeve-splice",
-      "sunday-collage"
+      "red-reconstructed"
     ],
     "representativeLook": "red-reconstructed",
     "representativeImage": "assets/looks/red-reconstructed.jpg"
@@ -22,24 +20,10 @@
       "blue-print",
       "shearling-pinstripe",
       "seams-at-noon",
-      "half-day",
-      "home-frequencies",
       "good-awkwardness"
     ],
     "representativeLook": "red-thread",
     "representativeImage": "assets/looks/red-thread.jpg"
-  },
-  {
-    "id": "9678",
-    "name": "Scattered-type white shirt",
-    "label": "Scattered-type white shirt",
-    "category": "Tops",
-    "looks": [
-      "pressed-and-unpressed",
-      "blue-collar-tale"
-    ],
-    "representativeLook": "pressed-and-unpressed",
-    "representativeImage": "assets/looks/pressed-and-unpressed.jpg"
   },
   {
     "id": "9679",
@@ -47,12 +31,10 @@
     "label": "Navy open-collar knit",
     "category": "Knitwear",
     "looks": [
-      "wrong-collar",
-      "earth-stitch",
       "pale-varsity"
     ],
-    "representativeLook": "wrong-collar",
-    "representativeImage": "assets/looks/wrong-collar.jpg"
+    "representativeLook": "pale-varsity",
+    "representativeImage": "assets/looks/pale-varsity.jpg"
   },
   {
     "id": "9680",
@@ -60,25 +42,10 @@
     "label": "Soft grey shirt",
     "category": "Tops",
     "looks": [
-      "shearling-chambray",
-      "forest-folded",
-      "scarf-at-half-time"
+      "shearling-chambray"
     ],
     "representativeLook": "shearling-chambray",
     "representativeImage": "assets/looks/shearling-chambray.jpg"
-  },
-  {
-    "id": "9681",
-    "name": "Fitted greige-pink tee",
-    "label": "Fitted greige-pink tee",
-    "category": "Tops",
-    "looks": [
-      "pockets-quiet",
-      "shadow-length",
-      "old-new-pattern"
-    ],
-    "representativeLook": "pockets-quiet",
-    "representativeImage": "assets/looks/pockets-quiet.jpg"
   },
   {
     "id": "9682",
@@ -88,7 +55,6 @@
     "looks": [
       "concrete-blue",
       "cranes-and-stripes",
-      "embroidery-hour",
       "pale-varsity"
     ],
     "representativeLook": "concrete-blue",
@@ -100,12 +66,7 @@
     "label": "Lilac stripe shirt",
     "category": "Tops",
     "looks": [
-      "sleeve-study",
-      "two-shirt-logic",
-      "shift-ended",
-      "out-of-office",
-      "half-time-hush",
-      "raglan-promenade"
+      "sleeve-study"
     ],
     "representativeLook": "sleeve-study",
     "representativeImage": "assets/looks/sleeve-study.jpg"
@@ -117,11 +78,8 @@
     "category": "Knitwear",
     "looks": [
       "witching-hour",
-      "late-library",
       "night-accounts",
-      "embroidery-hour",
-      "bright-at-the-edge",
-      "weathered-ornament"
+      "late-library"
     ],
     "representativeLook": "witching-hour",
     "representativeImage": "assets/looks/witching-hour.jpg"
@@ -133,8 +91,7 @@
     "category": "Knitwear",
     "looks": [
       "red-thread",
-      "leisure-department",
-      "return-to-library"
+      "leisure-department"
     ],
     "representativeLook": "red-thread",
     "representativeImage": "assets/looks/red-thread.jpg"
@@ -146,29 +103,11 @@
     "category": "Outerwear",
     "looks": [
       "soft-uniform",
-      "sleeve-splice",
-      "printed-lining",
-      "low-light-argyle",
-      "surface-tension",
       "cargo-bloom",
-      "pocket-radio",
       "fragile-utility"
     ],
     "representativeLook": "soft-uniform",
     "representativeImage": "assets/looks/soft-uniform.jpg"
-  },
-  {
-    "id": "9687",
-    "name": "Shearling denim jacket",
-    "label": "Shearling denim jacket",
-    "category": "Outerwear",
-    "looks": [
-      "open-channel",
-      "blue-collar-tale",
-      "sunday-collage"
-    ],
-    "representativeLook": "open-channel",
-    "representativeImage": "assets/looks/open-channel.jpg"
   },
   {
     "id": "9688",
@@ -176,22 +115,10 @@
     "label": "Stone trucker jacket",
     "category": "Outerwear",
     "looks": [
-      "mineral-workwear",
-      "varsity-falling"
+      "mineral-workwear"
     ],
     "representativeLook": "mineral-workwear",
     "representativeImage": "assets/looks/mineral-workwear.jpg"
-  },
-  {
-    "id": "9689",
-    "name": "Small-check shirt",
-    "label": "Small-check shirt",
-    "category": "Tops",
-    "looks": [
-      "pattern-in-the-minutes"
-    ],
-    "representativeLook": "pattern-in-the-minutes",
-    "representativeImage": "assets/looks/pattern-in-the-minutes.jpg"
   },
   {
     "id": "9690",
@@ -199,23 +126,10 @@
     "label": "Navy and cream plaid",
     "category": "Tops",
     "looks": [
-      "unhurried",
-      "pale-check-sharp-toe",
-      "old-new-pattern"
+      "unhurried"
     ],
     "representativeLook": "unhurried",
     "representativeImage": "assets/looks/unhurried.jpg"
-  },
-  {
-    "id": "9691",
-    "name": "Only the Blind graphic tee",
-    "label": "Only the Blind graphic tee",
-    "category": "Tops",
-    "looks": [
-      "borrowed-hem"
-    ],
-    "representativeLook": "borrowed-hem",
-    "representativeImage": "assets/looks/borrowed-hem.jpg"
   },
   {
     "id": "9692",
@@ -235,11 +149,7 @@
     "category": "Tops",
     "looks": [
       "print-without-noise",
-      "borrowed-hem",
-      "compliance-optional",
-      "worn-at-home",
-      "camp-after-close",
-      "sport-takes-a-bow"
+      "compliance-optional"
     ],
     "representativeLook": "print-without-noise",
     "representativeImage": "assets/looks/print-without-noise.jpg"
@@ -250,11 +160,11 @@
     "label": "Grey zip jacket",
     "category": "Outerwear",
     "looks": [
-      "grey-matter",
-      "leisure-department"
+      "leisure-department",
+      "grey-matter"
     ],
-    "representativeLook": "grey-matter",
-    "representativeImage": "assets/looks/grey-matter.jpg"
+    "representativeLook": "leisure-department",
+    "representativeImage": "assets/looks/leisure-department.jpg"
   },
   {
     "id": "9695",
@@ -266,9 +176,7 @@
       "shearling-grey",
       "shearling-pinstripe",
       "shearling-chambray",
-      "shearling-stone",
       "soft-terror",
-      "tartan-softens",
       "pale-varsity"
     ],
     "representativeLook": "short-red",
@@ -283,27 +191,10 @@
       "christmas-after-dark",
       "sheer-underneath",
       "after-hours",
-      "office-air",
-      "wrong-collar",
-      "pale-check-sharp-toe",
-      "fragile-utility",
-      "varsity-falling",
-      "final-whistle"
+      "fragile-utility"
     ],
     "representativeLook": "christmas-after-dark",
     "representativeImage": "assets/looks/christmas-after-dark.jpg"
-  },
-  {
-    "id": "9697",
-    "name": "Abstract mint polo",
-    "label": "Abstract mint polo",
-    "category": "Tops",
-    "looks": [
-      "printed-lining",
-      "kitchen-table"
-    ],
-    "representativeLook": "printed-lining",
-    "representativeImage": "assets/looks/printed-lining.jpg"
   },
   {
     "id": "9698",
@@ -311,29 +202,10 @@
     "label": "Black leather trucker",
     "category": "Outerwear",
     "looks": [
-      "hard-soft",
-      "pattern-in-the-minutes",
-      "night-technician",
-      "pockets-quiet",
-      "check-on-skin",
-      "field-then-foyer",
-      "raglan-promenade"
+      "hard-soft"
     ],
     "representativeLook": "hard-soft",
     "representativeImage": "assets/looks/hard-soft.jpg"
-  },
-  {
-    "id": "9699",
-    "name": "Mustard cardigan",
-    "label": "Mustard cardigan",
-    "category": "Knitwear",
-    "looks": [
-      "tea-then-trouble",
-      "forest-folded",
-      "old-new-pattern"
-    ],
-    "representativeLook": "tea-then-trouble",
-    "representativeImage": "assets/looks/tea-then-trouble.jpg"
   },
   {
     "id": "9700",
@@ -341,9 +213,7 @@
     "label": "Black padded bomber",
     "category": "Outerwear",
     "looks": [
-      "soft-shell",
-      "cream-wake",
-      "scarf-at-half-time"
+      "soft-shell"
     ],
     "representativeLook": "soft-shell",
     "representativeImage": "assets/looks/soft-shell.jpg"
@@ -355,12 +225,7 @@
     "category": "Knitwear",
     "looks": [
       "sleeve-study",
-      "shearling-pinstripe",
-      "shift-ended",
-      "worn-at-home",
-      "moving-parts",
-      "half-time-hush",
-      "sport-takes-a-bow"
+      "shearling-pinstripe"
     ],
     "representativeLook": "sleeve-study",
     "representativeImage": "assets/looks/sleeve-study.jpg"
@@ -372,8 +237,6 @@
     "category": "Tops",
     "looks": [
       "shearling-chambray",
-      "shadow-length",
-      "check-on-skin",
       "tartan-aperture"
     ],
     "representativeLook": "shearling-chambray",
@@ -391,54 +254,15 @@
     "representativeImage": "assets/looks/compliance-optional.jpg"
   },
   {
-    "id": "9704",
-    "name": "Diesel sleeve-print top",
-    "label": "Diesel sleeve-print top",
-    "category": "Tops",
-    "looks": [
-      "moving-parts"
-    ],
-    "representativeLook": "moving-parts",
-    "representativeImage": "assets/looks/moving-parts.jpg"
-  },
-  {
-    "id": "9705",
-    "name": "Cream waffle henley",
-    "label": "Cream waffle henley",
-    "category": "Tops",
-    "looks": [
-      "seam-allowance",
-      "sofa-to-studio",
-      "weathered-ornament"
-    ],
-    "representativeLook": "seam-allowance",
-    "representativeImage": "assets/looks/seam-allowance.jpg"
-  },
-  {
-    "id": "9706",
-    "name": "Navy and cream raglan tee",
-    "label": "Navy and cream raglan tee",
-    "category": "Tops",
-    "looks": [
-      "cuff-argument",
-      "raglan-promenade"
-    ],
-    "representativeLook": "cuff-argument",
-    "representativeImage": "assets/looks/cuff-argument.jpg"
-  },
-  {
     "id": "9707",
     "name": "Baggy washed-grey jeans",
     "label": "Baggy grey jeans",
     "category": "Bottoms",
     "looks": [
-      "home-frequencies",
-      "light-industry",
-      "blue-hour-room",
-      "old-new-pattern"
+      "light-industry"
     ],
-    "representativeLook": "home-frequencies",
-    "representativeImage": "assets/looks/home-frequencies.jpg"
+    "representativeLook": "light-industry",
+    "representativeImage": "assets/looks/light-industry.jpg"
   },
   {
     "id": "9708",
@@ -446,14 +270,10 @@
     "label": "Fine-rib black cardigan",
     "category": "Knitwear",
     "looks": [
-      "shearling-stone",
-      "unfinished-black",
-      "dusk-on-dusk",
-      "black-without-armour",
-      "scarf-at-half-time"
+      "unfinished-black"
     ],
-    "representativeLook": "shearling-stone",
-    "representativeImage": "assets/looks/shearling-stone.jpg"
+    "representativeLook": "unfinished-black",
+    "representativeImage": "assets/looks/unfinished-black.jpg"
   },
   {
     "id": "9709",
@@ -461,8 +281,7 @@
     "label": "Patchwork check shirt",
     "category": "Tops",
     "looks": [
-      "patch-notes",
-      "panel-meeting"
+      "patch-notes"
     ],
     "representativeLook": "patch-notes",
     "representativeImage": "assets/looks/patch-notes.jpg"
@@ -473,10 +292,7 @@
     "label": "Raw-edge sleeveless check",
     "category": "Tops",
     "looks": [
-      "loose-check",
-      "cut-and-blue",
-      "two-shirt-logic",
-      "check-on-skin"
+      "loose-check"
     ],
     "representativeLook": "loose-check",
     "representativeImage": "assets/looks/loose-check.jpg"
@@ -487,24 +303,10 @@
     "label": "Black technical half-zip",
     "category": "Tops",
     "looks": [
-      "black-circuit",
-      "half-day",
-      "surface-tension",
-      "rubber-service"
+      "black-circuit"
     ],
     "representativeLook": "black-circuit",
     "representativeImage": "assets/looks/black-circuit.jpg"
-  },
-  {
-    "id": "9712",
-    "name": "Washed red tee",
-    "label": "Washed red tee",
-    "category": "Tops",
-    "looks": [
-      "return-to-library"
-    ],
-    "representativeLook": "return-to-library",
-    "representativeImage": "assets/looks/return-to-library.jpg"
   },
   {
     "id": "9713",
@@ -512,9 +314,7 @@
     "label": "Burgundy Breton top",
     "category": "Tops",
     "looks": [
-      "ribbon-of-red",
-      "cuff-argument",
-      "tea-then-trouble"
+      "ribbon-of-red"
     ],
     "representativeLook": "ribbon-of-red",
     "representativeImage": "assets/looks/ribbon-of-red.jpg"
@@ -531,18 +331,6 @@
     "representativeImage": "assets/looks/bone-china.jpg"
   },
   {
-    "id": "9715",
-    "name": "Citrus muscle tee",
-    "label": "Citrus muscle tee",
-    "category": "Tops",
-    "looks": [
-      "olive-frequency",
-      "night-technician"
-    ],
-    "representativeLook": "olive-frequency",
-    "representativeImage": "assets/looks/olive-frequency.jpg"
-  },
-  {
     "id": "9716",
     "name": "Plain black long sleeve",
     "label": "Black long sleeve",
@@ -553,12 +341,7 @@
       "mineral-workwear",
       "black-circuit",
       "loose-check",
-      "panel-meeting",
-      "unfinished-black",
-      "office-air",
-      "home-frequencies",
-      "night-technician",
-      "black-without-armour"
+      "unfinished-black"
     ],
     "representativeLook": "christmas-after-dark",
     "representativeImage": "assets/looks/christmas-after-dark.jpg"
@@ -571,27 +354,10 @@
     "looks": [
       "short-red",
       "soft-uniform",
-      "night-accounts",
-      "blue-collar-tale",
-      "scarf-at-half-time"
+      "night-accounts"
     ],
     "representativeLook": "short-red",
     "representativeImage": "assets/looks/short-red.jpg"
-  },
-  {
-    "id": "9718",
-    "name": "Olive plaid scarf",
-    "label": "Olive plaid scarf",
-    "category": "Accessories",
-    "looks": [
-      "worn-at-home",
-      "forest-folded",
-      "field-then-foyer",
-      "moss-and-brick",
-      "earth-stitch"
-    ],
-    "representativeLook": "worn-at-home",
-    "representativeImage": "assets/looks/worn-at-home.jpg"
   },
   {
     "id": "9719",
@@ -600,11 +366,6 @@
     "category": "Knitwear",
     "looks": [
       "yellow-note",
-      "olive-frequency",
-      "shearling-stone",
-      "printed-lining",
-      "kitchen-table",
-      "bright-at-the-edge",
       "court-at-midnight"
     ],
     "representativeLook": "yellow-note",
@@ -638,13 +399,10 @@
     "label": "Charcoal drawstring trousers",
     "category": "Bottoms",
     "looks": [
-      "printed-lining",
-      "pressed-and-unpressed",
-      "compliance-optional",
-      "night-technician"
+      "compliance-optional"
     ],
-    "representativeLook": "printed-lining",
-    "representativeImage": "assets/looks/printed-lining.jpg"
+    "representativeLook": "compliance-optional",
+    "representativeImage": "assets/looks/compliance-optional.jpg"
   },
   {
     "id": "9723",
@@ -652,10 +410,7 @@
     "label": "Light washed cuffed jeans",
     "category": "Bottoms",
     "looks": [
-      "print-without-noise",
-      "cuff-argument",
-      "embroidery-hour",
-      "sunday-collage"
+      "print-without-noise"
     ],
     "representativeLook": "print-without-noise",
     "representativeImage": "assets/looks/print-without-noise.jpg"
@@ -672,13 +427,7 @@
       "mineral-workwear",
       "soft-uniform",
       "yellow-note",
-      "seam-allowance",
-      "panel-meeting",
-      "worn-at-home",
-      "service-hatch",
-      "dusk-on-dusk",
-      "moss-and-brick",
-      "tartan-softens"
+      "service-hatch"
     ],
     "representativeLook": "black-loose",
     "representativeImage": "assets/looks/black-loose.jpg"
@@ -695,17 +444,6 @@
     "representativeImage": "assets/looks/unhurried.jpg"
   },
   {
-    "id": "9727",
-    "name": "Fine stripe black knit",
-    "label": "Fine stripe black knit",
-    "category": "Knitwear",
-    "looks": [
-      "moss-and-brick"
-    ],
-    "representativeLook": "moss-and-brick",
-    "representativeImage": "assets/looks/moss-and-brick.jpg"
-  },
-  {
     "id": "9728",
     "name": "Sculpted indigo wide jeans",
     "label": "Wide indigo jeans",
@@ -716,13 +454,7 @@
       "sleeve-study",
       "ribbon-of-red",
       "shearling-chambray",
-      "loose-check",
-      "sleeve-splice",
-      "two-shirt-logic",
-      "rubber-service",
-      "open-channel",
-      "colour-graft",
-      "raglan-promenade"
+      "loose-check"
     ],
     "representativeLook": "red-thread",
     "representativeImage": "assets/looks/red-thread.jpg"
@@ -775,17 +507,8 @@
       "after-hours",
       "patch-notes",
       "seams-at-noon",
-      "borrowed-hem",
       "unfinished-black",
-      "out-of-office",
-      "surface-tension",
-      "pocket-radio",
-      "pockets-quiet",
-      "black-without-armour",
-      "shadow-length",
-      "pale-check-sharp-toe",
       "tartan-aperture",
-      "bright-at-the-edge",
       "court-at-midnight"
     ],
     "representativeLook": "christmas-after-dark",
@@ -798,10 +521,7 @@
     "category": "Bottoms",
     "looks": [
       "chalk-line",
-      "night-accounts",
-      "low-light-argyle",
-      "pale-horizon",
-      "cream-wake"
+      "night-accounts"
     ],
     "representativeLook": "chalk-line",
     "representativeImage": "assets/looks/chalk-line.jpg"
@@ -813,11 +533,7 @@
     "category": "Bottoms",
     "looks": [
       "late-library",
-      "wrong-collar",
-      "kitchen-table",
-      "good-awkwardness",
-      "check-on-skin",
-      "nights-in-yellow"
+      "good-awkwardness"
     ],
     "representativeLook": "late-library",
     "representativeImage": "assets/looks/late-library.jpg"
@@ -828,23 +544,10 @@
     "label": "Colour-stripe crochet knit",
     "category": "Knitwear",
     "looks": [
-      "sofa-to-studio",
-      "cargo-bloom",
-      "colour-graft"
+      "cargo-bloom"
     ],
-    "representativeLook": "sofa-to-studio",
-    "representativeImage": "assets/looks/sofa-to-studio.jpg"
-  },
-  {
-    "id": "9736",
-    "name": "Bold check trousers",
-    "label": "Bold check trousers",
-    "category": "Bottoms",
-    "looks": [
-      "pattern-in-the-minutes"
-    ],
-    "representativeLook": "pattern-in-the-minutes",
-    "representativeImage": "assets/looks/pattern-in-the-minutes.jpg"
+    "representativeLook": "cargo-bloom",
+    "representativeImage": "assets/looks/cargo-bloom.jpg"
   },
   {
     "id": "9737",
@@ -867,12 +570,8 @@
       "concrete-blue",
       "red-reconstructed",
       "cranes-and-stripes",
-      "olive-frequency",
       "cargo-bloom",
-      "unhurried",
-      "field-then-foyer",
-      "blue-collar-tale",
-      "earth-stitch"
+      "unhurried"
     ],
     "representativeLook": "concrete-blue",
     "representativeImage": "assets/looks/concrete-blue.jpg"
@@ -883,13 +582,11 @@
     "label": "Navy three-stripe track pants",
     "category": "Bottoms",
     "looks": [
-      "shift-ended",
       "leisure-department",
-      "soft-shell",
-      "sport-takes-a-bow"
+      "soft-shell"
     ],
-    "representativeLook": "shift-ended",
-    "representativeImage": "assets/looks/shift-ended.jpg"
+    "representativeLook": "leisure-department",
+    "representativeImage": "assets/looks/leisure-department.jpg"
   },
   {
     "id": "9740",
@@ -901,15 +598,8 @@
       "shearling-blue",
       "shearling-pinstripe",
       "black-circuit",
-      "shearling-stone",
-      "cut-and-blue",
-      "tea-then-trouble",
       "soft-terror",
-      "moving-parts",
-      "grey-in-motion",
-      "camp-after-close",
       "fragile-utility",
-      "varsity-falling",
       "pale-varsity"
     ],
     "representativeLook": "hard-soft",
@@ -921,15 +611,12 @@
     "label": "Black long-sleeve polo",
     "category": "Knitwear",
     "looks": [
-      "late-library",
       "print-without-noise",
       "night-accounts",
-      "open-channel",
-      "dusk-on-dusk",
-      "field-then-foyer"
+      "late-library"
     ],
-    "representativeLook": "late-library",
-    "representativeImage": "assets/looks/late-library.jpg"
+    "representativeLook": "print-without-noise",
+    "representativeImage": "assets/looks/print-without-noise.jpg"
   },
   {
     "id": "9742",
@@ -938,8 +625,7 @@
     "category": "Tops",
     "looks": [
       "tartan-softened",
-      "seams-at-noon",
-      "pressed-and-unpressed"
+      "seams-at-noon"
     ],
     "representativeLook": "tartan-softened",
     "representativeImage": "assets/looks/tartan-softened.jpg"
@@ -952,9 +638,7 @@
     "looks": [
       "chalk-line",
       "sheer-underneath",
-      "patch-notes",
-      "pattern-in-the-minutes",
-      "camp-after-close"
+      "patch-notes"
     ],
     "representativeLook": "chalk-line",
     "representativeImage": "assets/looks/chalk-line.jpg"
@@ -976,8 +660,7 @@
     "label": "Japanese-print sweatshirt",
     "category": "Tops",
     "looks": [
-      "concrete-blue",
-      "final-whistle"
+      "concrete-blue"
     ],
     "representativeLook": "concrete-blue",
     "representativeImage": "assets/looks/concrete-blue.jpg"
@@ -989,9 +672,7 @@
     "category": "Tops",
     "looks": [
       "witching-hour",
-      "unfinished-black",
-      "out-of-office",
-      "bright-at-the-edge"
+      "unfinished-black"
     ],
     "representativeLook": "witching-hour",
     "representativeImage": "assets/looks/witching-hour.jpg"
@@ -1002,9 +683,7 @@
     "label": "Blue tee",
     "category": "Tops",
     "looks": [
-      "blue-print",
-      "cut-and-blue",
-      "colour-graft"
+      "blue-print"
     ],
     "representativeLook": "blue-print",
     "representativeImage": "assets/looks/blue-print.jpg"
@@ -1017,23 +696,10 @@
     "looks": [
       "after-hours",
       "cargo-bloom",
-      "pale-check-sharp-toe",
-      "fragile-utility",
-      "nights-in-yellow"
+      "fragile-utility"
     ],
     "representativeLook": "after-hours",
     "representativeImage": "assets/looks/after-hours.jpg"
-  },
-  {
-    "id": "9750",
-    "name": "Washed Modelo muscle tee",
-    "label": "Washed Modelo muscle tee",
-    "category": "Tops",
-    "looks": [
-      "seam-allowance"
-    ],
-    "representativeLook": "seam-allowance",
-    "representativeImage": "assets/looks/seam-allowance.jpg"
   },
   {
     "id": "9751",
@@ -1041,8 +707,7 @@
     "label": "Greige waffle jumper",
     "category": "Knitwear",
     "looks": [
-      "soft-uniform",
-      "grey-in-motion"
+      "soft-uniform"
     ],
     "representativeLook": "soft-uniform",
     "representativeImage": "assets/looks/soft-uniform.jpg"
@@ -1053,23 +718,10 @@
     "label": "Blue and lilac argyle knit",
     "category": "Knitwear",
     "looks": [
-      "hard-soft",
-      "low-light-argyle",
-      "varsity-falling"
+      "hard-soft"
     ],
     "representativeLook": "hard-soft",
     "representativeImage": "assets/looks/hard-soft.jpg"
-  },
-  {
-    "id": "9753",
-    "name": "Black and cream plaid",
-    "label": "Black and cream plaid",
-    "category": "Tops",
-    "looks": [
-      "moss-and-brick"
-    ],
-    "representativeLook": "moss-and-brick",
-    "representativeImage": "assets/looks/moss-and-brick.jpg"
   },
   {
     "id": "9754",
@@ -1077,24 +729,10 @@
     "label": "Yellow tartan jacket",
     "category": "Outerwear",
     "looks": [
-      "yellow-note",
-      "pocket-radio",
-      "nights-in-yellow"
+      "yellow-note"
     ],
     "representativeLook": "yellow-note",
     "representativeImage": "assets/looks/yellow-note.jpg"
-  },
-  {
-    "id": "9755",
-    "name": "Red tartan scarf",
-    "label": "Red tartan scarf",
-    "category": "Accessories",
-    "looks": [
-      "open-channel",
-      "final-whistle"
-    ],
-    "representativeLook": "open-channel",
-    "representativeImage": "assets/looks/open-channel.jpg"
   },
   {
     "id": "9756",
@@ -1102,16 +740,7 @@
     "label": "Grey fine-check wide trousers",
     "category": "Bottoms",
     "looks": [
-      "grey-matter",
-      "office-air",
-      "half-day",
-      "sofa-to-studio",
-      "return-to-library",
-      "forest-folded",
-      "weathered-ornament",
-      "half-time-hush",
-      "scarf-at-half-time",
-      "final-whistle"
+      "grey-matter"
     ],
     "representativeLook": "grey-matter",
     "representativeImage": "assets/looks/grey-matter.jpg"
@@ -1123,8 +752,7 @@
     "category": "Tops",
     "looks": [
       "tartan-softened",
-      "tartan-aperture",
-      "tartan-softens"
+      "tartan-aperture"
     ],
     "representativeLook": "tartan-softened",
     "representativeImage": "assets/looks/tartan-softened.jpg"
@@ -1138,19 +766,7 @@
       "concrete-blue",
       "hard-soft",
       "cranes-and-stripes",
-      "panel-meeting",
-      "cuff-argument",
-      "office-air",
-      "out-of-office",
-      "sofa-to-studio",
-      "return-to-library",
-      "moving-parts",
-      "tartan-aperture",
-      "blue-collar-tale",
-      "earth-stitch",
-      "varsity-falling",
-      "raglan-promenade",
-      "final-whistle"
+      "tartan-aperture"
     ],
     "representativeLook": "concrete-blue",
     "representativeImage": "assets/looks/concrete-blue.jpg"
@@ -1165,16 +781,7 @@
       "tartan-softened",
       "ribbon-of-red",
       "yellow-note",
-      "printed-lining",
-      "wrong-collar",
-      "leisure-department",
-      "kitchen-table",
-      "worn-at-home",
-      "forest-folded",
-      "moss-and-brick",
-      "colour-graft",
-      "old-new-pattern",
-      "sunday-collage"
+      "leisure-department"
     ],
     "representativeLook": "red-thread",
     "representativeImage": "assets/looks/red-thread.jpg"
@@ -1186,26 +793,10 @@
     "category": "Accessories",
     "looks": [
       "ribbon-of-red",
-      "cuff-argument",
-      "embroidery-hour",
-      "court-at-midnight",
-      "varsity-falling"
+      "court-at-midnight"
     ],
     "representativeLook": "ribbon-of-red",
     "representativeImage": "assets/looks/ribbon-of-red.jpg"
-  },
-  {
-    "id": "9761",
-    "name": "Cobalt knit beanie",
-    "label": "Cobalt knit beanie",
-    "category": "Accessories",
-    "looks": [
-      "cut-and-blue",
-      "pressed-and-unpressed",
-      "moving-parts"
-    ],
-    "representativeLook": "cut-and-blue",
-    "representativeImage": "assets/looks/cut-and-blue.jpg"
   },
   {
     "id": "9762",
@@ -1215,14 +806,7 @@
     "looks": [
       "red-reconstructed",
       "mineral-workwear",
-      "cranes-and-stripes",
-      "olive-frequency",
-      "panel-meeting",
-      "tea-then-trouble",
-      "pockets-quiet",
-      "colour-graft",
-      "sunday-collage",
-      "sport-takes-a-bow"
+      "cranes-and-stripes"
     ],
     "representativeLook": "red-reconstructed",
     "representativeImage": "assets/looks/red-reconstructed.jpg"
@@ -1235,12 +819,8 @@
     "looks": [
       "blue-print",
       "print-without-noise",
-      "shift-ended",
       "compliance-optional",
-      "return-to-library",
-      "good-awkwardness",
-      "camp-after-close",
-      "raglan-promenade"
+      "good-awkwardness"
     ],
     "representativeLook": "blue-print",
     "representativeImage": "assets/looks/blue-print.jpg"
@@ -1252,32 +832,11 @@
     "category": "Accessories",
     "looks": [
       "bone-china",
-      "borrowed-hem",
-      "wrong-collar",
       "soft-terror",
-      "rubber-service",
-      "pale-horizon",
-      "dusk-on-dusk",
-      "cream-wake",
-      "shadow-length",
-      "tartan-aperture",
-      "tartan-softens"
+      "tartan-aperture"
     ],
     "representativeLook": "bone-china",
     "representativeImage": "assets/looks/bone-china.jpg"
-  },
-  {
-    "id": "9764g",
-    "name": "Lime rib beanie",
-    "label": "Lime rib beanie",
-    "category": "Accessories",
-    "looks": [
-      "surface-tension",
-      "night-technician",
-      "weathered-ornament"
-    ],
-    "representativeLook": "surface-tension",
-    "representativeImage": "assets/looks/surface-tension.jpg"
   },
   {
     "id": "9765",
@@ -1288,8 +847,6 @@
       "concrete-blue",
       "black-circuit",
       "loose-check",
-      "sleeve-splice",
-      "out-of-office",
       "service-hatch",
       "pale-varsity"
     ],
@@ -1312,28 +869,12 @@
       "shearling-pinstripe",
       "black-circuit",
       "soft-uniform",
-      "grey-matter",
-      "shearling-stone",
       "seams-at-noon",
-      "seam-allowance",
-      "two-shirt-logic",
-      "shift-ended",
-      "pressed-and-unpressed",
       "night-accounts",
-      "pattern-in-the-minutes",
-      "tea-then-trouble",
-      "low-light-argyle",
-      "rubber-service",
       "soft-shell",
-      "night-technician",
-      "cream-wake",
-      "check-on-skin",
-      "camp-after-close",
       "fragile-utility",
-      "half-time-hush",
-      "scarf-at-half-time",
-      "sport-takes-a-bow",
-      "pale-varsity"
+      "pale-varsity",
+      "grey-matter"
     ],
     "representativeLook": "black-loose",
     "representativeImage": "assets/looks/black-loose.jpg"
@@ -1349,36 +890,18 @@
       "sheer-underneath",
       "shearling-shadow",
       "red-reconstructed",
-      "late-library",
       "bone-china",
       "after-hours",
       "patch-notes",
       "print-without-noise",
       "shearling-chambray",
       "loose-check",
-      "olive-frequency",
-      "sleeve-splice",
-      "cut-and-blue",
-      "borrowed-hem",
       "unfinished-black",
-      "half-day",
       "compliance-optional",
-      "embroidery-hour",
-      "home-frequencies",
       "soft-terror",
-      "good-awkwardness",
-      "surface-tension",
       "cargo-bloom",
-      "pocket-radio",
-      "open-channel",
-      "pockets-quiet",
-      "black-without-armour",
-      "pale-check-sharp-toe",
-      "field-then-foyer",
-      "bright-at-the-edge",
-      "nights-in-yellow",
-      "weathered-ornament",
-      "tartan-softens"
+      "late-library",
+      "good-awkwardness"
     ],
     "representativeLook": "witching-hour",
     "representativeImage": "assets/looks/witching-hour.jpg"
@@ -1395,14 +918,7 @@
       "ribbon-of-red",
       "yellow-note",
       "loose-check",
-      "sleeve-splice",
-      "seam-allowance",
-      "pressed-and-unpressed",
-      "out-of-office",
-      "unhurried",
-      "blue-collar-tale",
-      "sunday-collage",
-      "final-whistle"
+      "unhurried"
     ],
     "representativeLook": "shearling-grey",
     "representativeImage": "assets/looks/shearling-grey.jpg"
@@ -1416,12 +932,7 @@
       "red-reconstructed",
       "patch-notes",
       "black-circuit",
-      "office-air",
-      "embroidery-hour",
-      "cargo-bloom",
-      "night-technician",
-      "colour-graft",
-      "tartan-softens"
+      "cargo-bloom"
     ],
     "representativeLook": "red-reconstructed",
     "representativeImage": "assets/looks/red-reconstructed.jpg"
@@ -1432,23 +943,16 @@
     "label": "Glossy apron-toe lace-ups",
     "category": "Shoes",
     "looks": [
-      "late-library",
       "tartan-softened",
       "soft-uniform",
-      "printed-lining",
-      "wrong-collar",
       "leisure-department",
-      "low-light-argyle",
-      "good-awkwardness",
       "soft-shell",
-      "grey-in-motion",
       "fragile-utility",
-      "bright-at-the-edge",
-      "varsity-falling",
-      "scarf-at-half-time"
+      "late-library",
+      "good-awkwardness"
     ],
-    "representativeLook": "late-library",
-    "representativeImage": "assets/looks/late-library.jpg"
+    "representativeLook": "tartan-softened",
+    "representativeImage": "assets/looks/tartan-softened.jpg"
   },
   {
     "id": "9771",
@@ -1457,12 +961,7 @@
     "category": "Shoes",
     "looks": [
       "print-without-noise",
-      "shearling-chambray",
-      "worn-at-home",
-      "open-channel",
-      "dusk-on-dusk",
-      "cream-wake",
-      "old-new-pattern"
+      "shearling-chambray"
     ],
     "representativeLook": "print-without-noise",
     "representativeImage": "assets/looks/print-without-noise.jpg"
@@ -1475,16 +974,6 @@
     "looks": [
       "red-thread",
       "mineral-workwear",
-      "olive-frequency",
-      "shearling-stone",
-      "panel-meeting",
-      "kitchen-table",
-      "pocket-radio",
-      "pockets-quiet",
-      "forest-folded",
-      "moss-and-brick",
-      "weathered-ornament",
-      "earth-stitch",
       "pale-varsity"
     ],
     "representativeLook": "red-thread",
@@ -1497,10 +986,7 @@
     "category": "Shoes",
     "looks": [
       "bone-china",
-      "unfinished-black",
-      "return-to-library",
-      "moving-parts",
-      "shadow-length"
+      "unfinished-black"
     ],
     "representativeLook": "bone-china",
     "representativeImage": "assets/looks/bone-china.jpg"
@@ -1520,30 +1006,14 @@
       "sleeve-study",
       "shearling-pinstripe",
       "after-hours",
-      "grey-matter",
       "seams-at-noon",
-      "borrowed-hem",
-      "two-shirt-logic",
-      "shift-ended",
       "night-accounts",
-      "pattern-in-the-minutes",
       "compliance-optional",
-      "sofa-to-studio",
       "soft-terror",
       "light-industry",
-      "pale-horizon",
-      "blue-hour-room",
-      "black-without-armour",
-      "pale-check-sharp-toe",
-      "check-on-skin",
-      "camp-after-close",
       "tartan-aperture",
-      "field-then-foyer",
-      "nights-in-yellow",
       "court-at-midnight",
-      "half-time-hush",
-      "raglan-promenade",
-      "sport-takes-a-bow"
+      "grey-matter"
     ],
     "representativeLook": "christmas-after-dark",
     "representativeImage": "assets/looks/christmas-after-dark.jpg"
@@ -1558,14 +1028,7 @@
       "blue-print",
       "concrete-blue",
       "cranes-and-stripes",
-      "cut-and-blue",
-      "cuff-argument",
-      "half-day",
-      "tea-then-trouble",
-      "home-frequencies",
-      "surface-tension",
-      "service-hatch",
-      "rubber-service"
+      "service-hatch"
     ],
     "representativeLook": "black-loose",
     "representativeImage": "assets/looks/black-loose.jpg"
@@ -1576,9 +1039,7 @@
     "label": "Black branch-embroidered cap",
     "category": "Accessories",
     "looks": [
-      "yellow-note",
-      "pocket-radio",
-      "nights-in-yellow"
+      "yellow-note"
     ],
     "representativeLook": "yellow-note",
     "representativeImage": "assets/looks/yellow-note.jpg"
@@ -1595,13 +1056,7 @@
       "bone-china",
       "black-circuit",
       "loose-check",
-      "half-day",
-      "low-light-argyle",
-      "surface-tension",
-      "rubber-service",
-      "light-industry",
-      "earth-stitch",
-      "half-time-hush"
+      "light-industry"
     ],
     "representativeLook": "chalk-line",
     "representativeImage": "assets/looks/chalk-line.jpg"
@@ -1612,19 +1067,17 @@
     "label": "Long textured black coat",
     "category": "Outerwear",
     "looks": [
-      "late-library",
       "tartan-softened",
       "ribbon-of-red",
       "print-without-noise",
       "seams-at-noon",
-      "borrowed-hem",
       "night-accounts",
       "service-hatch",
-      "black-without-armour",
-      "tartan-aperture"
+      "tartan-aperture",
+      "late-library"
     ],
-    "representativeLook": "late-library",
-    "representativeImage": "assets/looks/late-library.jpg"
+    "representativeLook": "tartan-softened",
+    "representativeImage": "assets/looks/tartan-softened.jpg"
   },
   {
     "id": "archive-shades",
@@ -1636,11 +1089,7 @@
       "mineral-workwear",
       "shearling-pinstripe",
       "shearling-chambray",
-      "olive-frequency",
-      "two-shirt-logic",
-      "kitchen-table",
-      "service-hatch",
-      "half-time-hush"
+      "service-hatch"
     ],
     "representativeLook": "sleeve-study",
     "representativeImage": "assets/looks/sleeve-study.jpg"
@@ -1653,11 +1102,7 @@
     "looks": [
       "black-loose",
       "shearling-shadow",
-      "soft-shell",
-      "pale-horizon",
-      "grey-in-motion",
-      "blue-hour-room",
-      "cream-wake"
+      "soft-shell"
     ],
     "representativeLook": "black-loose",
     "representativeImage": "assets/looks/black-loose.jpg"
@@ -1668,8 +1113,7 @@
     "label": "BOY barbed-wire jumper",
     "category": "Knitwear",
     "looks": [
-      "shearling-blue",
-      "blue-hour-room"
+      "shearling-blue"
     ],
     "representativeLook": "shearling-blue",
     "representativeImage": "assets/looks/shearling-blue.jpg"
@@ -1680,22 +1124,10 @@
     "label": "BOY MA-1 bomber",
     "category": "Outerwear",
     "looks": [
-      "shearling-shadow",
-      "home-frequencies"
+      "shearling-shadow"
     ],
     "representativeLook": "shearling-shadow",
     "representativeImage": "assets/looks/shearling-shadow.jpg"
-  },
-  {
-    "id": "archive-black-rib-scarf",
-    "name": "Black rib-knit scarf",
-    "label": "Black rib-knit scarf",
-    "category": "Accessories",
-    "looks": [
-      "home-frequencies"
-    ],
-    "representativeLook": "home-frequencies",
-    "representativeImage": "assets/looks/home-frequencies.jpg"
   },
   {
     "id": "archive-black-bandana",

@@ -59,10 +59,17 @@ assert.ok(!JSON.stringify(data).includes('/Users/')&&!JSON.stringify(data).inclu
 const dailyFit=root+'/daily-fit';
 if(fs.existsSync(dailyFit)){
  const garmentIndex=JSON.parse(fs.readFileSync(dailyFit+'/garment-index.json'));
- assert.equal(garmentIndex.length,data.pieces.length);
- assert.deepEqual(garmentIndex.map(p=>p.id),data.pieces.map(p=>p.id));
+ const edit=data.looks.filter(l=>l.collection==='core');
+ const catalogue=JSON.parse(fs.readFileSync(dailyFit+'/looks.json'));
+ assert.deepEqual(catalogue.map(l=>l.id),edit.map(l=>l.id));
+ const ids=new Set(edit.flatMap(l=>l.items));
+ assert.deepEqual(garmentIndex.map(p=>p.id),data.pieces.filter(p=>ids.has(p.id)).map(p=>p.id));
+ assert.deepEqual(garmentIndex.map(p=>p.id),JSON.parse(fs.readFileSync(dailyFit+'/pieces.json')).map(p=>p.id));
+ assert.ok(!ids.has('9706') && !catalogue.some(l=>l.id==='cuff-argument'));
+ for(const l of catalogue)assert.equal(l.manualOnly,l.items.some(id=>['9734','9736','9756'].includes(id)));
+ for(const p of garmentIndex)assert.deepEqual(new Set(p.looks),new Set(edit.filter(l=>l.items.includes(p.id)).map(l=>l.id)));
  for(const piece of garmentIndex){assert.ok(piece.looks.length>0);assert.ok(piece.representativeImage&&fs.existsSync(root+'/'+piece.representativeImage));}
- for(const file of ['app.js'])new vm.Script(fs.readFileSync(dailyFit+'/'+file,'utf8'));
+ for(const file of ['app.js','viewer.js','studio.js','model.js','lower.js','tailoring.js','accessories.js','software.js'])new vm.Script(fs.readFileSync(dailyFit+'/'+file,'utf8'));
 }
 for(const file of ['app.js','flow-model.js'])new vm.Script(fs.readFileSync(root+'/'+file,'utf8'));
 if(process.argv.includes('--final')){

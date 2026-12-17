@@ -4,95 +4,90 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0b0b0b">
-  <meta name="description" content="The Daily Fit — outfits generated from Daniel's actual wardrobe.">
+  <meta name="description" content="Explore the lookbook in 3D and build an outfit from the wardrobe.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="../assets/icon-192.png">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
   <title>The Daily Fit</title>
 </head>
 <body>
-  <div class="grain" aria-hidden="true"></div>
-  <header class="masthead">
-    <div class="date-block"><span id="today"></span><b id="weatherLine">107 arrangements</b></div>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="ic-coat" viewBox="0 0 24 24"><path d="M8 4 4 6l-3 6 4 2 2-3-1 10h12l-1-10 2 3 4-2-3-6-4-2c-.5 4-7.5 4-8 0Z"/></symbol>
+    <symbol id="ic-history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v6l3 2"/></symbol>
+    <symbol id="ic-hanger" viewBox="0 0 24 24"><path d="M9.4 6a2.6 2.6 0 1 1 4.2 2c-1.3.9-1.6 1.4-1.6 2.7L2.4 17A1 1 0 0 0 3 19h18a1 1 0 0 0 .6-2L12 10.7"/></symbol>
+    <symbol id="ic-closet" viewBox="0 0 24 24"><path d="M4 3h16v17H4zM12 3v17m-3-9v2m6-2v2M6 20v2m12-2v2"/></symbol>
+    <symbol id="ic-sliders" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M11 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0m6 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0m-6 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></symbol>
+    <symbol id="ic-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="ic-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="ic-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="ic-heart" viewBox="0 0 24 24"><path d="M12 21 3.5 12.5C-2 6 6 0 12 6.5 18 0 26 6 20.5 12.5Z"/></symbol>
+    <symbol id="ic-tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="ic-shuffle" viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c1.6 0 3-1.6 4-3m4-6c1-1.4 2-3 4-3h3m-3-3 3 3-3 3"/></symbol>
+    <symbol id="ic-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="ic-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="ic-reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 8M3 5v6h6"/></symbol>
+    <symbol id="ic-rotate" viewBox="0 0 24 24"><path d="M8 7C4.4 8 2 9.7 2 12c0 2.9 4.4 5 10 5s10-2.1 10-5c0-2.3-2.4-4-6-5M8 13l4 4-4 4"/></symbol>
+  </svg>
+  <header class="bar">
+    <nav class="tabbar" aria-label="Main navigation">
+      <button class="active" data-tab="builder" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#ic-coat"/></svg>Fitting room</button>
+      <button data-tab="rotation"><svg class="icon" aria-hidden="true"><use href="#ic-history"/></svg>Rotation</button>
+      <button data-tab="pieces"><svg class="icon" aria-hidden="true"><use href="#ic-hanger"/></svg>Pieces</button>
+      <button data-tab="wardrobe"><svg class="icon" aria-hidden="true"><use href="#ic-closet"/></svg>Wardrobe</button>
+    </nav>
+    <button id="openBuild" class="paper-btn" disabled><svg class="icon" aria-hidden="true"><use href="#ic-sliders"/></svg>Build a fit</button>
   </header>
-
+  <p id="loadError" role="alert" hidden>Wardrobe unavailable. <button onclick="location.reload()">Try again</button></p>
   <main>
     <section class="view active" id="view-builder" data-view="builder">
-      <div class="intro">
-        <h1>What are we<br>working with?</h1>
-        <p id="loadError" class="load-error" hidden>The wardrobe didn’t load. Refresh the page and try again.</p>
-      </div>
-
-      <div id="piecePin" class="piece-pin" hidden>
-        <span>Building around <b id="piecePinName"></b></span>
-        <button id="clearPiecePin" type="button">Clear</button>
-      </div>
-
-      <form id="fitForm" class="fit-form">
-        <fieldset>
-          <legend><span>01</span> Weather</legend>
-          <div class="choice-grid" data-choice="weather">
-            <button type="button" data-value="cold">Cold</button>
-            <button type="button" class="selected" data-value="mild">Mild</button>
-            <button type="button" data-value="warm">Warm</button>
-            <button type="button" data-value="rain">Rain</button>
+      <div id="loading" role="status">Opening the wardrobe…</div>
+      <div id="room" hidden>
+        <header class="look-heading">
+          <div class="folio"><span id="lookNumber"></span> <span id="lookTotal"></span></div>
+          <h1 id="lookTitle" aria-live="polite"></h1>
+          <div class="stepper">
+            <button id="prev" aria-label="Previous look"><svg class="icon" aria-hidden="true"><use href="#ic-prev"/></svg></button>
+            <button id="next" aria-label="Next look"><svg class="icon" aria-hidden="true"><use href="#ic-next"/></svg></button>
+            <button id="shuffle" aria-label="Random look" title="Random look"><svg class="icon" aria-hidden="true"><use href="#ic-shuffle"/></svg></button>
           </div>
-        </fieldset>
-        <fieldset>
-          <legend><span>02</span> Occasion</legend>
-          <div class="choice-grid" data-choice="occasion">
-            <button type="button" class="selected" data-value="casual">Day off</button>
-            <button type="button" data-value="work">Office</button>
-            <button type="button" data-value="date">Date</button>
-            <button type="button" data-value="evening">Going out</button>
-            <button type="button" data-value="home">Staying in</button>
+        </header>
+        <div class="stage" id="stage">
+          <div class="floor"></div>
+          <canvas id="turntable" tabindex="0" aria-label="3D outfit. Drag to turn, tap a piece to inspect, or use arrow keys to rotate."></canvas>
+          <img id="flat" alt="" hidden>
+          <div id="hoverName" hidden></div>
+          <div class="gesture" aria-hidden="true">Drag to spin
+            <svg viewBox="0 0 100 38"><path d="M3 4q26 34 91 16M75 11q12 4 21 8L82 33"/></svg>
           </div>
-        </fieldset>
-        <fieldset>
-          <legend><span>03</span> Vibe</legend>
-          <div class="choice-grid" data-choice="vibe">
-            <button type="button" data-value="clean">Clean</button>
-            <button type="button" class="selected" data-value="soft">Soft</button>
-            <button type="button" data-value="sharp">Sharp</button>
-            <button type="button" data-value="utility">Utility</button>
-            <button type="button" data-value="playful">Playful</button>
-            <button type="button" data-value="sporty">Sporty</button>
+          <div class="tools">
+            <button id="spin" aria-label="Auto-rotate" title="Auto-rotate" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#ic-rotate"/></svg><span>360°</span></button>
+            <i></i>
+            <button id="smaller" aria-label="Zoom out" title="Zoom out"><svg class="icon" aria-hidden="true"><use href="#ic-minus"/></svg></button>
+            <button id="bigger" aria-label="Zoom in" title="Zoom in"><svg class="icon" aria-hidden="true"><use href="#ic-plus"/></svg></button>
+            <i></i>
+            <button id="reset" aria-label="Reset view" title="Reset view"><svg class="icon" aria-hidden="true"><use href="#ic-reset"/></svg></button>
+            <button id="expand" aria-label="Expand view" title="Expand view" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#ic-expand"/></svg></button>
           </div>
-        </fieldset>
-        <label class="switch-row">
-          <span><b>Keep it fresh</b><small>Avoid anything worn in the last 14 days</small></span>
-          <input id="freshToggle" type="checkbox" checked>
-          <i aria-hidden="true"></i>
-        </label>
-        <button id="buildButton" class="build-button" type="submit" disabled><span>LOADING WARDROBE</span><i>·</i></button>
-      </form>
-
-      <section id="result" class="result" hidden aria-live="polite">
-        <div class="result-heading">
-          <div><p class="eyebrow">TODAY’S ARRANGEMENT</p><h2 id="lookTitle"></h2></div>
-          <span id="matchBadge" class="match-badge"></span>
         </div>
-        <article class="look-card">
-          <div class="tape" aria-hidden="true"></div>
-          <img id="lookImage" alt="">
-          <div class="look-caption"><span id="lookNumber"></span><em>from your wardrobe</em></div>
-        </article>
-        <div id="matchReasons" class="match-reasons"></div>
-        <p id="lookWhy" class="why"></p>
-        <details class="pieces-panel" open>
-          <summary>Pieces in this look <span id="pieceCount"></span></summary>
-          <ul id="pieceList"></ul>
-        </details>
-        <div class="result-actions">
-          <button id="againButton" class="secondary" type="button">Try another</button>
-          <button id="favouriteButton" class="secondary heart" type="button" aria-pressed="false">♡ Save</button>
-          <button id="wornButton" class="primary" type="button">I wore this</button>
+        <div class="reference">
+          <button id="photo" aria-label="Open original lookbook photo">
+            <img id="lookImage" alt="">
+            <span>Original <svg class="icon" aria-hidden="true"><use href="#ic-expand"/></svg></span>
+          </button>
         </div>
-      </section>
+        <div class="actions">
+          <button aria-label="Save" id="favouriteButton" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#ic-heart"/></svg><span>Save</span></button>
+          <button aria-label="Wore today" id="wornButton"><svg class="icon" aria-hidden="true"><use href="#ic-tick"/></svg><span>Wore today</span></button>
+        </div>
+        <aside class="inventory">
+          <header><h2>In this look</h2><small>Tap to inspect</small></header>
+          <div id="pieceList"></div>
+        </aside>
+      </div>
     </section>
-
     <section class="view" id="view-rotation" data-view="rotation">
-      <div class="page-heading"><p class="eyebrow">YOUR HISTORY</p><h1>In rotation</h1><p>Saved arrangements and the looks you’ve actually worn.</p></div>
+      <div class="page-heading"><h1>In rotation</h1></div>
       <div class="stats-strip">
         <div><strong id="wornStat">0</strong><span>wears logged</span></div>
         <div><strong id="savedStat">0</strong><span>saved looks</span></div>
@@ -105,41 +100,93 @@
     </section>
 
     <section class="view" id="view-wardrobe" data-view="wardrobe">
-      <div class="page-heading"><p class="eyebrow">THE SIGNALS</p><h1>Your wardrobe</h1><p>What’s earning its keep, what’s being ignored and where the real gaps are.</p></div>
-      <div class="wardrobe-hero"><strong id="pieceTotal">110</strong><span>owned pieces<br>in this wardrobe</span></div>
+      <div class="page-heading"><h1>Your wardrobe</h1></div>
+      <div class="wardrobe-hero"><strong id="pieceTotal">89</strong><span>owned pieces<br>in this wardrobe</span></div>
       <div class="section-title"><h2>Most worn</h2><span>from your logs</span></div>
       <ol id="topPieces" class="rank-list"></ol>
       <div class="section-title"><h2>Coverage gaps</h2><span>your thinnest combinations</span></div>
       <div id="gapList" class="gap-list"></div>
       <div class="section-title"><h2>Underused</h2><span>owned, not yet logged</span></div>
       <div id="underusedPieces" class="tag-cloud"></div>
-      <p class="privacy-note">Everything you save stays on this device. No account, no tracking, no wardrobe data sent anywhere.</p>
+      <p class="privacy-note">Your history is saved in this browser.</p>
     </section>
 
     <section class="view" id="view-pieces" data-view="pieces">
-      <div class="page-heading"><p class="eyebrow">THE GARMENT FILE</p><h1>Every piece</h1><p>All 110 owned pieces, separated from the finished looks. Open one to see its rotation or build an outfit around it.</p></div>
+      <div class="page-heading"><h1>Every piece</h1></div>
       <div class="piece-tools">
         <label class="piece-search"><span class="sr-only">Search pieces</span><input id="pieceSearch" type="search" placeholder="Search the wardrobe…" autocomplete="off"></label>
         <select id="pieceCategory" aria-label="Filter pieces by category"><option value="all">All categories</option></select>
       </div>
-      <div class="piece-file-meta"><span id="pieceResultCount">110 pieces</span><a href="garment-index.json" download>Download the file</a></div>
+      <div class="piece-file-meta"><span id="pieceResultCount">89 pieces</span><a href="garment-index.json" download>Download the file</a></div>
       <div id="pieceGrid" class="piece-grid"></div>
     </section>
   </main>
+  <dialog id="builderDialog" aria-labelledby="buildTitle">
+    <button type="button" class="close" id="closeBuilder" aria-label="Close builder"><svg class="icon" aria-hidden="true"><use href="#ic-close"/></svg></button>
+    <h2 id="buildTitle">Build a fit</h2>
+      <div id="piecePin" class="piece-pin" hidden>
+        <span>Building around <b id="piecePinName"></b></span>
+        <button id="clearPiecePin" type="button">Clear</button>
+      </div>
 
-  <nav class="tabbar" aria-label="Main navigation">
-    <button class="active" data-tab="builder"><i>✦</i><span>Build</span></button>
-    <button data-tab="rotation"><i>◫</i><span>Rotation</span></button>
-    <button data-tab="pieces"><i>□</i><span>Pieces</span></button>
-    <button data-tab="wardrobe"><i>◌</i><span>Wardrobe</span></button>
-  </nav>
+      <form id="fitForm" class="fit-form">
+        <fieldset>
+          <legend>Weather</legend>
+          <div class="choice-grid" data-choice="weather">
+            <button type="button" data-value="cold">Cold</button>
+            <button type="button" class="selected" data-value="mild">Mild</button>
+            <button type="button" data-value="warm">Warm</button>
+            <button type="button" data-value="rain">Rain</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Occasion</legend>
+          <div class="choice-grid" data-choice="occasion">
+            <button type="button" class="selected" data-value="casual">Day off</button>
+            <button type="button" data-value="work">Office</button>
+            <button type="button" data-value="date">Date</button>
+            <button type="button" data-value="evening">Going out</button>
+            <button type="button" data-value="home">Staying in</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Vibe</legend>
+          <div class="choice-grid" data-choice="vibe">
+            <button type="button" data-value="clean">Clean</button>
+            <button type="button" class="selected" data-value="soft">Soft</button>
+            <button type="button" data-value="sharp">Sharp</button>
+            <button type="button" data-value="utility">Utility</button>
+            <button type="button" data-value="playful">Playful</button>
+            <button type="button" data-value="sporty">Sporty</button>
+          </div>
+        </fieldset>
+        <label class="switch-row">
+          <span><b>Keep it fresh</b><small>Skip looks worn in the last 14 days</small></span>
+          <input id="freshToggle" type="checkbox" checked>
+          <i aria-hidden="true"></i>
+        </label>
+        <button id="buildButton" class="build-button" type="submit" disabled><span>Loading</span><i>·</i></button>
+      </form>
 
-  <dialog id="pieceDialog" class="piece-dialog" aria-labelledby="pieceDialogTitle">
-    <div class="piece-dialog-head"><button id="closePieceDialog" type="button">Close</button></div>
+  </dialog>
+  <dialog id="pieceDialog" aria-labelledby="pieceDialogTitle">
+    <button type="button" class="close" id="closePieceDialog" aria-label="Close piece"><svg class="icon" aria-hidden="true"><use href="#ic-close"/></svg></button>
     <div id="pieceDialogContent"></div>
   </dialog>
-
-  <template id="emptyTemplate"><div class="empty-state"><span>—</span><p>Nothing here yet.<br>Build a fit and start the rotation.</p></div></template>
-  <script src="app.js?v=5" defer></script>
+  <dialog id="sourceDialog" aria-labelledby="sourceName">
+    <button type="button" class="close" id="closeSource" aria-label="Close photo"><svg class="icon" aria-hidden="true"><use href="#ic-close"/></svg></button>
+    <div class="sourcePrint"><img id="sourceImage" alt=""><h2 id="sourceName"></h2></div>
+    <p id="styling"></p>
+    <small>The 3D view is an interpretation of this front image.</small>
+  </dialog>
+  <template id="emptyTemplate"><div class="empty-state"><p>Nothing here yet.</p></div></template>
+  <script src="model.js?v=6" defer></script>
+  <script src="tailoring.js?v=6" defer></script>
+  <script src="lower.js?v=6" defer></script>
+  <script src="accessories.js?v=6" defer></script>
+  <script src="software.js?v=6" defer></script>
+  <script src="studio.js?v=6" defer></script>
+  <script src="viewer.js?v=6" defer></script>
+  <script src="app.js?v=6" defer></script>
 </body>
 </html>
